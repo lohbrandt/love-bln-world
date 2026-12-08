@@ -1,0 +1,54 @@
+# Unit- und Browser-Tests für jeden Push und jeden Pull Request auf main und develop.
+name: Tests
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      # Das Repository nutzt SHA-256-Kennungen. actions/checkout legt ein SHA-1-Repository an und kann sie nicht holen;
+      # git clone erkennt das Format selbst.
+      - name: Checkout
+        run: git clone --no-tags --depth 1 --branch "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: JS-Unit-Tests (src/web)
+        run: node --test "src/web/*.test.js"
+      - name: Python-Unit-Tests (tests/python)
+        run: python3 -m unittest discover -s tests/python -t . -v
+      - name: Projekt-Skill prüfen
+        run: python3 .claude/skills/love-bln-world/skill_test.py
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      # Das Repository nutzt SHA-256-Kennungen. actions/checkout legt ein SHA-1-Repository an und kann sie nicht holen;
+      # git clone erkennt das Format selbst.
+      - name: Checkout
+        run: git clone --no-tags --depth 1 --branch "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Browser-Tests (tests/e2e)
+        run: npx playwright test
+        env:
+          CI: "1"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14

@@ -86,10 +86,10 @@ En la terminal, dentro de la carpeta `love-bln-world`:
 **Casa – tu pez de la memoria USB:**
 
 ```sh
-python3 ipad/riff.py zuhause --stick RUTA-A-LA-MEMORIA
+python3 src/riff.py zuhause --stick RUTA-A-LA-MEMORIA
 ```
 
-Windows: `py ipad\riff.py zuhause --stick E:\`
+Windows: `py src\riff.py zuhause --stick E:\`
 
 Así se escribe la ruta de la memoria USB:
 
@@ -101,12 +101,12 @@ Así se escribe la ruta de la memoria USB:
 
 Consejo: puedes arrastrar la memoria USB desde el Finder o el Explorador a la ventana de la terminal, y la ruta aparece sola.
 
-Sin `--stick`, el programa usa la carpeta de prueba `ipad/boerse-demo`.
+Sin `--stick`, el programa usa la carpeta de prueba `boerse-demo`.
 
 **Panorama – todo el arrecife:**
 
 ```sh
-python3 ipad/riff.py panorama
+python3 src/riff.py panorama
 ```
 
 El navegador se abre solo. Haz clic en **Toca para empezar** y permite el micrófono; entonces los peces bailan al ritmo de la música. Sin micrófono: **iniciar demo** o la tecla `D`.
