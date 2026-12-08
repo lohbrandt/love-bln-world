@@ -29,4 +29,4 @@ Contact: **Henry Dankert**, Advanced Senior Hardware Developer (Diplom-Elektroin
 ## Costs and Procurement
 
 12. Rough unit costs for chip, form factor and reader at 100, 1,000 and 10,000 pieces, so that clubs can plan (order of magnitude only, no quotes).
-13. Are there manufacturers that deliver chips without pre-set keys, so that keys originate only at the club commission?
+13. Are there manufacturers that deliver chips without pre-set keys, so that keys originate only at the Clubcommission?

@@ -27,7 +27,7 @@ A esto se añade la **firma del club** sobre estos 48 bytes: Ed25519, 64 bytes. 
 Consecuencias que conviene conocer:
 
 - El genoma se redondea a 256 niveles. Después, un pez se ve mínimamente distinto de antes. Para el aspecto basta; si basta para la herencia, se comprobará en el código mediante pruebas.
-- La verificación de la firma es posible en el navegador con Web Crypto (Ed25519, disponible en los navegadores actuales). La biblioteca estándar de Python no admite Ed25519. Por ello, el servidor se queda sin verificación, o el proyecto admite una biblioteca para ello. Decisión abierta.
+- Verificación de la firma: en el navegador con Web Crypto (Ed25519, disponible en los navegadores actuales), en el ordenador con una biblioteca de Python de código abierto para Ed25519. La biblioteca estándar de Python no admite Ed25519; por ello, para esta única tarea rige una excepción a la regla "solo biblioteca estándar" (decisión de Steffen Lohbrandt, 8 de diciembre de 2026). Qué biblioteca se usará se fijará durante la implementación.
 
 ## 2. En la memoria USB
 

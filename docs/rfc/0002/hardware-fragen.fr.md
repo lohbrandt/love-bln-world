@@ -29,4 +29,4 @@ Interlocuteur : **Henry Dankert**, Advanced Senior Hardware Developer (ingénieu
 ## Coûts et approvisionnement
 
 12. Coûts unitaires approximatifs pour la puce, la forme et le lecteur à 100, 1 000 et 10 000 pièces, afin que les clubs puissent planifier (ordre de grandeur seulement, pas d'offres).
-13. Existe-t-il des fabricants qui livrent des puces sans clés posées au préalable, afin que les clés ne soient créées qu'auprès de la commission des clubs ?
+13. Existe-t-il des fabricants qui livrent des puces sans clés posées au préalable, afin que les clés ne soient créées qu'auprès de la Clubcommission ?

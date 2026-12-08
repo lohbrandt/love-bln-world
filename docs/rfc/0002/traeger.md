@@ -27,7 +27,7 @@ Dazu kommt die **Signatur des Clubs** über diese 48 Byte: Ed25519, 64 Byte. Ein
 Folgen, die man kennen muss:
 
 - Das Erbgut wird auf 256 Stufen gerundet. Ein Fisch sieht danach minimal anders aus als vorher. Für die Optik reicht das; ob es für die Vererbung reicht, wird im Code getestet.
-- Prüfen der Signatur geht im Browser mit Web Crypto (Ed25519, in aktuellen Browsern vorhanden). Die Python-Standardbibliothek kann Ed25519 nicht. Der Server bleibt deshalb ohne Prüfung, oder das Projekt erlaubt dafür eine Bibliothek. Offene Entscheidung.
+- Prüfen der Signatur: im Browser mit Web Crypto (Ed25519, in aktuellen Browsern vorhanden), auf dem Rechner mit einer quelloffenen Python-Bibliothek für Ed25519. Die Python-Standardbibliothek kann Ed25519 nicht; für diese eine Aufgabe gilt deshalb eine Ausnahme von der Regel "nur Standardbibliothek" (Entscheidung von Steffen Lohbrandt, 8. Dezember 2026). Welche Bibliothek, wird bei der Umsetzung festgelegt.
 
 ## 2. Auf dem USB-Stick
 

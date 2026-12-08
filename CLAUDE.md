@@ -27,5 +27,5 @@ python3 src/riff.py panorama
 - Testgetrieben arbeiten (superpowers:test-driven-development); vor jedem PR Unit- und Browser-Tests laufen lassen.
 - Arbeit auf Branches, PR nach `develop`; `main` nur per PR von `develop`. Steffen reviewt und merged selbst.
 - Docs und RFC in sechs Sprachen (DE maßgeblich, EN, FR, ES, ZH, RU).
-- Python nur mit der Standardbibliothek; im Browser keine Abhängigkeiten aus dem Netz, nichts geht ins Internet.
+- Python nur mit der Standardbibliothek (einzige Ausnahme: eine quelloffene Ed25519-Bibliothek zum Prüfen der Fisch-Signaturen, RFC 0002); im Browser keine Abhängigkeiten aus dem Netz, nichts geht ins Internet.
 - Daten vom Stick sind Eingabe von außen: prüfen, klemmen, nur als Text anzeigen.

@@ -48,7 +48,7 @@ Non-objectifs :
 - Une signature empêche d'inventer de nouveaux poissons. Elle N'empêche PAS de copier les octets d'un poisson authentique, ni sur la clé ni sur une puce simple.
 - Les copies à la maison sont inoffensives : les poissons n'y se reproduisent pas (RFC 0001, 3.1).
 - Le moment décisif est celui où un poisson entre dans un club. À ce moment, il FAUT vérifier si ce poisson nage déjà ailleurs. À l'intérieur d'un club, une liste locale suffit. D'un club à l'autre, il faut un répertoire commun, et c'est précisément la tâche de la future blockchain.
-- Les puces à clé secrète (NTAG 424 DNA, DESFire) peuvent prouver qu'elles sont l'original. Cela n'aide toutefois que si la gestion des clés est proprement résolue. Une clé pour tous les clubs constituerait un point d'attaque unique. Cette question est ouverte et relève du CCC.
+- Les puces à clé secrète (NTAG 424 DNA, DESFire) peuvent prouver qu'elles sont l'original. Cela n'aide toutefois que si la gestion des clés est proprement résolue. Proposition, sous réserve de l'accord des deux parties : la Clubcommission détient la clé maîtresse, le CCC administre le système et le répertoire. Une clé unique dans tous les clubs constituerait un point d'attaque unique et est exclue.
 
 ## 5. Raccordement ultérieur à la blockchain
 

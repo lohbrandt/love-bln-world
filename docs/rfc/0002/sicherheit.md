@@ -30,7 +30,7 @@ Folgerungen:
 
 - Jeder Club MUSS beim Einchecken prüfen, ob die Kennung des Fischs gerade schon schwimmt. Innerhalb eines Clubs mit einer lokalen Liste, über Clubs hinweg nur mit einem gemeinsamen Verzeichnis.
 - Die Kennung wird bei jeder Ausgabe neu vergeben. Eine Kopie ist damit spätestens nach dem nächsten Clubbesuch des Originals wertlos.
-- Sichere Chips verschieben das Problem auf die Schlüsselverwaltung. Pro Chip ein eigener Schlüssel, abgeleitet aus einem Hauptschlüssel, ist üblich; wer den Hauptschlüssel hält, ist offen (Vorschlag: die Clubkommission, nicht jeder Club). Ein einziger Schlüssel in allen Clubs ist abzulehnen.
+- Sichere Chips verschieben das Problem auf die Schlüsselverwaltung. Pro Chip ein eigener Schlüssel, abgeleitet aus einem Hauptschlüssel, ist üblich; den Hauptschlüssel hält die Clubcommission, nicht jeder Club; das System und das Verzeichnis verwaltet der CCC (beides vorbehaltlich ihrer Zustimmung). Ein einziger Schlüssel in allen Clubs ist abzulehnen.
 - Es gibt keinen vollständigen Kopierschutz, solange zuhause offline und ohne Konto gelesen wird. Das ist gewollt: Zuhause vermehren sich Fische nicht, also schadet eine Kopie dort nicht.
 
 ## 4. Anonymität
@@ -43,7 +43,7 @@ Folgerungen:
 
 ## 5. Vorschlag für das spätere Verzeichnis (Blockchain)
 
-Nur als Diskussionsgrundlage für Clubcommission und CCC; die Umsetzung obliegt dem CCC (RFC 0001, 7).
+Nur als Diskussionsgrundlage für Clubcommission und CCC. Verwalter des Verzeichnisses ist der CCC, den Hauptschlüssel für die Chips hält die Clubcommission (vorbehaltlich ihrer Zustimmung); die Umsetzung obliegt dem CCC (RFC 0001, 7).
 
 - Eintrag "geboren": Hash des Fischs (SHA-256 über Kurzform und Signatur), Hashes der Eltern, Club, Tag. Keine Personen.
 - Eintrag "an Land" / "im Riff": nur Hash und Zustand, ohne Uhrzeit feiner als der Tag.

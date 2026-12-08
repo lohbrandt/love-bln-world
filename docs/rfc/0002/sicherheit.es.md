@@ -30,7 +30,7 @@ Conclusiones:
 
 - Cada club DEBE comprobar al registrar la entrada si el identificador del pez ya está nadando. Dentro de un club, con una lista local; entre clubes, solo con un registro común.
 - El identificador se asigna de nuevo en cada emisión. Así, una copia pierde su valor, a más tardar, tras la siguiente visita del original a un club.
-- Los chips seguros trasladan el problema a la gestión de claves. Es habitual una clave propia por chip, derivada de una clave maestra; quién guarda la clave maestra está abierto (propuesta: la comisión de clubes, no cada club). Una única clave en todos los clubes DEBE rechazarse.
+- Los chips seguros trasladan el problema a la gestión de claves. Es habitual una clave propia por chip, derivada de una clave maestra; la clave maestra la guarda la Clubcommission, no cada club; el sistema y el registro los administra el CCC (ambos sujetos a su aprobación). Una única clave en todos los clubes DEBE rechazarse.
 - No existe protección completa contra la copia mientras se lea en casa sin conexión y sin cuenta. Es intencionado: en casa los peces no se reproducen, de modo que una copia allí no perjudica.
 
 ## 4. Anonimato
@@ -43,7 +43,7 @@ Conclusiones:
 
 ## 5. Propuesta para el futuro registro (cadena de bloques)
 
-Solo como base de discusión para la Clubcommission y el CCC; la implementación corresponde al CCC (RFC 0001, 7).
+Solo como base de discusión para la Clubcommission y el CCC. El CCC administra el registro, la clave maestra de los chips la guarda la Clubcommission (sujeta a su aprobación); la implementación corresponde al CCC (RFC 0001, 7).
 
 - Entrada "nacido": hash del pez (SHA-256 sobre la forma abreviada y la firma), hashes de los progenitores, club, día. Ninguna persona.
 - Entrada "en tierra" / "en el arrecife": solo hash y estado, sin hora más precisa que el día.

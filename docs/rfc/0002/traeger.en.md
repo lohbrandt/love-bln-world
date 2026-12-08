@@ -27,7 +27,7 @@ To this is added the **signature of the club** over these 48 bytes: Ed25519, 64 
 Consequences to be aware of:
 
 - The genome is rounded to 256 steps. A fish then looks minimally different from before. For appearance this is sufficient; whether it is sufficient for inheritance will be tested in code.
-- Verifying the signature is possible in the browser with Web Crypto (Ed25519, available in current browsers). The Python standard library cannot do Ed25519. The server therefore stays without verification, or the project allows a library for it. Open decision.
+- Verifying the signature: in the browser with Web Crypto (Ed25519, available in current browsers), on the computer with an open-source Python library for Ed25519. The Python standard library cannot do Ed25519; for this one task an exception therefore applies to the rule "standard library only" (decision by Steffen Lohbrandt, 8 December 2026). Which library is determined during implementation.
 
 ## 2. On the USB Stick
 
