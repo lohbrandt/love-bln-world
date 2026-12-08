@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Riff">
+<meta name="theme-color" content="#000000">
+<title>Clownfisch-Riff</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; touch-action: none; }
+  canvas { position: fixed; display: block; image-rendering: auto; }
+  #messen { position: fixed; top: 6px; right: 10px; display: none; font: 13px ui-monospace, Menlo, monospace; color: #8f8; text-shadow: 0 0 3px #000; pointer-events: none; }
+  #start, #hilfe {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    font: 17px/1.5 -apple-system, system-ui, sans-serif; color: #ddd; background: rgba(0,0,0,.72);
+  }
+  #start button {
+    font: 600 22px -apple-system, system-ui, sans-serif; color: #000; background: #ff8700;
+    border: 0; border-radius: 14px; padding: 18px 30px; cursor: pointer;
+  }
+  .kasten { max-width: 34em; padding: 24px; text-align: center; }
+  .klein { color: #999; font-size: 15px; }
+  #hilfe { display: none; text-align: left; }
+  #hilfe table { border-collapse: collapse; }
+  #hilfe td { padding: 3px 14px 3px 0; vertical-align: top; }
+  kbd { font: 15px ui-monospace, Menlo, monospace; background: #333; border-radius: 4px; padding: 1px 6px; }
+  #meldung { color: #ffaf5f; }
+  #register { position: fixed; left: 12px; top: 12px; bottom: 12px; display: none; overflow: hidden; max-width: 46em; padding: 10px 16px;
+    font: 13px/1.45 ui-monospace, Menlo, monospace; color: #ddd; background: rgba(0,0,0,.78); border-radius: 10px; pointer-events: none; white-space: nowrap; }
+  /* Kescher der Fisch-Börse (Shift+H): Zeiger als Kescher, Hinweiszeile unten */
+  body.kescher canvas { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='14' cy='14' r='11' fill='rgba(255,255,255,.18)' stroke='%23ffaf5f' stroke-width='3'/%3E%3Cpath d='M22 22 L37 37' stroke='%23ffaf5f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 14 14, crosshair; }
+  #kescherzeile { position: fixed; left: 50%; bottom: 34px; transform: translateX(-50%); display: none; padding: 8px 16px; border-radius: 10px;
+    font: 15px -apple-system, system-ui, sans-serif; color: #ffd9a8; background: rgba(0,0,0,.78); pointer-events: none; white-space: nowrap; }
+  #register h3 { margin: 0 0 6px; font: 600 14px ui-monospace, Menlo, monospace; color: #ffaf5f; }
+  #register p { margin: 8px 0 0; color: #999; }
+</style>
+</head>
+<body>
+<canvas id="bild"></canvas>
+<div id="messen"></div>
+
+<div id="start"><div class="kasten">
+  <p><button id="los">Antippen zum Starten</button></p>
+  <p>Die Clownfische tanzen zu den Geräuschen im Raum.<br>Safari fragt dafür nach dem Mikrofon: bitte <b>Erlauben</b>.</p>
+  <p class="klein">Der Ton bleibt auf dem iPad, nur die Lautstärke wird benutzt.<br>
+     Ohne Mikrofon: Taste <kbd>D</kbd> oder <a href="#" id="demo" style="color:#ffaf5f">Demo starten</a>.</p>
+  <p id="meldung"></p>
+</div></div>
+
+<div id="register"></div>
+<div id="kescherzeile"></div>
+
+<div id="hilfe"><div class="kasten">
+  <table>
+    <tr><td><kbd>D</kbd></td><td>Demo an/aus (erfundene Musik statt Mikrofon)</td></tr>
+    <tr><td>Wischen ↑ ↓, <kbd>+</kbd> <kbd>−</kbd></td><td>Mikrofon empfindlicher / unempfindlicher (Korrektur zur Automatik)</td></tr>
+    <tr><td><kbd>M</kbd></td><td>Messanzeige (fps, Rechen- und Malzeit) an/aus</td></tr>
+    <tr><td><kbd>G</kbd></td><td>Leuchten an/aus (spart Rechenzeit am iPad)</td></tr>
+    <tr><td><kbd>F</kbd></td><td>Vollbild (wenn Safari es erlaubt)</td></tr>
+    <tr><td><kbd>R</kbd></td><td>Register der Fisch-Börse: wer lebt, wer wurde geboren, wer ist fort</td></tr>
+    <tr><td><kbd>Shift</kbd>+<kbd>H</kbd></td><td>Kescher an/aus: ein Klick fängt einen Fisch (höchstens zwei), <kbd>B</kbd> bringt einen zurück, <kbd>Esc</kbd> beendet</td></tr>
+    <tr><td><kbd>H</kbd> oder Tippen</td><td>diese Hilfe ein/aus</td></tr>
+  </table>
+  <p class="klein">Lautstärke treibt Tempo und Weite, ein plötzliches Geräusch (Klatschen) lässt die Fische erschrecken.</p>
+</div></div>
+
+<script src="riff.js"></script>
+<script src="welt.js"></script>
+<script src="klang.js"></script>
+<script src="raum.js"></script>
+<script src="raster.js"></script>
+<script src="fisch3d.js"></script>
+<script src="anemone3d.js"></script>
+<script src="qualle3d.js"></script>
+<script src="seepferd3d.js"></script>
+<script src="yuka.min.js"></script>
+<script src="bewegung.js"></script>
+<script src="tanz.js"></script>
+<script src="seepferde.js"></script>
+<script src="seestern3d.js"></script>
+<script src="stimmung.js"></script>
+<script src="begegnung.js"></script>
+<script src="verhalten.js"></script>
+<script src="brut.js"></script>
+<script src="leben.js"></script>
+<script src="boerse.js"></script>
+<script src="jagd.js"></script>
+<script src="szene3d.js"></script>
+<script src="register.js"></script>
+<script src="kescher.js"></script>
+<script src="maler.js"></script>
+<script>
+"use strict";
+const { Szene3D, Maler, Dynamik, Qualitaet, baender, demoSpektrum, Pegelregler } = window.Riff3D;
+const leinwand = document.getElementById("bild");
+const maler = new Maler(leinwand);
+const ZELLE_H = 14, SCHRIFT = 12;                   // CSS-Pixel je Zeichenzelle (Höhe) und Schriftgröße
+let zelleB = 8.4, spalten = 0, zeilen = 0, szene = null;
+let analyse = null, spektrum = null, abtastrate = 48000, FFT = 2048;
+const gespeichert = (n, d) => { const v = parseFloat(localStorage.getItem(n)); return v > 0 ? v : d; };
+let demo = false, korrektur = gespeichert("riff.korrektur", 1), messen = location.search.includes("messen");
+const dynamik = new Dynamik(), qualitaet = new Qualitaet();
+const regler = new Pegelregler(gespeichert("riff.auto", 1));
+let hinweis = "", hinweisBis = 0, letzteSpeicherung = 0;
+function korrigiere(f) {
+  korrektur = Math.max(0.25, Math.min(4, korrektur * f));
+  localStorage.setItem("riff.korrektur", korrektur.toFixed(3));
+  hinweis = "Empfindlichkeit " + (f > 1 ? "hoeher" : "niedriger") + ": Korrektur x" + korrektur.toFixed(2);
+  hinweisBis = performance.now() + 1500;
+}
+const messDiv = document.getElementById("messen");
+
+function groesse() {
+  const dprWunsch = parseFloat(new URLSearchParams(location.search).get("dpr"));
+  const dpr = dprWunsch > 0 ? dprWunsch : (window.devicePixelRatio || 1);
+  const probe = document.createElement("canvas").getContext("2d");
+  probe.font = SCHRIFT + "px ui-monospace, Menlo, monospace";
+  zelleB = probe.measureText("M").width || 8.4;
+  const { spalten: s, zeilen: z } = Riff3D.rasterMasse(innerWidth, innerHeight, zelleB, ZELLE_H, dpr);
+  if (s !== spalten || z !== zeilen) {
+    const d = szene ? szene.dichte : 1;
+    // Fisch-Börse: der Bestand zieht in die neue Szene um (beim Start aus dem Speicher)
+    const bo = Riff3D.boerseOptionen(location.search, localStorage);
+    if (szene && szene.leben) bo.stand = szene.leben.sichern();
+    spalten = s; zeilen = z; szene = new Szene3D(spalten, zeilen, 7, Object.assign(bo, { laichenSchnell: location.search.includes("laichen") ? 10 : 0 }));
+    szene.dichte = d;
+  }
+  const g = maler.groesse(spalten, zeilen, zelleB, ZELLE_H, dpr);
+  leinwand.style.width = g.breite + "px";
+  leinwand.style.height = g.hoehe + "px";
+  leinwand.style.left = Math.max(0, (innerWidth - g.breite) / 2) + "px";
+  leinwand.style.top = Math.max(0, (innerHeight - g.hoehe) / 2) + "px";
+}
+addEventListener("resize", groesse);
+
+async function mikrofon() {
+  const meldung = document.getElementById("meldung");
+  if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    meldung.textContent = "Safari erlaubt das Mikrofon hier nicht (nur über https:// oder http://localhost). Demo läuft.";
+    return false;
+  }
+  // AudioContext noch innerhalb der Tipp-Geste anlegen und starten: nach dem await wäre die Geste vorbei.
+  const audio = new (window.AudioContext || window.webkitAudioContext)();
+  audio.resume().catch(() => {});
+  try {
+    const strom = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+    });
+    analyse = audio.createAnalyser();
+    analyse.fftSize = FFT;
+    analyse.smoothingTimeConstant = 0.5;
+    analyse.minDecibels = -85;
+    analyse.maxDecibels = -25;
+    spektrum = new Uint8Array(analyse.frequencyBinCount);
+    abtastrate = audio.sampleRate;
+    audio.createMediaStreamSource(strom).connect(analyse);
+    // Siri, Anruf oder andere Audio-App unterbrechen den Ton auch bei sichtbarer Seite ("interrupted"):
+    // wieder anwerfen, sobald es geht; jedes Antippen versucht es ebenfalls.
+    const weiter = () => { if (!document.hidden && audio.state !== "running" && audio.state !== "closed") audio.resume().catch(() => {}); };
+    audio.onstatechange = weiter;
+    document.addEventListener("visibilitychange", weiter);
+    document.addEventListener("pointerdown", weiter);
+    // Mikrofonspur weg (z. B. Freigabe entzogen): ehrlich auf Demo umschalten statt still zu bleiben.
+    for (const spur of strom.getAudioTracks()) spur.addEventListener("ended", () => { analyse = null; });
+    return true;
+  } catch (e) {
+    audio.close().catch(() => {});
+    meldung.textContent = "Kein Mikrofon (" + e.name + "). Einstellungen → Safari → Mikrofon prüfen. Demo läuft.";
+    return false;
+  }
+}
+
+async function wachHalten() {            // iPad soll sich beim Zuschauen nicht sperren
+  try { if (navigator.wakeLock) await navigator.wakeLock.request("screen"); } catch (e) { /* egal */ }
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) wachHalten(); });
+
+async function starten(nurDemo) {
+  const ok = nurDemo ? false : await mikrofon();
+  demo = !ok;
+  if (ok || nurDemo) document.getElementById("start").style.display = "none";
+  else setTimeout(() => { document.getElementById("start").style.display = "none"; }, 3500);
+  wachHalten();
+}
+document.getElementById("los").addEventListener("click", () => starten(false));
+document.getElementById("demo").addEventListener("click", (e) => { e.preventDefault(); starten(true); });
+
+const hilfe = document.getElementById("hilfe");
+const hilfeUmschalten = () => { hilfe.style.display = hilfe.style.display === "flex" ? "none" : "flex"; };
+// Senkrecht wischen: je 40 px Korrektur ×1.25 (hoch = empfindlicher). Ein Wisch öffnet nicht die Hilfe.
+let wischY = null, gewischt = false;
+leinwand.addEventListener("pointerdown", (e) => { wischY = e.clientY; gewischt = false; });
+leinwand.addEventListener("pointermove", (e) => {
+  if (wischY === null) return;
+  const d = wischY - e.clientY;
+  if (Math.abs(d) >= 40) { korrigiere(d > 0 ? 1.25 : 1 / 1.25); wischY = e.clientY; gewischt = true; }
+});
+addEventListener("pointerup", () => { wischY = null; });
+addEventListener("pointercancel", () => { wischY = null; });
+leinwand.addEventListener("click", (e) => {
+  if (gewischt) { gewischt = false; return; }
+  if (kescherAn) {                  // Kescher: der Klick fängt, statt die Hilfe zu öffnen
+    const z = Riff3D.zelleAusKlick(e.clientX, e.clientY, leinwand.getBoundingClientRect(), spalten, zeilen, null);
+    kescher.szene = szene;
+    if (z) kescher.fange(z.spalte, z.zeile).then(melde);
+    return;
+  }
+  hilfeUmschalten();
+});
+hilfe.addEventListener("click", hilfeUmschalten);
+// Register der Fisch-Börse (Taste R): wird einmal je Sekunde neu geschrieben, solange es offen ist
+const registerDiv = document.getElementById("register");
+const registerZeigen = () => { if (szene && szene.leben) Riff3D.zeigeRegister(registerDiv, szene.leben.register, szene.leben.zeit); };
+const registerUmschalten = () => { const an = registerDiv.style.display !== "block"; registerDiv.style.display = an ? "block" : "none"; if (an) registerZeigen(); };
+let boerseGemerkt = 0;
+// Kescher (Shift+H): fängt Fische in den Börsenordner des Macs. Ohne den Server mit Ordner gibt es nur einen Hinweis.
+const kescherZeile = document.getElementById("kescherzeile"), netz = Riff3D.browserNetz();
+const kescher = new Riff3D.Kescher(netz, null, () => Riff3D.merke(szene, localStorage));
+let kescherAn = false, meldungBis = 0;
+function zeile() {
+  const text = performance.now() < meldungBis ? kescherZeile.dataset.meldung : kescherAn ? Riff3D.KESCHER_TEXT.modus : "";
+  kescherZeile.textContent = text;
+  kescherZeile.style.display = text ? "block" : "none";
+}
+function melde(text) {
+  if (!text) return;
+  kescherZeile.dataset.meldung = text; meldungBis = performance.now() + 4000;
+  zeile(); setTimeout(zeile, 4100);
+}
+function kescherSetzen(an) { kescherAn = an; document.body.classList.toggle("kescher", an); zeile(); }
+function kescherUmschalten() {
+  if (kescherAn) return kescherSetzen(false);
+  if (!szene || !szene.leben) return;
+  netz.da().then((da) => { if (da) kescherSetzen(true); else melde(Riff3D.KESCHER_TEXT.ohneMac); });
+}
+addEventListener("pagehide", () => Riff3D.merke(szene, localStorage));
+addEventListener("keydown", (e) => {
+  if (e.key === "H" && e.shiftKey) { kescherUmschalten(); return; }      // vor dem Kleinschreiben: H allein ist die Hilfe
+  if (kescherAn && e.key === "Escape") { kescherSetzen(false); return; }
+  if (kescherAn && e.key.toLowerCase() === "b") { kescher.szene = szene; kescher.bringe().then(melde); return; }
+  const k = e.key.toLowerCase();
+  if (k === "d") { demo = !demo || !analyse; document.getElementById("start").style.display = "none"; }
+  else if (k === "+" || k === "=") korrigiere(1.25);
+  else if (k === "-" || k === "−") korrigiere(1 / 1.25);
+  else if (k === "g") maler.leuchten = !maler.leuchten;
+  else if (k === "m") { messen = !messen; messDiv.style.display = messen ? "block" : "none"; }
+  else if (k === "h" || k === "?") hilfeUmschalten();
+  else if (k === "r" && szene && szene.leben) registerUmschalten();
+  else if (k === "f" && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+});
+
+const demoRoh = new Uint8Array(FFT / 2);
+let vorher = performance.now(), start = vorher;
+let mSumme = 0, mRechnen = 0, mMalen = 0, mAnzahl = 0, mStart = vorher;
+function bild(jetzt) {
+  const dt = Math.min(0.1, (jetzt - vorher) / 1000);
+  vorher = jetzt;
+  const t0 = performance.now();
+  let roh;
+  if (demo || !analyse) {
+    demoSpektrum((jetzt - start) / 1000, demoRoh, 48000, FFT);
+    roh = baender(demoRoh, 48000, FFT);
+    szene.quelle = "Demo   H = Hilfe";
+  } else {
+    analyse.getByteFrequencyData(spektrum);
+    roh = baender(spektrum, abtastrate, FFT);
+    regler.schritt(dt, roh, dynamik.z);
+    if (jetzt - letzteSpeicherung > 5000) { localStorage.setItem("riff.auto", regler.auto.toFixed(3)); letzteSpeicherung = jetzt; }
+    szene.quelle = jetzt < hinweisBis ? hinweis
+      : "iPad-Mikrofon  Empfindlichkeit auto x" + regler.auto.toFixed(1) + " Korrektur x" + korrektur.toFixed(2) + "   H = Hilfe";
+  }
+  const empfindlichkeit = demo || !analyse ? 1 : regler.auto * korrektur;
+  const k = dynamik.schritt(dt, roh, empfindlichkeit);
+  szene.schritt(dt, k);
+  const raster = szene.bild();
+  const t1 = performance.now();
+  maler.male(raster, szene.glut, szene.licht);
+  const t2 = performance.now();
+  mAnzahl++; mRechnen += t1 - t0; mMalen += t2 - t1;
+  if (jetzt - mStart >= 1000) {
+    const sek = (jetzt - mStart) / 1000;
+    const rechnen = mRechnen / mAnzahl, malen = mMalen / mAnzahl;
+    szene.dichte = qualitaet.schritt(sek, rechnen + malen);
+    if (messen) messDiv.textContent = Math.round(mAnzahl / sek) + " fps  rechnen " + rechnen.toFixed(1) + "  malen " + malen.toFixed(1) + "  dichte " + szene.dichte.toFixed(1) + "  glanz " + (maler.leuchten ? "an" : "aus") + "  dpr " + leinwand.width / parseFloat(leinwand.style.width);
+    mAnzahl = 0; mRechnen = 0; mMalen = 0; mStart = jetzt;
+    if (registerDiv.style.display === "block") registerZeigen();
+    if (jetzt - boerseGemerkt > 5000) { Riff3D.merke(szene, localStorage); boerseGemerkt = jetzt; }
+  }
+  requestAnimationFrame(bild);
+}
+
+groesse();
+if (messen) messDiv.style.display = "block";
+if (new URLSearchParams(location.search).get("glanz") === "0") maler.leuchten = false;
+if (location.search.includes("demo")) starten(true);
+requestAnimationFrame(bild);
+if ("serviceWorker" in navigator && window.isSecureContext) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});   // danach geht es auch ohne iSH
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Riff-Panorama</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { position: fixed; left: 0; top: 0; display: block; }
+  #messen { position: fixed; top: 6px; right: 10px; display: none; font: 13px ui-monospace, Menlo, monospace; color: #8f8; text-shadow: 0 0 3px #000; pointer-events: none; }
+  #start, #hilfe {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    font: 17px/1.5 -apple-system, system-ui, sans-serif; color: #ddd; background: rgba(0,0,0,.72);
+  }
+  #start button {
+    font: 600 22px -apple-system, system-ui, sans-serif; color: #000; background: #ff8700;
+    border: 0; border-radius: 14px; padding: 18px 30px; cursor: pointer;
+  }
+  .kasten { max-width: 36em; padding: 24px; text-align: center; }
+  .klein { color: #999; font-size: 15px; }
+  #hilfe { display: none; text-align: left; }
+  #hilfe table { border-collapse: collapse; }
+  #hilfe td { padding: 3px 14px 3px 0; vertical-align: top; }
+  kbd { font: 15px ui-monospace, Menlo, monospace; background: #333; border-radius: 4px; padding: 1px 6px; }
+  #meldung { color: #ffaf5f; }
+  #register { position: fixed; left: 12px; top: 12px; bottom: 12px; display: none; overflow: hidden; max-width: 46em; padding: 10px 16px;
+    font: 13px/1.45 ui-monospace, Menlo, monospace; color: #ddd; background: rgba(0,0,0,.78); border-radius: 10px; pointer-events: none; white-space: nowrap; }
+  /* Kescher der Fisch-Börse (Shift+H): Zeiger als Kescher, Hinweiszeile unten */
+  body.kescher canvas { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='14' cy='14' r='11' fill='rgba(255,255,255,.18)' stroke='%23ffaf5f' stroke-width='3'/%3E%3Cpath d='M22 22 L37 37' stroke='%23ffaf5f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 14 14, crosshair; }
+  #kescherzeile { position: fixed; left: 50%; bottom: 34px; transform: translateX(-50%); display: none; padding: 8px 16px; border-radius: 10px;
+    font: 15px -apple-system, system-ui, sans-serif; color: #ffd9a8; background: rgba(0,0,0,.78); pointer-events: none; white-space: nowrap; }
+  #register h3 { margin: 0 0 6px; font: 600 14px ui-monospace, Menlo, monospace; color: #ffaf5f; }
+  #register p { margin: 8px 0 0; color: #999; }
+</style>
+</head>
+<body>
+<canvas id="bild"></canvas>
+<div id="messen"></div>
+
+<div id="start"><div class="kasten">
+  <p><button id="los">Starten</button></p>
+  <p>Je Monitor ein Fenster: dieses Fenster auf seinen Monitor ziehen, dann starten.<br>
+     Alle Fenster zusammen zeigen ein Riff.</p>
+  <p class="klein">Ein Fenster hört die Musik über das Mikrofon (bitte <b>Erlauben</b>) und leitet.<br>
+     Der Ton bleibt auf dem Rechner. Ohne Mikrofon schwimmen die Tiere frei; Demo-Musik mit Taste <kbd>D</kbd>.</p>
+  <p id="meldung"></p>
+</div></div>
+
+<div id="register"></div>
+<div id="kescherzeile"></div>
+
+<div id="hilfe"><div class="kasten">
+  <table>
+    <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Zeichen in diesem Fenster kleiner / größer</td></tr>
+    <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Ausschnitt in diesem Fenster höher / tiefer</td></tr>
+    <tr><td><kbd>D</kbd></td><td>Demo an/aus (erfundene Musik statt Mikrofon)</td></tr>
+    <tr><td><kbd>+</kbd> <kbd>−</kbd></td><td>Mikrofon empfindlicher / unempfindlicher</td></tr>
+    <tr><td><kbd>G</kbd></td><td>Leuchten an/aus, in allen Fenstern</td></tr>
+    <tr><td><kbd>M</kbd></td><td>Messanzeige in diesem Fenster</td></tr>
+    <tr><td><kbd>F</kbd></td><td>Vollbild</td></tr>
+    <tr><td><kbd>R</kbd></td><td>Register der Fisch-Börse in diesem Fenster</td></tr>
+    <tr><td><kbd>Shift</kbd>+<kbd>H</kbd></td><td>Kescher an/aus: ein Klick fängt einen Fisch (höchstens zwei), <kbd>B</kbd> bringt einen zurück, <kbd>Esc</kbd> beendet</td></tr>
+    <tr><td><kbd>H</kbd> oder Klick</td><td>diese Hilfe ein/aus</td></tr>
+  </table>
+  <p class="klein">Jedes Fenster muss sichtbar bleiben: ein verdecktes Fenster hält der Browser an.</p>
+</div></div>
+
+<script src="riff.js"></script>
+<script src="welt.js"></script>
+<script src="klang.js"></script>
+<script src="raum.js"></script>
+<script src="raster.js"></script>
+<script src="fisch3d.js"></script>
+<script src="anemone3d.js"></script>
+<script src="qualle3d.js"></script>
+<script src="seepferd3d.js"></script>
+<script src="yuka.min.js"></script>
+<script src="bewegung.js"></script>
+<script src="tanz.js"></script>
+<script src="regie.js"></script>
+<script src="seepferde.js"></script>
+<script src="seestern3d.js"></script>
+<script src="stimmung.js"></script>
+<script src="begegnung.js"></script>
+<script src="verhalten.js"></script>
+<script src="schwarm.js"></script>
+<script src="quallenzug.js"></script>
+<script src="krebs3d.js"></script>
+<script src="krebse.js"></script>
+<script src="schildkroete3d.js"></script>
+<script src="schildkroeten.js"></script>
+<script src="brut.js"></script>
+<script src="leben.js"></script>
+<script src="boerse.js"></script>
+<script src="jagd.js"></script>
+<script src="szene3d.js"></script>
+<script src="register.js"></script>
+<script src="kescher.js"></script>
+<script src="maler.js"></script>
+<script src="fenster.js"></script>
+<script src="broadcast-channel.min.js"></script>
+<script src="verbund.js"></script>
+<script src="panorama.js"></script>
+</body>
+</html>

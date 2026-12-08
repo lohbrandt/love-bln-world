@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quallen-Probe</title>
+<link rel="icon" href="data:,">
+<!-- Prüfseite für Playwright: Demo-Klang direkt, ohne Startknopf. Wird nicht ausgeliefert. -->
+<style>
+  html, body { margin: 0; height: 100%; background: #07020f; overflow: hidden; }
+  canvas { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; display: block; }
+</style>
+</head>
+<body>
+<canvas id="bild"></canvas>
+<script src="riff.js"></script>
+<script src="klang.js"></script>
+<script src="quallen.js"></script>
+<script src="quallen-netz.js"></script>
+<script src="leuchtbild.js"></script>
+<script>
+"use strict";
+const { demoSpektrum, baender, Dynamik, Schwarm, Leuchtbild } = window.Riff3D;
+const FFT = 2048, RATE = 48000;
+const leinwand = document.getElementById("bild");
+const leuchtbild = new Leuchtbild(leinwand);
+const dynamik = new Dynamik();
+const schwarm = new Schwarm(11, 6, innerWidth / innerHeight);
+const demoRoh = new Uint8Array(FFT / 2);
+const verlust = leuchtbild.gl.getExtension("WEBGL_lose_context");   // vorab holen: im verlorenen Zustand gibt es keins
+
+function groesse() {
+  leuchtbild.groesse(innerWidth, innerHeight, window.devicePixelRatio || 1, 1);
+  schwarm.groesse(innerWidth / innerHeight);
+}
+addEventListener("resize", groesse);
+groesse();
+
+// Echte Bildrate aus dem Abstand der Bilder (Ring der letzten 120 Abstände)
+const abstaende = new Float32Array(120);
+let abstandKopf = 0, abstandZahl = 0;
+
+const start = performance.now();
+let vorher = start, angehalten = false;
+function bild(jetzt) {
+  const dt = Math.min(0.1, Math.max(0, (jetzt - vorher) / 1000));
+  if (jetzt > vorher) {
+    abstaende[abstandKopf] = jetzt - vorher; abstandKopf = (abstandKopf + 1) % abstaende.length;
+    if (abstandZahl < abstaende.length) abstandZahl++;
+  }
+  vorher = jetzt;
+  if (dt > 0 && !angehalten) {
+    demoSpektrum((jetzt - start) / 1000, demoRoh, RATE, FFT);
+    const k = dynamik.schritt(dt, baender(demoRoh, RATE, FFT));
+    schwarm.schritt(dt, k);
+    leuchtbild.male(schwarm, dt, 1);
+  }
+  requestAnimationFrame(bild);
+}
+requestAnimationFrame(bild);
+
+window.probe = () => leuchtbild.probe();
+window.fps = () => {
+  let s = 0;
+  for (let i = 0; i < abstandZahl; i++) s += abstaende[i];
+  return abstandZahl ? Math.round(1000 * abstandZahl / s * 10) / 10 : 0;
+};
+// Seitenverhältnis einer Glocke im Bild messen: Ablauf anhalten, nur Qualle i mit fester Kontraktion
+// ruhend zeichnen (ohne Bloom), dann Pixel oberhalb des Glockenrands auswerten (Tentakel und Fransen liegen darunter).
+window.glockeMessen = (i, kontraktion) => {
+  angehalten = true;
+  // Glocke auf feste Höhe 0.4 (sonst ragt sie oben aus dem Bild), Tentakel weit unter das Bild (stören die Messung nicht)
+  const q = schwarm.quallen[i], kAlt = q.kontraktion, yAlt = q.y;
+  q.kontraktion = kontraktion; q.y = 0.4;
+  const weg = new Float32Array(schwarm.tentakel(i).length).fill(-5), still = new Float32Array(schwarm.funkeln(i).length);
+  const einzeln = { quallen: [q], seitenverhaeltnis: schwarm.seitenverhaeltnis, tentakel: () => weg, funkeln: () => still };
+  for (let n = 0; n < 240; n++) leuchtbild.male(einzeln, 1 / 60, 0);
+  const gl = leuchtbild.gl, b = leuchtbild.breite, h = leuchtbild.hoehe;
+  leuchtbild.bild(1 - leuchtbild.neu);
+  const px = new Uint8Array(b * h * 4);
+  gl.readPixels(0, 0, b, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  const randZeile = Math.ceil(q.y * h) + 1;           // y nach oben, readPixels-Zeile 0 ist unten
+  let xMin = b, xMax = -1, yMax = -1;
+  for (let y = Math.max(0, randZeile); y < h; y++) for (let x = 0; x < b; x++) {
+    const o = 4 * (y * b + x);
+    if (Math.max(px[o], px[o + 1], px[o + 2]) >= 40) { if (x < xMin) xMin = x; if (x > xMax) xMax = x; if (y > yMax) yMax = y; }
+  }
+  q.kontraktion = kAlt; q.y = yAlt;
+  angehalten = false;
+  const breite = xMax - xMin + 1, hoehe = yMax - randZeile + 1;
+  const sollB = q.groesse * (1 - 0.35 * kontraktion) * h, sollH = 0.6 * q.groesse * (1 + 0.25 * kontraktion) * h;
+  return { breite, hoehe, verhaeltnis: Math.round(breite / hoehe * 100) / 100,
+    soll: { breite: Math.round(sollB), hoehe: Math.round(sollH), verhaeltnis: Math.round(sollB / sollH * 100) / 100 } };
+};
+// Mittlere Kontraktion aller Quallen über s Sekunden im laufenden Demo-Ablauf
+window.kontraktionMitteln = (s) => new Promise((fertig) => {
+  let summe = 0, n = 0;
+  const id = setInterval(() => { for (const q of schwarm.quallen) { summe += q.kontraktion; n++; } }, 20);
+  setTimeout(() => { clearInterval(id); fertig(Math.round(summe / n * 100) / 100); }, s * 1000);
+});
+window.kontextVerlieren = () => verlust.loseContext();
+window.kontextHolen = () => verlust.restoreContext();
+</script>
+</body>
+</html>

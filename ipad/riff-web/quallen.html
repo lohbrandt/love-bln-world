@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Quallen">
+<meta name="theme-color" content="#07020f">
+<title>Neon-Quallen</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #07020f; overflow: hidden; touch-action: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #messen { position: fixed; top: 6px; right: 10px; display: none; font: 13px ui-monospace, Menlo, monospace; color: #8f8; text-shadow: 0 0 3px #000; pointer-events: none; }
+  #start, #hilfe {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    font: 17px/1.5 -apple-system, system-ui, sans-serif; color: #ddd; background: rgba(7,2,15,.72);
+  }
+  #start button {
+    font: 600 22px -apple-system, system-ui, sans-serif; color: #07020f; background: #ff3df2;
+    border: 0; border-radius: 14px; padding: 18px 30px; cursor: pointer;
+  }
+  .kasten { max-width: 34em; padding: 24px; text-align: center; }
+  .klein { color: #999; font-size: 15px; }
+  #hilfe { display: none; text-align: left; }
+  #hilfe table { border-collapse: collapse; }
+  #hilfe td { padding: 3px 14px 3px 0; vertical-align: top; }
+  kbd { font: 15px ui-monospace, Menlo, monospace; background: #333; border-radius: 4px; padding: 1px 6px; }
+  #meldung { color: #ff9ff6; }
+</style>
+</head>
+<body>
+<canvas id="bild"></canvas>
+<div id="messen"></div>
+
+<div id="start"><div class="kasten">
+  <p><button id="los">Antippen zum Starten</button></p>
+  <p>Neon-Quallen schweben und pulsieren zu den Geräuschen im Raum.<br>Safari fragt dafür nach dem Mikrofon: bitte <b>Erlauben</b>.</p>
+  <p class="klein">Der Ton bleibt auf dem iPad, nur die Lautstärke wird benutzt.<br>
+     Ohne Mikrofon: Taste <kbd>D</kbd> oder <a href="#" id="demo" style="color:#ff9ff6">Demo starten</a>.</p>
+  <p id="meldung"></p>
+</div></div>
+
+<div id="hilfe"><div class="kasten">
+  <table>
+    <tr><td><kbd>D</kbd></td><td>Demo an/aus (erfundene Musik statt Mikrofon)</td></tr>
+    <tr><td><kbd>+</kbd> <kbd>−</kbd></td><td>Mikrofon empfindlicher / unempfindlicher</td></tr>
+    <tr><td><kbd>M</kbd></td><td>Messanzeige (fps, Bildabstand, Auflösung) an/aus</td></tr>
+    <tr><td><kbd>G</kbd></td><td>Leuchten an/aus (spart Grafikleistung)</td></tr>
+    <tr><td><kbd>S</kbd></td><td>Schwimmer: sofort eine Gruppe hereinschicken</td></tr>
+    <tr><td><kbd>F</kbd></td><td>Vollbild (wenn Safari es erlaubt)</td></tr>
+    <tr><td><kbd>H</kbd> oder Tippen</td><td>diese Hilfe ein/aus</td></tr>
+  </table>
+  <p class="klein">Der Bass lässt die Quallen pulsen, ein plötzliches Geräusch (Klatschen) färbt sie um.</p>
+</div></div>
+
+<script src="riff.js"></script>
+<script src="klang.js"></script>
+<script src="quallen.js"></script>
+<script src="quallen-netz.js"></script>
+<script src="leuchtbild.js"></script>
+<script>
+"use strict";
+const { demoSpektrum, baender, Dynamik, Schwarm, Regler, Leuchtbild } = window.Riff3D;
+const leinwand = document.getElementById("bild");
+const leuchtbild = new Leuchtbild(leinwand);
+const dynamik = new Dynamik(), regler = new Regler();
+const schwarm = new Schwarm(11, 6, leinwand.clientWidth / leinwand.clientHeight);
+const messDiv = document.getElementById("messen");
+let analyse = null, spektrum = null, abtastrate = 48000, audio = null, quelle = null;
+const FFT = 2048;
+let demo = false, empfindlichkeit = 1, glanz = 1, messen = location.search.includes("messen");
+let skala = regler.skala;
+
+function groesse() {
+  const dprWunsch = parseFloat(new URLSearchParams(location.search).get("dpr"));
+  const dpr = dprWunsch > 0 ? dprWunsch : (window.devicePixelRatio || 1);
+  leuchtbild.groesse(leinwand.clientWidth, leinwand.clientHeight, dpr, skala);
+  schwarm.groesse(leinwand.clientWidth / leinwand.clientHeight);
+}
+addEventListener("resize", groesse);
+groesse();
+
+async function mikrofon() {
+  const meldung = document.getElementById("meldung");
+  if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    meldung.textContent = "Safari erlaubt das Mikrofon hier nicht (nur über https:// oder http://localhost). Demo läuft.";
+    return false;
+  }
+  // AudioContext noch innerhalb der Tipp-Geste anlegen und starten: nach dem await wäre die Geste vorbei.
+  // Ein vorhandener Context wird wiederverwendet (nie ein zweiter).
+  const neuerContext = !audio;
+  if (neuerContext) audio = new (window.AudioContext || window.webkitAudioContext)();
+  audio.resume().catch(() => {});
+  try {
+    const strom = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+    });
+    analyse = audio.createAnalyser();
+    analyse.fftSize = FFT;
+    analyse.smoothingTimeConstant = 0.5;
+    analyse.minDecibels = -85;
+    analyse.maxDecibels = -25;
+    spektrum = new Uint8Array(analyse.frequencyBinCount);
+    abtastrate = audio.sampleRate;
+    if (quelle) quelle.disconnect();
+    quelle = audio.createMediaStreamSource(strom);
+    quelle.connect(analyse);
+    // Siri, Anruf oder andere Audio-App unterbrechen den Ton auch bei sichtbarer Seite ("interrupted"):
+    // wieder anwerfen, sobald es geht; jedes Antippen versucht es ebenfalls.
+    const weiter = () => { if (!document.hidden && audio.state !== "running" && audio.state !== "closed") audio.resume().catch(() => {}); };
+    if (neuerContext) {
+      audio.onstatechange = weiter;
+      document.addEventListener("visibilitychange", weiter);
+      document.addEventListener("pointerdown", weiter);
+    }
+    // Mikrofonspur weg (z. B. Freigabe entzogen): die Demo läuft weiter, Startknopf und Meldung kommen zurück.
+    for (const spur of strom.getAudioTracks()) spur.addEventListener("ended", () => {
+      if (quelle) quelle.disconnect();
+      quelle = null; analyse = null; demo = true;
+      meldung.textContent = "Mikrofon getrennt – Antippen zum Fortsetzen";
+      document.getElementById("start").style.display = "flex";
+      document.getElementById("los").disabled = false;
+    });
+    return true;
+  } catch (e) {
+    if (neuerContext) { audio.close().catch(() => {}); audio = null; }
+    meldung.textContent = "Kein Mikrofon (" + e.name + "). Einstellungen → Safari → Mikrofon prüfen. Demo läuft.";
+    return false;
+  }
+}
+
+async function wachHalten() {            // iPad soll sich beim Zuschauen nicht sperren
+  try { if (navigator.wakeLock) await navigator.wakeLock.request("screen"); } catch (e) { /* egal */ }
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) wachHalten(); });
+
+async function starten(nurDemo) {
+  const los = document.getElementById("los");
+  if (!nurDemo) los.disabled = true;     // kein zweiter Tipp, bis getUserMedia fertig ist
+  const ok = nurDemo ? false : await mikrofon();
+  los.disabled = false;
+  if (ok) document.getElementById("meldung").textContent = "";
+  demo = !ok;
+  if (ok || nurDemo) document.getElementById("start").style.display = "none";
+  else setTimeout(() => { document.getElementById("start").style.display = "none"; }, 3500);
+  wachHalten();
+}
+document.getElementById("los").addEventListener("click", () => starten(false));
+document.getElementById("demo").addEventListener("click", (e) => { e.preventDefault(); starten(true); });
+
+const hilfe = document.getElementById("hilfe");
+const hilfeUmschalten = () => { hilfe.style.display = hilfe.style.display === "flex" ? "none" : "flex"; };
+leinwand.addEventListener("click", hilfeUmschalten);
+hilfe.addEventListener("click", hilfeUmschalten);
+addEventListener("keydown", (e) => {
+  const k = e.key.toLowerCase();
+  if (k === "d") { demo = !demo || !analyse; document.getElementById("start").style.display = "none"; }
+  else if (k === "+" || k === "=") empfindlichkeit = Math.min(8, empfindlichkeit * 1.25);
+  else if (k === "-" || k === "−") empfindlichkeit = Math.max(0.25, empfindlichkeit / 1.25);
+  else if (k === "s") schwarm.schwimmerLos();
+  else if (k === "g") glanz = glanz ? 0 : 1;
+  else if (k === "m") { messen = !messen; messDiv.style.display = messen ? "block" : "none"; }
+  else if (k === "h" || k === "?") hilfeUmschalten();
+  else if (k === "f" && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+});
+
+const demoRoh = new Uint8Array(FFT / 2);
+let vorher = performance.now(), start = vorher;
+let mSumme = 0, mAnzahl = 0, mStart = vorher;
+function bild(jetzt) {
+  const dt = Math.min(0.1, Math.max(0, (jetzt - vorher) / 1000));
+  const abstand = jetzt - vorher;
+  vorher = jetzt;
+  if (dt > 0) {
+    let roh;
+    if (demo || !analyse) {
+      demoSpektrum((jetzt - start) / 1000, demoRoh, 48000, FFT);
+      roh = baender(demoRoh, 48000, FFT);
+    } else {
+      analyse.getByteFrequencyData(spektrum);
+      roh = baender(spektrum, abtastrate, FFT);
+    }
+    const k = dynamik.schritt(dt, roh, empfindlichkeit);
+    schwarm.schritt(dt, k);
+    leuchtbild.male(schwarm, dt, glanz);
+    // Qualitätsregler: echter Bildabstand aus den rAF-Zeitstempeln; Puffer nur bei Stufenwechsel neu
+    const neu = regler.schritt(abstand);
+    if (neu !== skala) { skala = neu; groesse(); }
+    mSumme += abstand; mAnzahl++;
+  }
+  if (jetzt - mStart >= 1000) {
+    if (messen && mAnzahl) {
+      messDiv.textContent = Math.round(1000 * mAnzahl / mSumme) + " fps  Bildabstand " + (mSumme / mAnzahl).toFixed(1) +
+        " ms  skala " + skala + "  glanz " + (glanz ? "an" : "aus") + "  Puffer " + leuchtbild.breite + "x" + leuchtbild.hoehe;
+    }
+    mSumme = 0; mAnzahl = 0; mStart = jetzt;
+  }
+  requestAnimationFrame(bild);
+}
+
+if (messen) messDiv.style.display = "block";
+if (location.search.includes("demo")) starten(true);
+requestAnimationFrame(bild);
+if ("serviceWorker" in navigator && window.isSecureContext) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});   // danach geht es auch ohne iSH
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+
+# Fisch-Börse: Demo-Ordner mit gefangenen Fischen
+ipad/boerse-demo/
