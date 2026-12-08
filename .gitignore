@@ -3,3 +3,4 @@ node_modules/
 
 # Fisch-Börse: Demo-Ordner mit gefangenen Fischen
 ipad/boerse-demo/
+__pycache__/

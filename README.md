@@ -9,25 +9,56 @@ Ziel: das Nachtleben und den Gedanken hinter Social Media frei und divers gestal
 
 Von mi (@lohbrandt), gebaut mit Claude Code.
 
-## Starten (Mac)
+## Installieren und starten
+
+Schritt für Schritt, auch ohne Programmiererfahrung (Terminal öffnen, Python und Git installieren, VS Code,
+GitHub Desktop, `git clone`, `git pull`, Starten):
+**[Deutsch](docs/installation/INSTALLATION.de.md)** · [English](docs/installation/INSTALLATION.en.md) ·
+[Français](docs/installation/INSTALLATION.fr.md) · [Español](docs/installation/INSTALLATION.es.md) ·
+[中文](docs/installation/INSTALLATION.zh.md) · [Русский](docs/installation/INSTALLATION.ru.md)
+
+### Kurz: Terminal öffnen
+
+| System | |
+|---|---|
+| macOS | `Cmd` + `Leertaste`, „Terminal“ tippen, Eingabetaste |
+| Windows | `Windows-Taste`, „PowerShell“ tippen, Eingabetaste |
+| Linux | `Strg` + `Alt` + `T` |
+
+In VS Code: Menü **Terminal → New Terminal**. In GitHub Desktop: **Repository → Open in Terminal**.
+
+### Kurz: holen, aktualisieren, starten
 
 ```sh
-ipad/panorama            # startet den kleinen Webserver und öffnet das Panorama
+git clone https://github.com/lohbrandt/love-bln-world.git   # einmal: Projekt holen
+cd love-bln-world
+git pull                                                     # später: Neuerungen holen
+
+python3 ipad/riff.py zuhause --stick /Volumes/STICK          # dein Fisch zu Hause (Windows: py ipad\riff.py zuhause --stick E:\)
+python3 ipad/riff.py panorama                                # das ganze Riff des Clubs
 ```
 
-Je Monitor ein Browserfenster, dann „Antippen zum Starten“. Einzelbild: `http://localhost:8010/index.html`.
-`?boerse` läuft zehnmal so schnell (zum Vorführen), `?boerse=0` schaltet die Börse aus.
+Ohne Terminal: [GitHub Desktop](https://desktop.github.com/) → **File → Clone Repository → URL** →
+`https://github.com/lohbrandt/love-bln-world`; Updates mit **Fetch origin** / **Pull origin**.
+
+Die zwei Ansichten:
+
+- **Zuhause** (`zuhause.html`): Die Kamera folgt deinem Fisch vom Stick, er tanzt zur Musik. Beim ersten Start
+  wird zufällig Fisch 1 oder 2 gewählt, danach immer der Fisch, der frisch aus dem Club kam. Zu Hause gibt es
+  keinen Nachwuchs.
+- **Panorama** (`panorama.html`): das ganze Riff, je Monitor ein Browserfenster, dann „Antippen zum Starten“.
+  `?boerse` läuft zehnmal so schnell (zum Vorführen), `?boerse=0` schaltet die Börse aus.
 
 | Taste | |
 |---|---|
-| `R` | Register: wer lebt, wer geboren wurde, wer fort ist |
-| `Shift`+`H` | Kescher: Klick fängt einen Fisch (höchstens zwei je Stick) |
-| `B` | einen Fisch vom Stick zurückbringen (höchstens einer) |
+| `R` | Register: wer lebt, wer geboren wurde, wer fort ist (Panorama) |
+| `Shift`+`H` | Kescher: Klick fängt einen Fisch (höchstens zwei je Stick, Panorama) |
+| `B` | einen Fisch vom Stick zurückbringen (höchstens einer, Panorama) |
 | `D` | Demo-Musik statt Mikrofon |
 | `H` | Hilfe |
 
-Gefangene Fische liegen als Dateien in `ipad/boerse-demo/`; ein anderer Ordner (USB-Stick):
-`PANORAMA_BOERSE=/Volumes/STICK ipad/panorama`.
+Am Mac geht das Panorama weiterhin auch mit `ipad/panorama` (Ordner: `PANORAMA_BOERSE=/Volumes/STICK ipad/panorama`).
+Für Claude Code gibt es den Skill [`.claude/skills/riff-app`](.claude/skills/riff-app/SKILL.md).
 
 Alles Weitere steht in [`ipad/riff-web/ANLEITUNG.md`](ipad/riff-web/ANLEITUNG.md). Dort ist auch die
 Fassung für das iPad beschrieben; das Skript dafür (`ipad/ipad`) liegt nicht in diesem Repository.
@@ -44,13 +75,15 @@ Fassung für das iPad beschrieben; das Skript dafür (`ipad/ipad`) liegt nicht i
 - [`docs/anfrage-anthropic.md`](docs/anfrage-anthropic.md) – Anfrage an Anthropic (Mail, Entwurf)
 - [`docs/bilder/`](docs/bilder/) – vier Bilder: Register, Kescher, Raubfisch, Panorama
 
-Stand: erster Entwurf. Das Programm für zu Hause (der Fisch auf dem Stick lebt weiter) ist noch nicht gebaut.
+Stand: erster Entwurf. Die Ansicht für zu Hause zeigt den Fisch vom Stick; pflegen und sterben (Tamagotchi) sind noch nicht gebaut.
 
 ## Tests
 
 ```sh
 node --test ipad/riff-web/*.test.js
 python3 ipad/panorama_server_test.py
+python3 ipad/zuhause_server_test.py
+python3 ipad/riff_test.py
 ```
 
 ## Lizenz

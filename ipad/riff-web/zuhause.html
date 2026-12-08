@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Clownfisch-Riff · Zuhause</title>
+<!-- zuhause.html – dein Fisch zu Hause: die Kamera folgt dem Fisch vom Stick (GET /zuhause/fisch, riff.py zuhause).
+     Kein Kescher, keine Börse, kein Nachwuchs. Texte in sechs Sprachen nach Browsersprache (zuhause.js). -->
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; touch-action: none; }
+  canvas { position: fixed; display: block; }
+  #start { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    font: 17px/1.5 -apple-system, system-ui, sans-serif; color: #ddd; background: rgba(0,0,0,.72); }
+  #start button { font: 600 22px -apple-system, system-ui, sans-serif; color: #000; background: #ff8700;
+    border: 0; border-radius: 14px; padding: 18px 30px; cursor: pointer; }
+  #start a { color: #ffaf5f; }
+  .kasten { max-width: 34em; padding: 24px; text-align: center; }
+  #name { position: fixed; left: 50%; bottom: 34px; transform: translateX(-50%); padding: 8px 16px; border-radius: 10px;
+    font: 16px -apple-system, system-ui, sans-serif; color: #ffd9a8; background: rgba(0,0,0,.6); pointer-events: none; white-space: nowrap; }
+  #meldung { color: #ffaf5f; }
+</style>
+</head>
+<body>
+<canvas id="bild"></canvas>
+<div id="name"></div>
+<div id="start"><div class="kasten">
+  <p><button id="los"></button></p>
+  <p id="t-mikrofon"></p>
+  <p><a href="#" id="demo"></a></p>
+  <p id="meldung"></p>
+</div></div>
+<script src="riff.js"></script>
+<script src="welt.js"></script>
+<script src="klang.js"></script>
+<script src="raum.js"></script>
+<script src="raster.js"></script>
+<script src="fisch3d.js"></script>
+<script src="anemone3d.js"></script>
+<script src="qualle3d.js"></script>
+<script src="seepferd3d.js"></script>
+<script src="yuka.min.js"></script>
+<script src="bewegung.js"></script>
+<script src="tanz.js"></script>
+<script src="seepferde.js"></script>
+<script src="seestern3d.js"></script>
+<script src="stimmung.js"></script>
+<script src="begegnung.js"></script>
+<script src="verhalten.js"></script>
+<script src="brut.js"></script>
+<script src="leben.js"></script>
+<script src="boerse.js"></script>
+<script src="jagd.js"></script>
+<script src="szene3d.js"></script>
+<script src="maler.js"></script>
+<script src="zuhause.js"></script>
+<script>
+"use strict";
+const { Szene3D, Maler, Dynamik, Qualitaet, baender, demoSpektrum, Pegelregler } = window.Riff3D;
+const sprache = Riff3D.sprache(navigator.language), T = Riff3D.TEXTE[sprache];
+document.documentElement.lang = sprache;
+document.getElementById("los").textContent = T.start;
+document.getElementById("t-mikrofon").textContent = T.mikrofon;
+document.getElementById("demo").textContent = T.demo;
+const meldung = document.getElementById("meldung"), nameDiv = document.getElementById("name");
+
+const leinwand = document.getElementById("bild"), maler = new Maler(leinwand);
+const ZELLE_H = 14, SCHRIFT = 12, FFT = 2048;
+let zelleB = 8.4, spalten = 0, zeilen = 0, szene = null, wahl = null;
+let analyse = null, spektrum = null, abtastrate = 48000, demo = true;
+const dynamik = new Dynamik(), qualitaet = new Qualitaet(), regler = new Pegelregler(1);
+
+function groesse() {
+  if (!wahl) return;
+  const dpr = window.devicePixelRatio || 1;
+  const probe = document.createElement("canvas").getContext("2d");
+  probe.font = SCHRIFT + "px ui-monospace, Menlo, monospace";
+  zelleB = probe.measureText("M").width || 8.4;
+  const { spalten: s, zeilen: z } = Riff3D.rasterMasse(innerWidth, innerHeight, zelleB, ZELLE_H, dpr);
+  if (s !== spalten || z !== zeilen) {
+    const d = szene ? szene.dichte : 1;
+    spalten = s; zeilen = z;
+    szene = new Szene3D(spalten, zeilen, 7, { zuhause: { fisch: wahl.fisch, begleiter: wahl.begleiter } });
+    szene.dichte = d;
+    nameDiv.textContent = Riff3D.zeile(wahl, szene.zuhause, sprache);   // Text vom Stick: nur als Text, nie als HTML
+  }
+  const g = maler.groesse(spalten, zeilen, zelleB, ZELLE_H, dpr);
+  leinwand.style.width = g.breite + "px"; leinwand.style.height = g.hoehe + "px";
+  leinwand.style.left = Math.max(0, (innerWidth - g.breite) / 2) + "px";
+  leinwand.style.top = Math.max(0, (innerHeight - g.hoehe) / 2) + "px";
+}
+addEventListener("resize", groesse);
+
+async function mikrofon() {
+  if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false;
+  const audio = new (window.AudioContext || window.webkitAudioContext)();
+  audio.resume().catch(() => {});
+  try {
+    const strom = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    analyse = audio.createAnalyser();
+    analyse.fftSize = FFT; analyse.smoothingTimeConstant = 0.5; analyse.minDecibels = -85; analyse.maxDecibels = -25;
+    spektrum = new Uint8Array(analyse.frequencyBinCount);
+    abtastrate = audio.sampleRate;
+    audio.createMediaStreamSource(strom).connect(analyse);
+    for (const spur of strom.getAudioTracks()) spur.addEventListener("ended", () => { analyse = null; });
+    return true;
+  } catch (e) { audio.close().catch(() => {}); return false; }
+}
+async function starten(nurDemo) {
+  demo = nurDemo ? true : !(await mikrofon());
+  document.getElementById("start").style.display = "none";
+}
+document.getElementById("los").addEventListener("click", () => starten(false));
+document.getElementById("demo").addEventListener("click", (e) => { e.preventDefault(); starten(true); });
+addEventListener("keydown", (e) => {
+  const k = e.key.toLowerCase();
+  if (k === "d") { demo = !demo || !analyse; document.getElementById("start").style.display = "none"; }
+  else if (k === "g") maler.leuchten = !maler.leuchten;
+  else if (k === "h" || k === "?") nameDiv.textContent = nameDiv.textContent === T.hilfe ? Riff3D.zeile(wahl, szene.zuhause, sprache) : T.hilfe;
+  else if (k === "f" && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+});
+
+const demoRoh = new Uint8Array(FFT / 2);
+let vorher = performance.now(), start = vorher, mZeit = 0, mAnzahl = 0, mStart = vorher;
+function bild(jetzt) {
+  const dt = Math.min(0.1, (jetzt - vorher) / 1000);
+  vorher = jetzt;
+  const t0 = performance.now();
+  let roh;
+  if (demo || !analyse) { demoSpektrum((jetzt - start) / 1000, demoRoh, 48000, FFT); roh = baender(demoRoh, 48000, FFT); }
+  else { analyse.getByteFrequencyData(spektrum); roh = baender(spektrum, abtastrate, FFT); regler.schritt(dt, roh, dynamik.z); }
+  szene.quelle = "";
+  const k = dynamik.schritt(dt, roh, demo || !analyse ? 1 : regler.auto);
+  szene.schritt(dt, k);
+  maler.male(szene.bild(), szene.glut, szene.licht);
+  mAnzahl++; mZeit += performance.now() - t0;
+  if (jetzt - mStart >= 1000) { szene.dichte = qualitaet.schritt((jetzt - mStart) / 1000, mZeit / mAnzahl); mAnzahl = 0; mZeit = 0; mStart = jetzt; }
+  requestAnimationFrame(bild);
+}
+
+fetch("/zuhause/fisch", { cache: "no-store" }).then(async (r) => {
+  if (r.status === 404) throw new Error(T.leer);
+  if (!r.ok) throw new Error(T.fehlt);
+  wahl = await r.json();
+  groesse();
+  requestAnimationFrame(bild);
+}).catch((e) => {
+  meldung.textContent = e.message && (e.message === T.leer || e.message === T.fehlt) ? e.message : T.fehlt;
+  document.getElementById("los").disabled = true;
+});
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """panorama_server.py – liefert riff-web für das Riff-Panorama am Mac aus, ohne dass der Browser etwas aufhebt.
 
-Aufruf wie `python3 -m http.server`:  panorama_server.py PORT --bind ADRESSE --directory ORDNER [--boerse ORDNER]
+Aufruf wie `python3 -m http.server`:  panorama_server.py PORT --bind ADRESSE --directory ORDNER [--boerse ORDNER] [--zuhause ORDNER]
 
 Der eingebaute Server schickt nur Last-Modified. Der Browser hebt die Skripte dann nach eigenem Ermessen auf,
 und ein Fenster rechnet nach dem Neuladen mit alten Dateien weiter. Darum steht hier bei jeder Antwort
@@ -15,6 +15,14 @@ Gastes (in der Demo ipad/boerse-demo/): höchstens zwei Fische hinaus, einer zur
   POST /boerse/rueck   200 der älteste Fisch; seine Datei wandert nach ORDNER/zurueck/
                        409 {"art": "schon_zurueck"} | 404 {"art": "leer"} | 400 {"art": "ungueltig"} (Datei unlesbar)
   Ordner fehlt oder nicht beschreibbar: 503 {"art": "ordner_fehlt"}.
+ZUHAUSE (nur mit --zuhause ORDNER, sonst ist /zuhause/fisch 404). Der Ordner ist der Stick zu Hause; gelesen wird nur,
+geschrieben wird allein ORDNER/zuhause.json (welcher Fisch gerade schwimmt und welche Dateien schon bekannt sind).
+  GET  /zuhause/fisch  200 {"datei", "grund", "fisch", "begleiter"} | 404 {"art": "leer"} | 503 {"art": "ordner_fehlt"}
+  grund: "zufall"  erster Start (oder der bisherige Fisch ist fort und nichts Neues kam): zufällig einer der Fische
+         "frisch"  ein Fisch ist neu aus dem Club auf dem Stick: der jüngste der neuen
+         "bleibt"  nichts Neues: derselbe Fisch wie beim letzten Mal
+  begleiter = der andere Fisch auf dem Stick oder null. Zu Hause vermehren sich die Fische nicht (RFC 0001).
+
 Gezählt wird je Ordner: hinaus = Fische im Ordner + zurückgebrachte, also nie mehr als zwei; zurück höchstens einer.
 Geschrieben wird nur in diesen Ordner, unter selbst erzeugten Namen (fisch-<8 Hexzeichen>.json), nie unter einem Namen
 aus der Anfrage. POST nur mit Content-Type application/json und ohne fremden Origin (sonst 403), damit keine
@@ -25,6 +33,7 @@ import functools
 import http.server
 import json
 import os
+import random
 import re
 import secrets
 from urllib.parse import urlsplit
@@ -35,8 +44,64 @@ MAX_ZURUECK = 1
 NAME = re.compile(r"^fisch-[0-9a-z]{8}\.json$")
 
 
+ZUSTAND = "zuhause.json"
+
+
+def lies_fisch(pfad):
+    """Fischdatei als dict, oder None, wenn sie keine ist (zu groß, kein JSON, falsche Art)."""
+    try:
+        if os.path.getsize(pfad) > MAX_BYTES:
+            return None
+        with open(pfad, encoding="utf-8") as f:
+            fisch = json.load(f)
+    except (ValueError, UnicodeDecodeError):
+        return None
+    return fisch if isinstance(fisch, dict) and fisch.get("art") == "riff-fisch" else None
+
+
+def waehle_zuhause(ordner, zufall=random.choice):
+    """Welcher Fisch vom Stick zu Hause schwimmt (siehe ZUHAUSE oben). None, wenn kein Fisch da ist.
+
+    zufall(liste) wählt ein Element (für die Tests austauschbar). OSError, wenn der Ordner fehlt.
+    """
+    fische = {}
+    for n in sorted(os.listdir(ordner)):
+        pfad = os.path.join(ordner, n)
+        if NAME.match(n) and os.path.isfile(pfad):
+            fisch = lies_fisch(pfad)
+            if fisch is not None:
+                fische[n] = (os.path.getmtime(pfad), fisch)
+    if not fische:
+        return None
+    try:
+        with open(os.path.join(ordner, ZUSTAND), encoding="utf-8") as f:
+            zustand = json.load(f)
+        gesehen = set(zustand["gesehen"])
+        aktuell = zustand["aktuell"]
+    except (OSError, ValueError, KeyError, TypeError):
+        zustand = None
+    namen = sorted(fische)
+    if zustand is None:
+        datei, grund = zufall(namen), "zufall"
+    else:
+        neu = [n for n in namen if n not in gesehen]
+        if neu:
+            datei, grund = max(neu, key=lambda n: (fische[n][0], n)), "frisch"
+        elif aktuell in fische:
+            datei, grund = aktuell, "bleibt"
+        else:
+            datei, grund = zufall(namen), "zufall"
+    vorlaeufig = os.path.join(ordner, ZUSTAND + ".tmp")
+    with open(vorlaeufig, "w", encoding="utf-8") as f:
+        json.dump({"aktuell": datei, "gesehen": namen}, f, ensure_ascii=False)
+    os.replace(vorlaeufig, os.path.join(ordner, ZUSTAND))
+    andere = [n for n in namen if n != datei]
+    return {"datei": datei, "grund": grund, "fisch": fische[datei][1], "begleiter": fische[andere[0]][1] if andere else None}
+
+
 class Frisch(http.server.SimpleHTTPRequestHandler):
     boerse = None  # Ordner der Börse oder None
+    zuhause = None  # Ordner des Sticks zu Hause oder None
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
@@ -72,6 +137,8 @@ class Frisch(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         weg = urlsplit(self.path).path
+        if weg == "/zuhause" or weg.startswith("/zuhause/"):
+            return self.fisch_zuhause(weg)
         if not weg.startswith("/boerse/") and weg != "/boerse":
             return super().do_GET()
         if not self.boerse or weg != "/boerse/stand":
@@ -88,6 +155,17 @@ class Frisch(http.server.SimpleHTTPRequestHandler):
             self.antworte(200, {"fische": fische, "zurueck": self.zurueck()})
         except OSError:
             self.antworte(503, {"art": "ordner_fehlt"})
+
+    def fisch_zuhause(self, weg):
+        if not self.zuhause or weg != "/zuhause/fisch":
+            return self.antworte(404, {"art": "unbekannt"})
+        try:
+            wahl = waehle_zuhause(self.zuhause)
+        except OSError:
+            return self.antworte(503, {"art": "ordner_fehlt"})
+        if wahl is None:
+            return self.antworte(404, {"art": "leer"})
+        self.antworte(200, wahl)
 
     def do_POST(self):
         weg = urlsplit(self.path).path
@@ -147,8 +225,9 @@ class Frisch(http.server.SimpleHTTPRequestHandler):
         self.antworte(200, fisch)
 
 
-def baue_server(port, bind="127.0.0.1", directory=".", boerse=None):
-    klasse = type("FrischMitBoerse", (Frisch,), {"boerse": os.path.abspath(boerse) if boerse else None})
+def baue_server(port, bind="127.0.0.1", directory=".", boerse=None, zuhause=None):
+    klasse = type("FrischMitBoerse", (Frisch,), {"boerse": os.path.abspath(boerse) if boerse else None,
+                                                 "zuhause": os.path.abspath(zuhause) if zuhause else None})
     return http.server.ThreadingHTTPServer((bind, port), functools.partial(klasse, directory=directory))
 
 
@@ -158,8 +237,9 @@ def main():
     p.add_argument("--bind", default="127.0.0.1")
     p.add_argument("--directory", default=".")
     p.add_argument("--boerse", default=None, help="Ordner der Fisch-Börse (Stick eines Gastes); ohne Angabe gibt es keine Börse")
+    p.add_argument("--zuhause", default=None, help="Ordner des Sticks zu Hause (Ansicht zuhause.html); ohne Angabe keine")
     a = p.parse_args()
-    baue_server(a.port, a.bind, a.directory, a.boerse).serve_forever()
+    baue_server(a.port, a.bind, a.directory, a.boerse, a.zuhause).serve_forever()
 
 
 if __name__ == "__main__":
