@@ -17,20 +17,22 @@
 - **Persona invitada que quiere multiplicar peces** sin ir al club: copia archivos o chips, inventa peces.
 - **Lector ajeno** en las inmediaciones (teléfono en la cola): quiere reconocer a las personas invitadas.
 - **Club curioso o comprometido**: quiere vincular las visitas de personas concretas a lo largo de varias noches o clubes.
+- **Club comprometido con su propia clave de firma**: emite cuantos peces válidamente firmados quiera; solo lo limita el cupo del registro.
 
 ## 3. Falsificar y copiar
 
 | Ataque                          | Memoria USB                   | chip sencillo (NTAG 215/216)  | chip seguro (NTAG 424 DNA, DESFire)   |
 |---------------------------------|-------------------------------|-------------------------------|---------------------------------------|
 | Inventar un pez                 | La firma lo impide            | La firma lo impide            | La firma lo impide                    |
-| Copiar un pez                   | trivial                       | fácil (copiar los bytes)      | solo con la clave del chip            |
+| Copiar un pez                   | trivial                       | fácil (copiar los bytes)      | fácil (NDEF legible libremente, véase abajo)            |
 | Introducir la copia en el club  | El club detecta el duplicado solo con registro | ídem          | El chip demuestra su autenticidad mediante consulta AES, si el club conoce la clave |
 
 Conclusiones:
 
+- El pez está en el chip como NDEF legible libremente, porque solo así lo lee en casa cualquier teléfono (Web NFC, Core NFC). Cualquiera puede copiar los bytes a un chip sencillo o a una memoria USB. La clave AES del chip seguro solo demuestra que el chip es auténtico, no que el pez sea único.
 - Cada club DEBE comprobar al registrar la entrada si el identificador del pez ya está nadando. Dentro de un club, con una lista local; entre clubes, solo con un registro común.
-- El identificador se asigna de nuevo en cada emisión. Así, una copia pierde su valor, a más tardar, tras la siguiente visita del original a un club.
-- Los chips seguros trasladan el problema a la gestión de claves. Es habitual una clave propia por chip, derivada de una clave maestra; la clave maestra la guarda la Clubcommission, no cada club; el sistema y el registro los administra el CCC (ambos sujetos a su aprobación). Una única clave en todos los clubes DEBE rechazarse.
+- El identificador se asigna de nuevo en cada emisión. Así, una copia pierde su valor tras la siguiente visita del original a un club, pero entre clubes solo con el registro común. Gana quien se registra primero: una copia puede adelantarse al original y desplazarlo.
+- Los chips seguros trasladan el problema a la gestión de claves. Es habitual una clave propia por chip, derivada de una clave maestra; la clave maestra la guarda la Clubcommission, no cada club; el sistema y el registro los administra el CCC (ambos sujetos a su aprobación). Una única clave en todos los clubes DEBE rechazarse. Registrar la entrada sin conexión exigiría la clave maestra en cada lector de club, es decir, justo el único punto de ataque que este RFC rechaza. Si no, quedan un servicio en línea que derive la clave del chip o un módulo de seguridad (SAM) en el lector. Qué opción es algo abierto (pregunta al CCC y a Henry Dankert).
 - No existe protección completa contra la copia mientras se lea en casa sin conexión y sin cuenta. Es intencionado: en casa los peces no se reproducen, de modo que una copia allí no perjudica.
 
 ## 4. Anonimato

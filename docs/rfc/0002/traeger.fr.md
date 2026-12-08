@@ -28,6 +28,7 @@ Conséquences qu'il faut connaître :
 
 - Le patrimoine génétique est arrondi à 256 niveaux. Un poisson paraît ensuite très légèrement différent de ce qu'il était. Pour l'apparence, cela suffit ; si cela suffit pour l'hérédité, c'est testé dans le code.
 - Vérification de la signature : dans le navigateur avec Web Crypto (Ed25519, présent dans les navigateurs actuels), sur l'ordinateur avec une bibliothèque Python open source pour Ed25519. La bibliothèque standard de Python ne sait pas faire Ed25519 ; pour cette seule tâche, une exception à la règle « bibliothèque standard uniquement » s'applique donc (décision de Steffen Lohbrandt, 8 décembre 2026). Le choix de la bibliothèque sera fait lors de la mise en œuvre.
+- Le club et le jour d'émission figurent en clair dans la forme courte et sont lisibles par tout téléphone à portée. Cela révèle le club et le jour et contredit « pas d'heures de visite » ([RFC 0002](../0002-fisch-traeger.fr.md), section 5). L'identifiant et la signature restent identiques jusqu'à la prochaine émission ; l'UID aléatoire de la puce n'empêche donc pas la reconnaissance entre-temps. Question ouverte : retirer le club et le jour des données lisibles ?
 
 ## 2. Sur la clé USB
 
@@ -53,7 +54,7 @@ Au plus 225 octets de données utiles plus quelques octets d'en-tête NDEF.
 
 Indications d'après les fiches techniques de NXP ; avant toute commande, Henry Dankert vérifie les valeurs exactes (voir [Questions matérielles](hardware-fragen.fr.md)).
 
-Pourquoi NTAG 424 DNA pour le pilote : la mémoire suffit tout juste, Android et iPhone la lisent, et elle peut masquer le numéro de série fixe (UID) derrière un nombre aléatoire. Sans cette fonction, l'UID est un identifiant à vie, avec lequel n'importe quel lecteur peut reconnaître l'invité.
+Pourquoi NTAG 424 DNA pour le pilote : la mémoire suffit tout juste (2 octets NLEN + 3 octets d'en-tête d'enregistrement + 24 octets de nom de type + 225 octets de données = 254 sur 256 octets ; un nom de type plus long n'y tiendrait pas), Android et iPhone la lisent, et elle peut masquer le numéro de série fixe (UID) derrière un nombre aléatoire. Sans cette fonction, l'UID est un identifiant à vie, avec lequel n'importe quel lecteur peut reconnaître l'invité.
 
 ## 4. Lecture à la maison
 
@@ -71,5 +72,5 @@ Lecteur à l'épuisette (bar, entrée ou vestiaire, au choix du club).
 
 1. **Poisson vers le récif :** l'invité pose la puce. Le club lit et vérifie le poisson, écrit la puce sans ce poisson et la relit pour contrôle. Ce n'est qu'alors que le poisson nage dans l'aquarium.
 2. **Poisson vers la maison :** le club écrit le poisson sur la puce avec un nouvel identifiant et une signature fraîche, relit, et ne le retire de l'aquarium qu'ensuite.
-3. **Écriture interrompue** (puce retirée trop tôt) : comme le club n'agit qu'après une relecture réussie, aucun poisson n'est perdu et aucun n'est dupliqué. Que la puce elle-même empêche de façon sûre un NDEF à moitié écrit est une question matérielle.
+3. **Écriture interrompue** (puce retirée trop tôt) : le club n'agit qu'après une relecture réussie ; ce n'est pas une garantie : si l'écriture a réussi mais pas la relecture, le club la croit échouée et le poisson existe en double (sur la puce et dans l'aquarium). Un enregistrement en attente par identifiant de poisson, réglé au prochain passage, est une solution ouverte. Que la puce elle-même empêche de façon sûre un NDEF à moitié écrit est une question matérielle.
 4. **Clé au club :** mêmes étapes via le port USB de l'ordinateur à l'épuisette, comme aujourd'hui.

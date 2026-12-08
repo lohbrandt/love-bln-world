@@ -45,10 +45,10 @@ No objetivos:
 
 ## 4. Qué consigue esto con honestidad y qué no
 
-- Una firma impide que alguien invente peces nuevos. NO impide que alguien copie los bytes de un pez auténtico, ni en la memoria USB ni en un chip sencillo.
+- Una firma impide que alguien invente peces nuevos. NO impide que alguien copie los bytes de un pez auténtico, ni en la memoria USB ni en un chip, tampoco en uno seguro, porque el pez es legible libremente.
 - Las copias en casa son inofensivas: allí los peces no se reproducen (RFC 0001, 3.1).
 - Lo decisivo es el momento en que un pez entra en un club. Allí SE DEBE comprobar si ese pez ya está nadando en otro lugar. Dentro de un club basta para ello una lista local. Entre clubes hace falta un registro común, y esa es precisamente la tarea de la futura cadena de bloques.
-- Los chips con clave secreta (NTAG 424 DNA, DESFire) pueden demostrar que son el original. Pero eso solo ayuda si la gestión de claves está bien resuelta. Propuesta, sujeta a la aprobación de ambos: la Clubcommission guarda la clave maestra; el CCC administra el sistema y el registro. Una única clave en todos los clubes sería un único punto de ataque y queda excluida.
+- Los chips con clave secreta (NTAG 424 DNA, DESFire) pueden demostrar que son el original. Pero eso solo ayuda si la gestión de claves está bien resuelta. Propuesta, sujeta a la aprobación de ambos: la Clubcommission guarda la clave maestra; el CCC administra el sistema y el registro. Una única clave en todos los clubes sería un único punto de ataque y queda excluida. La clave solo demuestra que el chip es auténtico, no que el pez sea único. Si un club puede registrar la entrada sin conexión sin poner la clave maestra en cada lector es algo abierto (derivación en línea o módulo de seguridad, véase Seguridad).
 
 ## 5. Conexión posterior con la cadena de bloques
 

@@ -45,10 +45,10 @@ Non-goals:
 
 ## 4. What This Honestly Achieves and What It Does Not
 
-- A signature prevents anyone from inventing new fish. It does NOT prevent anyone from copying the bytes of a genuine fish, neither on the stick nor on a simple chip.
+- A signature prevents anyone from inventing new fish. It does NOT prevent anyone from copying the bytes of a genuine fish, neither on the stick nor on a chip, not even a secure one, because the fish is freely readable.
 - Copies at home are harmless: fish do not reproduce there (RFC 0001, 3.1).
 - The decisive moment is when a fish enters a club. There it MUST be checked whether this fish is already swimming somewhere else. Within one club a local list is sufficient for this. Across clubs a shared registry is needed, and that is exactly the task of the later blockchain.
-- Chips with a secret key (NTAG 424 DNA, DESFire) can prove that they are the original. This helps only if key management is solved properly. Proposal, subject to the approval of both: the Clubcommission holds the master key; the CCC administers the system and the registry. A single key in all clubs would be a single point of attack and is ruled out.
+- Chips with a secret key (NTAG 424 DNA, DESFire) can prove that they are the original. This helps only if key management is solved properly. Proposal, subject to the approval of both: the Clubcommission holds the master key; the CCC administers the system and the registry. A single key in all clubs would be a single point of attack and is ruled out. The key only proves that the chip is genuine, not that the fish is unique. Whether a club can check in offline without putting the master key into every reader is open (online derivation or secure module, see Security).
 
 ## 5. Later Blockchain Integration
 

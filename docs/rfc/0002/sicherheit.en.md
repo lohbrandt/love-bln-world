@@ -17,20 +17,22 @@
 - **Guest who wants to multiply fish** without going to the club: copies files or chips, invents fish.
 - **Foreign reader** nearby (phone in the queue): wants to recognize guests.
 - **Curious or compromised club**: wants to link visits of individual guests across evenings or clubs.
+- **Compromised club with its own signing key**: issues any number of validly signed fish; it is limited only by the quota in the registry.
 
 ## 3. Forging and Copying
 
 | Attack                          | Stick                         | simple chip (NTAG 215/216)    | secure chip (NTAG 424 DNA, DESFire)   |
 |---------------------------------|-------------------------------|-------------------------------|---------------------------------------|
 | Invent a fish                   | prevented by signature        | prevented by signature        | prevented by signature                |
-| Copy a fish                     | trivial                       | easy (copy the bytes)         | only with the chip key                |
+| Copy a fish                     | trivial                       | easy (copy the bytes)         | easy (NDEF freely readable, see below)                |
 | Insert a copy in the club       | club detects a duplicate only with a registry | ditto         | chip proves authenticity by AES challenge, if the club knows the key |
 
 Conclusions:
 
+- The fish lies on the chip as freely readable NDEF, because only then can any phone read it at home (Web NFC, Core NFC). Anyone can copy the bytes to a simple chip or stick. The AES key of the secure chip only proves that the chip is genuine, not that the fish is unique.
 - Every club MUST check at check-in whether the identifier of the fish is already swimming. Within one club with a local list, across clubs only with a shared registry.
-- The identifier is reassigned with every issue. A copy is therefore worthless at the latest after the original's next club visit.
-- Secure chips shift the problem to key management. A separate key per chip, derived from a master key, is customary; the Clubcommission holds the master key, not each club; the CCC administers the system and the registry (both subject to their approval). A single key in all clubs is to be rejected.
+- The identifier is reassigned with every issue. A copy is therefore worthless after the original's next club visit, but across clubs only with the shared registry. Whoever checks in first wins: a copy can get ahead of the original and then displace it.
+- Secure chips shift the problem to key management. A separate key per chip, derived from a master key, is customary; the Clubcommission holds the master key, not each club; the CCC administers the system and the registry (both subject to their approval). A single key in all clubs is to be rejected. Checking in offline would need the master key in every club reader, which is exactly the single point of attack this RFC rejects. Otherwise an online service that derives the chip key, or a secure module (SAM) in the reader, remains. Which option is open (question to the CCC and Henry Dankert).
 - There is no complete copy protection as long as reading at home is offline and without an account. This is intended: at home fish do not reproduce, so a copy does no harm there.
 
 ## 4. Anonymity
