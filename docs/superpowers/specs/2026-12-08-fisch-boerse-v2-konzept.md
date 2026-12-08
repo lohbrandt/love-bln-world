@@ -50,7 +50,7 @@ Die Fische verbinden die Menschen, ohne dass irgendwer etwas über die Menschen 
 
 **Gewählt von mi: B.** Der Bouncer regelt die Clubgröße.
 
-## Vorschläge von Claude (noch nicht von mi bestätigt)
+## Vorschläge von Claude (bestätigt ist, was unter „Von mi entschieden“ steht)
 
 - **Startzahl:** eine Einstellung des Clubs; Vorgabe 5 % der Plätze (1000 Plätze → 50 Fische).
 - **An der Obergrenze** wird nicht mehr gelaicht; mitgebrachte Fische dürfen trotzdem immer hinein.
@@ -104,8 +104,12 @@ Die Fische verbinden die Menschen, ohne dass irgendwer etwas über die Menschen 
 - Wenn aus den Fischen doch auf Menschen geschlossen werden kann.
 - Wenn das Aquarium bei 1000 Fischen ruckelt.
 
-## Offene Fragen an mi
+## Von mi entschieden (2026-12-08)
 
-1. Darf ein Member einen fremden Fisch mitnehmen, oder nur den eigenen?
-2. Soll „wie voll“ nur am Club zu sehen sein (Bildschirm zur Straße) oder auch im Internet?
-3. Stimmen die drei Vorschläge zum nächsten Abend (nicht Ausgeloste, zu wenige Fische, Untergrenze)?
+- Ein Member darf auch einen **fremden** Fisch mitnehmen, nicht nur den eigenen.
+- „Wie voll“ ist **nur am Club** zu sehen (Bildschirm zur Straße), nicht im Internet.
+- Die Vorschläge zum nächsten Abend gelten: nicht ausgeloste Club-Geborene ziehen auf Wanderschaft,
+  nicht abgeholte mitgebrachte Fische ruhen bis zur nächsten Auslosung; sind zu wenige übrig, startet der
+  Abend mit denen, die da sind; die Untergrenze des Abends ist die Zahl beim Start.
+
+Offene Fragen: keine. Die übrigen Punkte unter „Vorschläge von Claude“ sind weiter Vorschläge.
