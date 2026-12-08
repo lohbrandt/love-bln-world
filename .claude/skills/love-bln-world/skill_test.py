@@ -25,8 +25,11 @@ def frontmatter(text):
     return felder, text[m.end():]
 
 
+REFERENZEN = ["konzept.md", "dokumente.md", "partner.md", "stand.md"]
+
+
 def alle_texte():
-    return {p.name: p.read_text(encoding="utf-8") for p in ORDNER.glob("*.md")}
+    return {str(p.relative_to(ORDNER)): p.read_text(encoding="utf-8") for p in ORDNER.rglob("*.md")}
 
 
 class Form(unittest.TestCase):
@@ -41,11 +44,18 @@ class Form(unittest.TestCase):
         self.assertNotRegex(beschreibung, r"[<>]")
 
     def test_skill_bleibt_knapp(self):
+        # Schlank: SKILL.md ist nur der Einstieg, Details stehen in references/.
         _, rumpf = frontmatter(SKILL.read_text(encoding="utf-8"))
-        self.assertLess(len(rumpf.splitlines()), 500)
+        self.assertLess(len(rumpf.splitlines()), 60)
+
+    def test_kategorien_als_unterdateien_verlinkt(self):
+        text = SKILL.read_text(encoding="utf-8")
+        for datei in REFERENZEN:
+            self.assertTrue((ORDNER / "references" / datei).is_file(), f"references/{datei} fehlt")
+            self.assertIn(f"references/{datei}", text, f"SKILL.md verlinkt references/{datei} nicht")
 
     def test_stand_ist_fortschreibbar(self):
-        self.assertIn("## Stand", SKILL.read_text(encoding="utf-8"))
+        self.assertIn("## Stand", (ORDNER / "references" / "stand.md").read_text(encoding="utf-8"))
 
     def test_readme_in_sechs_sprachen(self):
         text = README.read_text(encoding="utf-8")
