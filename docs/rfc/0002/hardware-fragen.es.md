@@ -29,4 +29,4 @@ Persona de contacto: **Henry Dankert**, Advanced Senior Hardware Developer (inge
 ## Costes y adquisición
 
 12. Costes unitarios aproximados de chip, formato físico y lector para 100, 1.000 y 10.000 unidades, para que los clubes puedan planificar (solo orden de magnitud, no ofertas).
-13. ¿Hay fabricantes que suministren chips sin claves establecidas de antemano, para que las claves surjan solo en la comisión de clubes?
+13. ¿Hay fabricantes que suministren chips sin claves establecidas de antemano, para que las claves surjan solo en la Clubcommission?

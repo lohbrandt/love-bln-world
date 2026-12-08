@@ -30,7 +30,7 @@ Conclusions :
 
 - Chaque club DOIT vérifier à l'enregistrement si l'identifiant du poisson nage déjà. À l'intérieur d'un club avec une liste locale, d'un club à l'autre seulement avec un répertoire commun.
 - L'identifiant est réattribué à chaque émission. Une copie devient ainsi sans valeur au plus tard après la prochaine visite de l'original au club.
-- Les puces sûres déplacent le problème vers la gestion des clés. Une clé propre à chaque puce, dérivée d'une clé maîtresse, est usuelle ; qui détient la clé maîtresse reste ouvert (proposition : la commission des clubs, pas chaque club). Une clé unique dans tous les clubs est à rejeter.
+- Les puces sûres déplacent le problème vers la gestion des clés. Une clé propre à chaque puce, dérivée d'une clé maîtresse, est usuelle ; la clé maîtresse est détenue par la Clubcommission, pas par chaque club ; le système et le répertoire sont administrés par le CCC (les deux sous réserve de leur accord). Une clé unique dans tous les clubs est à rejeter.
 - Il n'existe pas de protection complète contre la copie tant que la lecture à la maison se fait hors ligne et sans compte. C'est voulu : à la maison, les poissons ne se reproduisent pas, une copie n'y nuit donc pas.
 
 ## 4. Anonymat
@@ -43,7 +43,7 @@ Conclusions :
 
 ## 5. Proposition pour le futur répertoire (blockchain)
 
-Uniquement comme base de discussion pour la Clubcommission et le CCC ; la mise en œuvre relève du CCC (RFC 0001, 7).
+Uniquement comme base de discussion pour la Clubcommission et le CCC. Le CCC administre le répertoire, la clé maîtresse des puces est détenue par la Clubcommission (sous réserve de son accord) ; la mise en œuvre relève du CCC (RFC 0001, 7).
 
 - Entrée « né » : hash du poisson (SHA-256 sur la forme abrégée et la signature), hashes des parents, club, jour. Aucune personne.
 - Entrée « à terre » / « dans le récif » : seulement le hash et l'état, sans heure plus fine que le jour.

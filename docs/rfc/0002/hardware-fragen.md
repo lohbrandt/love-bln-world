@@ -29,4 +29,4 @@ Ansprechpartner: **Henry Dankert**, Advanced Senior Hardware Developer (Diplom-E
 ## Kosten und Beschaffung
 
 12. Grobe Stückkosten für Chip, Bauform und Lesegerät bei 100, 1.000 und 10.000 Stück, damit Clubs planen können (nur Größenordnung, keine Angebote).
-13. Gibt es Hersteller, die Chips ohne vorab gesetzte Schlüssel liefern, damit Schlüssel nur bei der Clubkommission entstehen?
+13. Gibt es Hersteller, die Chips ohne vorab gesetzte Schlüssel liefern, damit Schlüssel nur bei der Clubcommission entstehen?

@@ -27,7 +27,7 @@ S'y ajoute la **signature du club** sur ces 48 octets : Ed25519, 64 octets. Un p
 Conséquences qu'il faut connaître :
 
 - Le patrimoine génétique est arrondi à 256 niveaux. Un poisson paraît ensuite très légèrement différent de ce qu'il était. Pour l'apparence, cela suffit ; si cela suffit pour l'hérédité, c'est testé dans le code.
-- La vérification de la signature est possible dans le navigateur avec Web Crypto (Ed25519, présent dans les navigateurs actuels). La bibliothèque standard de Python ne sait pas faire Ed25519. Le serveur reste donc sans vérification, ou le projet autorise une bibliothèque à cette fin. Décision ouverte.
+- Vérification de la signature : dans le navigateur avec Web Crypto (Ed25519, présent dans les navigateurs actuels), sur l'ordinateur avec une bibliothèque Python open source pour Ed25519. La bibliothèque standard de Python ne sait pas faire Ed25519 ; pour cette seule tâche, une exception à la règle « bibliothèque standard uniquement » s'applique donc (décision de Steffen Lohbrandt, 8 décembre 2026). Le choix de la bibliothèque sera fait lors de la mise en œuvre.
 
 ## 2. Sur la clé USB
 

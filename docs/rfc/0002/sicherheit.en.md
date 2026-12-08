@@ -30,7 +30,7 @@ Conclusions:
 
 - Every club MUST check at check-in whether the identifier of the fish is already swimming. Within one club with a local list, across clubs only with a shared registry.
 - The identifier is reassigned with every issue. A copy is therefore worthless at the latest after the original's next club visit.
-- Secure chips shift the problem to key management. A separate key per chip, derived from a master key, is customary; who holds the master key is open (proposal: the club commission, not each club). A single key in all clubs is to be rejected.
+- Secure chips shift the problem to key management. A separate key per chip, derived from a master key, is customary; the Clubcommission holds the master key, not each club; the CCC administers the system and the registry (both subject to their approval). A single key in all clubs is to be rejected.
 - There is no complete copy protection as long as reading at home is offline and without an account. This is intended: at home fish do not reproduce, so a copy does no harm there.
 
 ## 4. Anonymity
@@ -43,7 +43,7 @@ Conclusions:
 
 ## 5. Proposal for the Later Registry (Blockchain)
 
-Only as a basis for discussion for the Clubcommission and the CCC; implementation is the responsibility of the CCC (RFC 0001, 7).
+Only as a basis for discussion for the Clubcommission and the CCC. The CCC administers the registry; the master key for the chips is held by the Clubcommission (subject to its approval); implementation is the responsibility of the CCC (RFC 0001, 7).
 
 - Entry "born": hash of the fish (SHA-256 over short form and signature), hashes of the parents, club, day. No persons.
 - Entry "ashore" / "in the reef": only hash and state, with no time more precise than the day.
