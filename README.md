@@ -66,7 +66,7 @@ Fassung für das iPad beschrieben; das Skript dafür (`ipad/ipad`) liegt nicht i
 ## Konzept
 
 - [`docs/rfc/0001-love-bln-world.md`](docs/rfc/0001-love-bln-world.md) – **RFC love-bln-world-0001**:
-  Regelwerk (Clownfische, Regeln 1–10, Lebenszyklus der Fische, Partner), Entwurf zur Kommentierung
+  Regelwerk (Clownfische, Regeln 1–10, Lebenszyklus der Fische, Partner), Entwurf zur Kommentierung. Auch auf [English](docs/rfc/0001-love-bln-world.en.md), [Français](docs/rfc/0001-love-bln-world.fr.md), [Español](docs/rfc/0001-love-bln-world.es.md), [中文](docs/rfc/0001-love-bln-world.zh.md) und [Русский](docs/rfc/0001-love-bln-world.ru.md)
 - [`docs/superpowers/specs/2026-12-08-fisch-boerse-design.md`](docs/superpowers/specs/2026-12-08-fisch-boerse-design.md) –
   Konzept für den Club (was der Club braucht), Vorschlag an Anthropic, Entwurf
 - [`docs/superpowers/plans/2026-12-08-fisch-boerse.md`](docs/superpowers/plans/2026-12-08-fisch-boerse.md) – Bauplan
@@ -74,6 +74,7 @@ Fassung für das iPad beschrieben; das Skript dafür (`ipad/ipad`) liegt nicht i
   Konzept für Version 2 (noch nicht gebaut): ein Aquarium für den ganzen Club
 - [`docs/anfrage-anthropic.md`](docs/anfrage-anthropic.md) – Anfrage an Anthropic (Mail, Entwurf)
 - [`docs/bilder/`](docs/bilder/) – vier Bilder: Register, Kescher, Raubfisch, Panorama
+- [`.claude/skills/love-bln-world/`](.claude/skills/love-bln-world/) – Projekt-Skill für Claude Code: Regelwerk, Arbeitsweise, Partner, Stand (Kurzbeschreibung in sechs Sprachen)
 
 Stand: erster Entwurf. Die Ansicht für zu Hause zeigt den Fisch vom Stick; pflegen und sterben (Tamagotchi) sind noch nicht gebaut.
 
@@ -84,6 +85,7 @@ node --test ipad/riff-web/*.test.js
 python3 ipad/panorama_server_test.py
 python3 ipad/zuhause_server_test.py
 python3 ipad/riff_test.py
+python3 .claude/skills/love-bln-world/skill_test.py
 ```
 
 ## Lizenz

@@ -1,5 +1,7 @@
 # RFC love-bln-world: Regelwerk für Awareness, Vielfalt und Liebe in der Clubkultur
 
+**Sprachen / Languages:** [Deutsch](0001-love-bln-world.md) · [English](0001-love-bln-world.en.md) · [Français](0001-love-bln-world.fr.md) · [Español](0001-love-bln-world.es.md) · [中文](0001-love-bln-world.zh.md) · [Русский](0001-love-bln-world.ru.md)
+
 | Feld      | Wert                                                                                                                                |
 |-----------|-------------------------------------------------------------------------------------------------------------------------------------|
 | Dokument  | RFC love-bln-world-0001                                                                                                             |
