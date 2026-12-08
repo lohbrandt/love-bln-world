@@ -44,13 +44,19 @@ Werkzeugs.
 
 > Wir möchten ein Kunstprojekt in einem Berliner Club zeigen: ein Riff aus Lichtzeichen, das auf
 > Musik hört und in dem Clownfische über Generationen leben, sich zufällig paaren und von Gästen
-> auf einem USB-Stick mitgenommen werden können. Es ist kostenlos und Open Source und wurde von
-> mi (@lohbrandt) zusammen mit Claude in Claude Code entworfen und gebaut.
+> auf einem USB-Stick mitgenommen werden können. Es ist kostenlos und gemeinfrei (Public Domain,
+> CC0) und wurde von mi (@lohbrandt) zusammen mit Claude in Claude Code entworfen und gebaut.
+> Das Ziel: das Nachtleben und den Gedanken hinter Social Media frei und divers gestalten und mit
+> Liebe füllen.
 >
 > Wir bitten um Erlaubnis für den Hinweis „by Claude und @lohbrandt“ im Bild, auf dem Stick und in
 > der Anleitung. Es fließt kein Geld, es werden keine Daten von Gästen erhoben, und es wird nicht
 > der Eindruck erweckt, Anthropic veranstalte oder verantworte den Abend. Wenn eine andere
 > Formulierung gewünscht ist (zum Beispiel „gebaut mit Claude“), übernehmen wir sie.
+>
+> Zweite Bitte: Im Riff leben schon Krebse. Wir möchten, dass einer davon der kleine Krebs von
+> Claude Code ist, als Gruß an das Werkzeug, mit dem alles entstand. Dürfen wir ihn in Zeichen
+> nachbilden und im Riff zeigen? Ohne Zusage bleibt es bei unseren eigenen Krebsen.
 >
 > Kontakt: mi (@lohbrandt), lohbrandt@gmail.com
 
