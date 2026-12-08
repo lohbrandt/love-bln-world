@@ -1,0 +1,36 @@
+name: Vorschlag / Proposal
+description: Eine Regel, ein Konzept oder eine Änderung am RFC vorschlagen / propose a rule, concept or RFC change
+labels: ["vorschlag"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke! Schreib in deiner Sprache. Größere Vorschläge bitte zusätzlich als Datei nach `mitwirken/vorschlaege/VORLAGE.md`.
+        Thanks! Write in your language. For larger proposals, also add a file based on `mitwirken/vorschlaege/VORLAGE.md`.
+  - type: input
+    id: betrifft
+    attributes:
+      label: Betrifft / Concerns
+      description: RFC-Abschnitt, Konzept oder Datei / RFC section, concept or file
+    validations:
+      required: true
+  - type: textarea
+    id: warum
+    attributes:
+      label: Warum / Why
+      description: Welches Problem löst das, für wen? / What problem does it solve, for whom?
+    validations:
+      required: true
+  - type: textarea
+    id: vorschlag
+    attributes:
+      label: Vorschlag / Proposal
+    validations:
+      required: true
+  - type: checkboxes
+    id: regeln
+    attributes:
+      label: Spielregeln / Rules
+      options:
+        - label: Keine privaten Daten (Telefon, Adressen, Beträge) / no private data
+          required: true

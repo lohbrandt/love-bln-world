@@ -1,0 +1,16 @@
+name: Feedback / Frage
+description: Rückmeldung oder Frage zu RFC, Konzept oder Riff-App / feedback or a question
+labels: ["feedback"]
+body:
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Dein Feedback / Your feedback
+      description: Schreib in deiner Sprache / write in your language
+    validations:
+      required: true
+  - type: input
+    id: rolle
+    attributes:
+      label: Deine Rolle (optional) / Your role (optional)
+      description: z. B. Entwickler, Supporter, Club, Raver / e.g. developer, supporter, club, raver
