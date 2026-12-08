@@ -105,7 +105,7 @@ Der Kescher braucht den Mac, denn nur dessen Server kann Dateien schreiben. `ipa
 
 Im Panorama geht das in jedem Fenster. Die letzten zwei Fische lassen sich nicht fangen. Ist das Riff voll (acht), wartet der Rückkehrer auf dem Stick. Auf dem iPad allein gibt es keinen Kescher.
 
-Noch nicht gebaut: das Programm für zu Hause, das die Fische auf dem Stick pflegt (Tamagotchi), und die Anleitung auf dem Stick. Dieser erste Entwurf zeigt die Börse im Club.
+Zu Hause zeigt `python3 ipad/riff.py zuhause --stick ORDNER` den Fisch vom Stick (Seite `zuhause.html`); Schritt für Schritt in sechs Sprachen unter `docs/installation/`. Noch nicht gebaut: Pflegen und Sterben zu Hause (Tamagotchi) und die Anleitung auf dem Stick.
 
 **Was der Club braucht**
 

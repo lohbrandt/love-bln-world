@@ -30,6 +30,11 @@
 // Map nr → Fisch3D, szene.orte = Map nr → { spalte, zeile, tiefe } nach bild() (für den Kescher), nimm(nr), setzeEin(daten).
 // opt.boerseSchnell: Leben, Dates und Brut zehnmal so schnell; opt.stand: Text aus szene.leben.sichern().
 // Gelaicht wird nur im Date. Ohne opt.boerse ist alles wie zuvor.
+// ZUHAUSE (opt.zuhause = { fisch, begleiter }, Seite zuhause.html): die Fischdateien vom Stick (wie leben.alsDatei, geprüft
+//   mit leben.ausDatei). fisch wird Fisch 0, dem die Kamera folgt (Länge und Aussehen aus dem Erbgut); begleiter (der
+//   zweite Fisch vom Stick) wird Fisch 1, ohne ihn ein namenloser kleiner Riff-Fisch. szene.zuhause = { name, generation,
+//   begleiter (Name oder null) }. Zu Hause gibt es keinen Nachwuchs (RFC 0001): die Brut meldet nie „laichen“.
+//   Ist fisch kein gültiger Fisch, wirft der Konstruktor („kein Fisch vom Stick“). Nicht zusammen mit opt.boerse.
 // Stufe 2 (jagd.js, nur mit opt.boerse): alle paar Minuten zieht ein Raubfisch durch oder ein Angler senkt den Haken;
 //   gefressen → Ende "raubfisch", geangelt → Ende "angler" (der Körper fährt am Haken mit hinauf). szene.jagd.
 //
@@ -46,7 +51,7 @@
   const R3 = typeof require === "function"
     ? Object.assign({}, require("./raum.js"), require("./raster.js"), require("./fisch3d.js"),
       require("./anemone3d.js"), require("./qualle3d.js"), require("./verhalten.js"), require("./seepferde.js"),
-      require("./seestern3d.js"), require("./welt.js"), require("./regie.js"), require("./schwarm.js"), require("./quallenzug.js"), require("./krebse.js"), require("./schildkroeten.js"), require("./brut.js"), require("./boerse.js"), require("./jagd.js"), { zufallsquelle: require("./riff.js").zufallsquelle })
+      require("./seestern3d.js"), require("./welt.js"), require("./regie.js"), require("./schwarm.js"), require("./quallenzug.js"), require("./krebse.js"), require("./schildkroeten.js"), require("./brut.js"), require("./boerse.js"), require("./jagd.js"), require("./leben.js"), { zufallsquelle: require("./riff.js").zufallsquelle })
     : Object.assign({}, wurzel.Riff3D, { zufallsquelle: (wurzel.Riff3D && wurzel.Riff3D.zufallsquelle) || wurzel.Riff.zufallsquelle });
 
   const DT_MAX = 0.1;
@@ -109,7 +114,15 @@
       // Fisch-Börse (opt.boerse): Einzelwesen mit Erbgut; die zwei Plätze des Paars wechseln ihre Bewohner (boerse.js)
       this.boerse = opt.boerse ? new R3.Boerse(seed, this.welt, 1, { schnell: !!opt.boerseSchnell, stand: opt.stand }) : null;
       if (this.boerse) { this.leben = this.boerse.leben; this.koerper = this.boerse.koerper; this.orte = this.boerse.orte; }
-      this.fische = this.boerse ? this.boerse.fische : [new R3.Fisch3D(GROSS, seed + 1, 1), new R3.Fisch3D(KLEIN, seed + 2, 1)];
+      this.zuhause = null;
+      this.zuhauseErbgut = [null, null];
+      if (opt.zuhause && !this.boerse) {
+        const z = opt.zuhause, f = R3.ausDatei(z.fisch), b = z.begleiter ? R3.ausDatei(z.begleiter) : null;
+        if (!f) throw new Error("kein Fisch vom Stick");
+        this.zuhause = { name: f.name, generation: f.generation, begleiter: b ? b.name : null };
+        this.zuhauseErbgut = [f.erbgut, b ? b.erbgut : null];
+      }
+      this.fische = this.boerse ? this.boerse.fische : [this.festerFisch(0, 1), this.festerFisch(1, 1)];
       this.verhalten.aufstellen(this.fische);
       this.ziel = [0, 0, 0];
       this.antrieb = {
@@ -178,7 +191,7 @@
       if (this.jagd) this.jagd.neueDichte(v);
       else for (let i = 0; i < this.fische.length; i++) {
         const alt = this.fische[i];
-        const f = new R3.Fisch3D(alt.groesse, this.seed + 1 + i, v);
+        const f = this.festerFisch(i, v);
         Object.assign(f.lage, alt.lage);
         Object.assign(f.schwimm, alt.schwimm);
         f.glanz = alt.glanz;
@@ -193,6 +206,12 @@
         const e = this.besetzung.seesterne[i];
         return new R3.Seestern3D(this.seed + 600 + i, { x: e.x, z: e.z, palette: e.palette, bereich: e.bereich, dichte: v }).uebernehme(alt);
       });
+    }
+
+    // Fisch i ohne Börse: zu Hause mit Erbgut vom Stick, sonst groß (0) und klein (1) wie bisher.
+    festerFisch(i, dichte) {
+      const e = this.zuhauseErbgut[i];
+      return e ? new R3.Fisch3D(e.laenge, this.seed + 1 + i, dichte, { erbgut: e }) : new R3.Fisch3D(i === 0 ? GROSS : KLEIN, this.seed + 1 + i, dichte);
     }
 
     bauWasser() {
@@ -357,7 +376,8 @@
         this.ein.regie = this.regie.schritt(dt, k, rt);
       }
       const bm = this.brutMeldung, brut = this.brut;
-      const darf = !this.boerse || this.boerse.laichtHier;     // Börse: gelaicht wird nur im Date
+      // Börse: gelaicht wird nur im Date. Zu Hause nie.
+      const darf = !this.zuhause && (!this.boerse || this.boerse.laichtHier);
       bm.laichen = darf && brut.darfLaichen; bm.dringend = darf && brut.dringend; bm.pflege = brut.pflege;
       const erg = this.verhalten.schritt(dt, k, this.fische, this.panorama ? this.ein : this.einzelEin);
       const a = this.antrieb;
