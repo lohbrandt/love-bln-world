@@ -90,6 +90,8 @@ Stand: erster Entwurf. Die Ansicht für zu Hause zeigt den Fisch vom Stick; pfle
 
 Entwickler, Supporter und RFC-Mitschreibende nehmen über Issues, Vorschläge und Pull Requests Einfluss: [`mitwirken/README.md`](mitwirken/README.md) (sechs Sprachen).
 
+Änderungen je Version: [`CHANGELOG.md`](CHANGELOG.md) (sechs Sprachen).
+
 ## Tests
 
 ```sh

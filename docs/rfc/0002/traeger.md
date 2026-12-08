@@ -28,6 +28,7 @@ Folgen, die man kennen muss:
 
 - Das Erbgut wird auf 256 Stufen gerundet. Ein Fisch sieht danach minimal anders aus als vorher. Für die Optik reicht das; ob es für die Vererbung reicht, wird im Code getestet.
 - Prüfen der Signatur: im Browser mit Web Crypto (Ed25519, in aktuellen Browsern vorhanden), auf dem Rechner mit einer quelloffenen Python-Bibliothek für Ed25519. Die Python-Standardbibliothek kann Ed25519 nicht; für diese eine Aufgabe gilt deshalb eine Ausnahme von der Regel "nur Standardbibliothek" (Entscheidung von Steffen Lohbrandt, 8. Dezember 2026). Welche Bibliothek, wird bei der Umsetzung festgelegt.
+- Club und Ausgabetag stehen im Klartext in der Kurzform und sind für jedes Handy in Reichweite lesbar. Das verrät Club und Tag und widerspricht "keine Besuchszeiten" ([RFC 0002](../0002-fisch-traeger.md), Abschnitt 5). Kennung und Signatur bleiben bis zur nächsten Ausgabe gleich; die Zufalls-UID des Chips verhindert Wiedererkennung dazwischen also nicht. Offene Frage: Club und Tag aus den lesbaren Daten nehmen?
 
 ## 2. Auf dem USB-Stick
 
@@ -53,7 +54,7 @@ Höchstens 225 Byte Nutzdaten plus wenige Byte NDEF-Kopf.
 
 Angaben nach den Datenblättern von NXP; vor einer Bestellung prüft Henry Dankert die genauen Werte (siehe [Hardwarefragen](hardware-fragen.md)).
 
-Warum NTAG 424 DNA für den Pilot: Speicher reicht genau, Android und iPhone lesen ihn, und er kann die feste Seriennummer (UID) hinter einer Zufallszahl verbergen. Ohne diese Funktion ist die UID eine lebenslange Kennung, mit der jedes Lesegerät den Gast wiedererkennen kann.
+Warum NTAG 424 DNA für den Pilot: Speicher reicht knapp (2 Byte NLEN + 3 Byte Eintragskopf + 24 Byte Typname + 225 Byte Nutzdaten = 254 von 256 Byte; ein längerer Typname passt nicht mehr), Android und iPhone lesen ihn, und er kann die feste Seriennummer (UID) hinter einer Zufallszahl verbergen. Ohne diese Funktion ist die UID eine lebenslange Kennung, mit der jedes Lesegerät den Gast wiedererkennen kann.
 
 ## 4. Lesen zuhause
 
@@ -71,5 +72,5 @@ Lesegerät am Kescher (Bar, Eingang oder Garderobe, entscheidet der Club).
 
 1. **Fisch ins Riff:** Gast legt den Chip auf. Der Club liest und prüft den Fisch, schreibt den Chip ohne diesen Fisch und liest ihn zur Kontrolle zurück. Erst dann schwimmt der Fisch im Aquarium.
 2. **Fisch nach Hause:** Der Club schreibt den Fisch mit neuer Kennung und frischer Signatur auf den Chip, liest zurück und nimmt ihn erst dann aus dem Aquarium.
-3. **Abgebrochenes Schreiben** (Chip zu früh weggezogen): Weil der Club erst nach erfolgreichem Zurücklesen handelt, geht kein Fisch verloren und keiner wird verdoppelt. Ob der Chip selbst ein halb geschriebenes NDEF sicher verhindert, ist eine Hardwarefrage.
+3. **Abgebrochenes Schreiben** (Chip zu früh weggezogen): Der Club handelt erst nach erfolgreichem Zurücklesen; das ist keine Garantie: Hat das Schreiben geklappt, das Zurücklesen aber nicht, hält der Club es für gescheitert, und der Fisch existiert doppelt (auf dem Chip und im Aquarium). Offen ist ein vorgemerkter Eintrag (Pending-Record) je Fisch-Kennung, der beim nächsten Auflegen geklärt wird. Ob der Chip selbst ein halb geschriebenes NDEF sicher verhindert, ist eine Hardwarefrage.
 4. **Stick im Club:** gleiche Schritte über den USB-Anschluss am Kescher-Rechner, wie heute.

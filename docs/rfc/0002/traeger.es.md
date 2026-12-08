@@ -28,6 +28,7 @@ Consecuencias que conviene conocer:
 
 - El genoma se redondea a 256 niveles. Después, un pez se ve mínimamente distinto de antes. Para el aspecto basta; si basta para la herencia, se comprobará en el código mediante pruebas.
 - Verificación de la firma: en el navegador con Web Crypto (Ed25519, disponible en los navegadores actuales), en el ordenador con una biblioteca de Python de código abierto para Ed25519. La biblioteca estándar de Python no admite Ed25519; por ello, para esta única tarea rige una excepción a la regla "solo biblioteca estándar" (decisión de Steffen Lohbrandt, 8 de diciembre de 2026). Qué biblioteca se usará se fijará durante la implementación.
+- El club y el día de emisión figuran en claro en la forma corta y los puede leer cualquier teléfono al alcance. Eso revela club y día y contradice "sin horas de visita" ([RFC 0002](../0002-fisch-traeger.es.md), sección 5). El identificador y la firma se mantienen hasta la siguiente emisión; el UID aleatorio del chip no impide, pues, el reconocimiento entretanto. Pregunta abierta: ¿sacar club y día de los datos legibles?
 
 ## 2. En la memoria USB
 
@@ -53,7 +54,7 @@ Como máximo 225 bytes de datos útiles más unos pocos bytes de cabecera NDEF.
 
 Datos según las hojas de características de NXP; antes de un pedido, Henry Dankert comprueba los valores exactos (véase [Preguntas de hardware](hardware-fragen.es.md)).
 
-Por qué NTAG 424 DNA para el piloto: la memoria alcanza justo, Android y iPhone lo leen, y puede ocultar el número de serie fijo (UID) tras un número aleatorio. Sin esta función, el UID es un identificador de por vida con el que cualquier lector puede reconocer a la persona invitada.
+Por qué NTAG 424 DNA para el piloto: la memoria alcanza justo (2 bytes NLEN + 3 bytes de cabecera de registro + 24 bytes de nombre de tipo + 225 bytes de datos = 254 de 256 bytes; un nombre de tipo más largo no cabría), Android y iPhone lo leen, y puede ocultar el número de serie fijo (UID) tras un número aleatorio. Sin esta función, el UID es un identificador de por vida con el que cualquier lector puede reconocer a la persona invitada.
 
 ## 4. Lectura en casa
 
@@ -71,5 +72,5 @@ Lector en el salabre (barra, entrada o guardarropa, lo decide el club).
 
 1. **Pez al arrecife:** La persona invitada apoya el chip. El club lee y comprueba el pez, escribe el chip sin ese pez y lo relee como control. Solo entonces el pez nada en el acuario.
 2. **Pez a casa:** El club escribe en el chip el pez con un identificador nuevo y una firma reciente, relee y solo entonces lo retira del acuario.
-3. **Escritura interrumpida** (chip retirado demasiado pronto): Como el club actúa solo tras una relectura exitosa, no se pierde ningún pez ni se duplica ninguno. Si el propio chip impide con seguridad un NDEF escrito a medias es una cuestión de hardware.
+3. **Escritura interrumpida** (chip retirado demasiado pronto): El club actúa solo tras una relectura exitosa; no es una garantía: si la escritura tuvo éxito pero la relectura no, el club la da por fallida y el pez existe por duplicado (en el chip y en el acuario). Un registro pendiente por identificador de pez, resuelto en el siguiente contacto, es una solución abierta. Si el propio chip impide con seguridad un NDEF escrito a medias es una cuestión de hardware.
 4. **Memoria USB en el club:** los mismos pasos a través del puerto USB del ordenador del salabre, como hoy.

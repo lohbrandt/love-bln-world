@@ -11,10 +11,15 @@ jobs:
   unit:
     runs-on: ubuntu-latest
     steps:
-      # Das Repository nutzt SHA-256-Kennungen. actions/checkout legt ein SHA-1-Repository an und kann sie nicht holen;
-      # git clone erkennt das Format selbst.
+      # Das Repository nutzt SHA-256-Kennungen. actions/checkout legt ein SHA-1-Repository an und kann sie nicht holen.
+      # Geholt wird genau der auslösende Stand (GITHUB_REF; bei Pull Requests refs/pull/N/merge), nicht die Spitze eines
+      # gleichnamigen Zweigs, und zur Sicherheit mit GITHUB_SHA verglichen.
       - name: Checkout
-        run: git clone --no-tags --depth 1 --branch "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
+        run: |
+          git init -q --object-format=sha256 .
+          git fetch -q --no-tags --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -30,10 +35,15 @@ jobs:
   e2e:
     runs-on: ubuntu-latest
     steps:
-      # Das Repository nutzt SHA-256-Kennungen. actions/checkout legt ein SHA-1-Repository an und kann sie nicht holen;
-      # git clone erkennt das Format selbst.
+      # Das Repository nutzt SHA-256-Kennungen. actions/checkout legt ein SHA-1-Repository an und kann sie nicht holen.
+      # Geholt wird genau der auslösende Stand (GITHUB_REF; bei Pull Requests refs/pull/N/merge), nicht die Spitze eines
+      # gleichnamigen Zweigs, und zur Sicherheit mit GITHUB_SHA verglichen.
       - name: Checkout
-        run: git clone --no-tags --depth 1 --branch "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
+        run: |
+          git init -q --object-format=sha256 .
+          git fetch -q --no-tags --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
