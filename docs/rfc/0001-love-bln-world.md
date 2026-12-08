@@ -93,7 +93,7 @@ Als Initiatoren stehen nur Beteiligte, die zugestimmt haben. Wer ablehnt, wird n
 | Anthropic             | Angefragt, keine Zustimmung      |
 | FitzRoy, Berlin       | Supporter                        |
 
-Als Unterstützer angefragt ist außerdem Bruno von Klebebande Berlin, Künstler. Seine Zustimmung ist offen. Logos oder Markenzeichen von Beteiligten werden nur mit deren schriftlicher Zustimmung verwendet.
+Logos oder Markenzeichen von Beteiligten werden nur mit deren schriftlicher Zustimmung verwendet.
 
 ## 7. Sicherheit und Datenschutz
 
