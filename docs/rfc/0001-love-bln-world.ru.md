@@ -96,6 +96,8 @@
 | Chaos Computer Club   | Запрошено, согласие ожидается            |
 | Anthropic             | Запрошено, согласия нет                  |
 | FitzRoy, Берлин       | Supporter (сторонник)                    |
+| Herold Vomeer | Supporter (сторонник), коммуникационный консалтинг «Nightlife Berlin» ([Заявление](../supporters/herold-vomeer.ru.md)) |
+| Henry Dankert | Supporter (сторонник), аппаратное обеспечение (Advanced Senior Hardware Developer, дипломированный инженер-электрик, TU Dresden) |
 
 Логотипы или товарные знаки участников используются только с их письменного согласия.
 

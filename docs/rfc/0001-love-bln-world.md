@@ -94,6 +94,8 @@ Als Initiatoren stehen nur Beteiligte, die zugestimmt haben. Wer ablehnt, wird n
 | Chaos Computer Club   | Angefragt, Zustimmung ausstehend |
 | Anthropic             | Angefragt, keine Zustimmung      |
 | FitzRoy, Berlin       | Supporter                        |
+| Herold Vomeer         | Supporter, Kommunikationsberatung „Nightlife Berlin“ ([Statement](../supporters/herold-vomeer.md)) |
+| Henry Dankert         | Supporter, Hardware (Advanced Senior Hardware Developer, Dipl.-Ing. Elektrotechnik, TU Dresden) |
 
 Logos oder Markenzeichen von Beteiligten werden nur mit deren schriftlicher Zustimmung verwendet.
 
