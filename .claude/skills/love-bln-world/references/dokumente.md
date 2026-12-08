@@ -21,3 +21,7 @@ Das Repository ist öffentlich. Deshalb gilt in jeder Datei, auch in Commits und
 ## Ausgehende Post
 
 Anschreiben verschickt Steffen selbst von seiner eigenen Adresse. Jede Mail und jeder Brief wird ihm vorher zur Freigabe gezeigt.
+
+## Mitwirken
+
+- Entwickler, Supporter und RFC-Mitschreibende nehmen über `mitwirken/` Einfluss: Feedback- und Vorschlags-Issues, Vorschläge als Datei nach `mitwirken/vorschlaege/VORLAGE.md`, Pull Requests nach `develop`. Spielregeln in `mitwirken/README.md` (sechs Sprachen).
