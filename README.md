@@ -39,10 +39,9 @@ Fassung für das iPad beschrieben; das Skript dafür (`ipad/ipad`) liegt nicht i
 - [`docs/superpowers/plans/2026-12-08-fisch-boerse.md`](docs/superpowers/plans/2026-12-08-fisch-boerse.md) – Bauplan
 - [`docs/superpowers/specs/2026-12-08-fisch-boerse-v2-konzept.md`](docs/superpowers/specs/2026-12-08-fisch-boerse-v2-konzept.md) –
   Konzept für Version 2 (noch nicht gebaut): ein Aquarium für den ganzen Club
+- [`docs/anfrage-anthropic.md`](docs/anfrage-anthropic.md) – Anfrage an Anthropic (Mail, Entwurf)
 
 Stand: erster Entwurf. Das Programm für zu Hause (der Fisch auf dem Stick lebt weiter) ist noch nicht gebaut.
-
-- [`docs/anfrage-anthropic.md`](docs/anfrage-anthropic.md) – Anfrage an Anthropic (Mail, Entwurf)
 
 ## Tests
 
