@@ -34,8 +34,8 @@ git clone https://github.com/lohbrandt/love-bln-world.git   # einmal: Projekt ho
 cd love-bln-world
 git pull                                                     # später: Neuerungen holen
 
-python3 ipad/riff.py zuhause --stick /Volumes/STICK          # dein Fisch zu Hause (Windows: py ipad\riff.py zuhause --stick E:\)
-python3 ipad/riff.py panorama                                # das ganze Riff des Clubs
+python3 src/riff.py zuhause --stick /Volumes/STICK           # dein Fisch zu Hause (Windows: py src\riff.py zuhause --stick E:\)
+python3 src/riff.py panorama                                 # das ganze Riff des Clubs
 ```
 
 Ohne Terminal: [GitHub Desktop](https://desktop.github.com/) → **File → Clone Repository → URL** →
@@ -57,11 +57,19 @@ Die zwei Ansichten:
 | `D` | Demo-Musik statt Mikrofon |
 | `H` | Hilfe |
 
-Am Mac geht das Panorama weiterhin auch mit `ipad/panorama` (Ordner: `PANORAMA_BOERSE=/Volumes/STICK ipad/panorama`).
+Am Mac geht das Panorama auch mit `src/panorama` (Ordner: `PANORAMA_BOERSE=/Volumes/STICK src/panorama`).
 Für Claude Code gibt es den Skill [`.claude/skills/riff-app`](.claude/skills/riff-app/SKILL.md).
 
-Alles Weitere steht in [`ipad/riff-web/ANLEITUNG.md`](ipad/riff-web/ANLEITUNG.md). Dort ist auch die
-Fassung für das iPad beschrieben; das Skript dafür (`ipad/ipad`) liegt nicht in diesem Repository.
+## Aufbau des Repositorys
+
+| Ordner | Inhalt |
+|---|---|
+| [`src/`](src/) | für den Rechner (macOS, Windows, Linux): `riff.py` (Start), `riff_server.py` (Webserver), `web/` (die Riff-Seiten mit ihren Unit-Tests) |
+| [`ipad/`](ipad/) | die iPad-Fassung mit eigener [README](ipad/README.md) (sechs Sprachen), [Version](ipad/VERSION) und [Anleitung](ipad/ANLEITUNG.md) |
+| [`tests/`](tests/) | `python/` Unit-Tests des Servers, `e2e/` Browser-Tests (Playwright) |
+| [`docs/`](docs/) | RFC, Installationsanleitung, Entwürfe |
+
+Branches: gearbeitet wird auf `develop` (per Pull Request), `main` bekommt nur geprüfte Stände aus `develop`.
 
 ## Konzept
 
@@ -78,18 +86,21 @@ Fassung für das iPad beschrieben; das Skript dafür (`ipad/ipad`) liegt nicht i
 
 Stand: erster Entwurf. Die Ansicht für zu Hause zeigt den Fisch vom Stick; pflegen und sterben (Tamagotchi) sind noch nicht gebaut.
 
+## Mitwirken
+
+Entwickler, Supporter und RFC-Mitschreibende nehmen über Issues, Vorschläge und Pull Requests Einfluss: [`mitwirken/README.md`](mitwirken/README.md) (sechs Sprachen).
+
 ## Tests
 
 ```sh
-node --test ipad/riff-web/*.test.js
-python3 ipad/panorama_server_test.py
-python3 ipad/zuhause_server_test.py
-python3 ipad/riff_test.py
+npm ci                 # einmal: Playwright für die Browser-Tests
+npm run test:unit      # JS (src/web) und Python (tests/python)
+npm run test:e2e       # Browser-Tests (tests/e2e)
 python3 .claude/skills/love-bln-world/skill_test.py
 ```
 
 ## Lizenz
 
 Gemeinfrei (Public Domain, CC0 1.0), siehe [`LICENSE`](LICENSE). Ausnahme: die mitgelieferten Bibliotheken
-`ipad/riff-web/yuka.min.js` (Yuka) und `ipad/riff-web/broadcast-channel.min.js` (broadcast-channel) stehen
+`src/web/yuka.min.js` (Yuka) und `src/web/broadcast-channel.min.js` (broadcast-channel) stehen
 unter der MIT-Lizenz ihrer Autoren.

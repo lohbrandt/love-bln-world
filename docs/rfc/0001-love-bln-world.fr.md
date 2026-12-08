@@ -96,6 +96,8 @@ Seuls figurent comme initiateurs les participants qui ont donné leur accord. Qu
 | Chaos Computer Club   | Sollicité, accord en attente        |
 | Anthropic             | Sollicité, aucun accord             |
 | FitzRoy, Berlin       | Soutien                             |
+| Herold Vomeer | Soutien, conseil en communication « Nightlife Berlin » ([Déclaration](../supporters/herold-vomeer.fr.md)) |
+| Henry Dankert | Soutien, matériel (Advanced Senior Hardware Developer, ingénieur diplômé en électrotechnique, TU Dresden) |
 
 Les logos ou marques des participants ne sont utilisés qu'avec leur accord écrit.
 

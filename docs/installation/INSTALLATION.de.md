@@ -86,10 +86,10 @@ Im Ordner `love-bln-world` im Terminal:
 **Zuhause – dein Fisch vom Stick:**
 
 ```sh
-python3 ipad/riff.py zuhause --stick PFAD-ZUM-STICK
+python3 src/riff.py zuhause --stick PFAD-ZUM-STICK
 ```
 
-Windows: `py ipad\riff.py zuhause --stick E:\`
+Windows: `py src\riff.py zuhause --stick E:\`
 
 So heißt der Stick-Pfad:
 
@@ -101,12 +101,12 @@ So heißt der Stick-Pfad:
 
 Tipp: Du kannst den Stick aus dem Finder oder Explorer ins Terminalfenster ziehen, dann steht der Pfad da.
 
-Ohne `--stick` nimmt das Programm den Übungsordner `ipad/boerse-demo`.
+Ohne `--stick` nimmt das Programm den Übungsordner `boerse-demo`.
 
 **Panorama – das ganze Riff:**
 
 ```sh
-python3 ipad/riff.py panorama
+python3 src/riff.py panorama
 ```
 
 Der Browser öffnet sich von selbst. Auf **Antippen zum Starten** klicken und das Mikrofon erlauben, dann tanzen die Fische zur Musik. Ohne Mikrofon: **Demo starten** oder Taste `D`.

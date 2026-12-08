@@ -86,10 +86,10 @@ Dans le terminal, dans le dossier `love-bln-world` :
 **Maison – ton poisson de la clé :**
 
 ```sh
-python3 ipad/riff.py zuhause --stick CHEMIN-VERS-LA-CLE
+python3 src/riff.py zuhause --stick CHEMIN-VERS-LA-CLE
 ```
 
-Windows : `py ipad\riff.py zuhause --stick E:\`
+Windows : `py src\riff.py zuhause --stick E:\`
 
 Voici à quoi ressemble le chemin de la clé :
 
@@ -101,12 +101,12 @@ Voici à quoi ressemble le chemin de la clé :
 
 Astuce : tu peux faire glisser la clé depuis le Finder ou l’Explorateur dans la fenêtre du terminal, et le chemin s’écrit tout seul.
 
-Sans `--stick`, le programme utilise le dossier d’entraînement `ipad/boerse-demo`.
+Sans `--stick`, le programme utilise le dossier d’entraînement `boerse-demo`.
 
 **Panorama – tout le récif :**
 
 ```sh
-python3 ipad/riff.py panorama
+python3 src/riff.py panorama
 ```
 
 Le navigateur s’ouvre tout seul. Clique sur **Touchez pour démarrer** et autorise le micro, puis les poissons dansent sur la musique. Sans micro : **lancer la démo** ou la touche `D`.

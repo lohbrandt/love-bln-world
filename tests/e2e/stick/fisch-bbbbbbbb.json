@@ -1,0 +1,20 @@
+{
+ "art": "riff-fisch",
+ "version": 1,
+ "name": "Mika",
+ "generation": 2,
+ "erbgut": {
+  "laenge": 1.036441376269795,
+  "dicke": 0.8376167967566289,
+  "streifen": 2,
+  "streifenBreite": 1.076728038629517,
+  "farbe": 0.7937320580240339,
+  "flosse": 1.327863996149972,
+  "mut": 0.3236236663069576,
+  "tanzliebe": 0.6905813945923001,
+  "rhythmus": 0.28674706909805536,
+  "hoechstalter": 3826.2740336358547
+ },
+ "alter": 10,
+ "paarungen": 1
+}

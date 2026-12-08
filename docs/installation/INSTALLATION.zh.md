@@ -86,10 +86,10 @@ IDE 是用来阅读和编辑代码的程序。推荐：[Visual Studio Code](http
 **家——U 盘里的鱼：**
 
 ```sh
-python3 ipad/riff.py zuhause --stick U盘的路径
+python3 src/riff.py zuhause --stick U盘的路径
 ```
 
-Windows：`py ipad\riff.py zuhause --stick E:\`
+Windows：`py src\riff.py zuhause --stick E:\`
 
 U 盘的路径是这样的：
 
@@ -101,12 +101,12 @@ U 盘的路径是这样的：
 
 小提示：你可以把 U 盘从 Finder 或资源管理器拖到终端窗口里，路径就会自动出现。
 
-不加 `--stick` 时，程序会使用练习文件夹 `ipad/boerse-demo`。
+不加 `--stick` 时，程序会使用练习文件夹 `boerse-demo`。
 
 **全景——整个鱼礁：**
 
 ```sh
-python3 ipad/riff.py panorama
+python3 src/riff.py panorama
 ```
 
 浏览器会自动打开。点击 **点击开始** 并允许使用麦克风，鱼儿就会随着音乐跳舞。没有麦克风时：点击 **开始演示** 或按 `D` 键。

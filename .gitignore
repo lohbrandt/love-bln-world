@@ -2,5 +2,7 @@
 node_modules/
 
 # Fisch-Börse: Demo-Ordner mit gefangenen Fischen
-ipad/boerse-demo/
+boerse-demo/
 __pycache__/
+test-results/
+playwright-report/
