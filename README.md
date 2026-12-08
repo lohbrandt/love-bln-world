@@ -86,6 +86,10 @@ Branches: gearbeitet wird auf `develop` (per Pull Request), `main` bekommt nur g
 
 Stand: erster Entwurf. Die Ansicht für zu Hause zeigt den Fisch vom Stick; pflegen und sterben (Tamagotchi) sind noch nicht gebaut.
 
+## Mitwirken
+
+Entwickler, Supporter und RFC-Mitschreibende nehmen über Issues, Vorschläge und Pull Requests Einfluss: [`mitwirken/README.md`](mitwirken/README.md) (sechs Sprachen).
+
 ## Tests
 
 ```sh
