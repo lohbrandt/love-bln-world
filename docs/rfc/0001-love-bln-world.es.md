@@ -97,6 +97,7 @@ Figuran como iniciadores solo las partes que han dado su consentimiento. Quien l
 | Anthropic             | Solicitado, sin consentimiento              |
 | FitzRoy, Berlín       | Supporter (apoyo)                           |
 | Herold Vomeer | Supporter (apoyo), asesoría de comunicación «Nightlife Berlin» ([Declaración](../supporters/herold-vomeer.es.md)) |
+| Henry Dankert | Supporter (apoyo), hardware (Advanced Senior Hardware Developer, ingeniero eléctrico diplomado, TU Dresden) |
 
 Los logotipos o marcas de las partes implicadas solo se utilizan con su consentimiento por escrito.
 

@@ -97,6 +97,7 @@
 | Anthropic | 已发出请求，未获同意 |
 | FitzRoy，柏林 | 支持者 |
 | Herold Vomeer | 支持者，传播顾问“Nightlife Berlin” ([声明](../supporters/herold-vomeer.zh.md)) |
+| Henry Dankert | 支持者，硬件（Advanced Senior Hardware Developer，德累斯顿工业大学电气工程硕士工程师） |
 
 参与方的标志或商标仅在获得其书面同意后方可使用。
 

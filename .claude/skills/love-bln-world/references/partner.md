@@ -10,6 +10,7 @@
 | Anthropic | Bitte, Angst vor KI abzubauen | angefragt, keine Zustimmung |
 | FitzRoy, Berlin | Club | Supporter |
 | Herold Vomeer | Kommunikationsberatung „Nightlife Berlin“ | Supporter; Statement in `docs/supporters/herold-vomeer.md` |
+| Henry Dankert | Hardware (Advanced Senior Hardware Developer, Dipl.-Ing. Elektrotechnik, TU Dresden), z. B. NFC-Chip | Supporter |
 | Rave The Planet | Tanz- und Friedenskultur | angefragt |
 
 Hinweise zum Ton:

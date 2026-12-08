@@ -97,6 +97,7 @@ Only participants who have agreed are named as initiators. Anyone who declines i
 | Anthropic             | Requested, no consent           |
 | FitzRoy, Berlin       | Supporter                       |
 | Herold Vomeer | Supporter, communication consulting “Nightlife Berlin” ([Statement](../supporters/herold-vomeer.en.md)) |
+| Henry Dankert | Supporter, hardware (Advanced Senior Hardware Developer, Dipl.-Ing. in electrical engineering, TU Dresden) |
 
 Logos or trademarks of participants are used only with their written consent.
 
