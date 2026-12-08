@@ -1,6 +1,6 @@
 # Fisch-Börse im Riff: Generationen, Speeddating, Mitnehmen und Mitbringen
 
-Stand: 2026-12-08. Kostenlos und Open Source, von Claude und mi (@lohbrandt).
+Stand: 2026-12-08. Kostenlos und Open Source, von Claude und @lohbrandt.
 
 ## Konzept in Kürze (für den Club)
 
