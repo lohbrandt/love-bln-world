@@ -40,6 +40,7 @@ Fassung für das iPad beschrieben; das Skript dafür (`ipad/ipad`) liegt nicht i
 - [`docs/superpowers/specs/2026-12-08-fisch-boerse-v2-konzept.md`](docs/superpowers/specs/2026-12-08-fisch-boerse-v2-konzept.md) –
   Konzept für Version 2 (noch nicht gebaut): ein Aquarium für den ganzen Club
 - [`docs/anfrage-anthropic.md`](docs/anfrage-anthropic.md) – Anfrage an Anthropic (Mail, Entwurf)
+- [`docs/bilder/`](docs/bilder/) – vier Bilder: Register, Kescher, Raubfisch, Panorama
 
 Stand: erster Entwurf. Das Programm für zu Hause (der Fisch auf dem Stick lebt weiter) ist noch nicht gebaut.
 
