@@ -11,7 +11,10 @@ jobs:
   unit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # Das Repository nutzt SHA-256-Kennungen. actions/checkout legt ein SHA-1-Repository an und kann sie nicht holen;
+      # git clone erkennt das Format selbst.
+      - name: Checkout
+        run: git clone --no-tags --depth 1 --branch "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -27,7 +30,10 @@ jobs:
   e2e:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # Das Repository nutzt SHA-256-Kennungen. actions/checkout legt ein SHA-1-Repository an und kann sie nicht holen;
+      # git clone erkennt das Format selbst.
+      - name: Checkout
+        run: git clone --no-tags --depth 1 --branch "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
       - uses: actions/setup-node@v4
         with:
           node-version: 22
