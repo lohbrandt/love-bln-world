@@ -36,6 +36,7 @@ import os
 import random
 import re
 import secrets
+import threading
 from urllib.parse import urlsplit
 
 MAX_BYTES = 4096
@@ -45,6 +46,8 @@ NAME = re.compile(r"^fisch-[0-9a-z]{8}\.json$")
 
 
 ZUSTAND = "zuhause.json"
+EIGENE_NAMEN = {"127.0.0.1", "localhost", "[::1]"}
+SPERRE = threading.Lock()  # Zählen und Schreiben im Börsenordner nie gleichzeitig (sonst mehr als zwei Fische)
 
 
 def lies_fisch(pfad):
@@ -129,6 +132,18 @@ class Frisch(http.server.SimpleHTTPRequestHandler):
         ordner = os.path.join(self.boerse, "zurueck")
         return len([n for n in os.listdir(ordner) if NAME.match(n)]) if os.path.isdir(ordner) else 0
 
+    def eigener_host(self):
+        """Nur Anfragen an diesen Rechner selbst (Schutz vor DNS-Rebinding: fremder Name, der auf 127.0.0.1 zeigt)."""
+        erlaubt = EIGENE_NAMEN | {self.server.server_address[0]}
+        port = self.server.server_address[1]
+        return (self.headers.get("Host") or "").lower() in {"%s:%d" % (n, port) for n in erlaubt}
+
+    def send_head(self):
+        if not self.eigener_host():
+            self.antworte(403, {"art": "fremd"})
+            return None
+        return super().send_head()
+
     def eigene_herkunft(self):
         herkunft = self.headers.get("Origin")
         if herkunft and urlsplit(herkunft).netloc != self.headers.get("Host"):
@@ -137,6 +152,8 @@ class Frisch(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         weg = urlsplit(self.path).path
+        if not self.eigener_host():
+            return self.antworte(403, {"art": "fremd"})
         if weg == "/zuhause" or weg.startswith("/zuhause/"):
             return self.fisch_zuhause(weg)
         if not weg.startswith("/boerse/") and weg != "/boerse":
@@ -147,9 +164,8 @@ class Frisch(http.server.SimpleHTTPRequestHandler):
             fische = []
             for n in self.fische():
                 try:
-                    with open(os.path.join(self.boerse, n), encoding="utf-8") as f:
-                        name = json.load(f).get("name")
-                except (ValueError, AttributeError, OSError):
+                    name = (lies_fisch(os.path.join(self.boerse, n)) or {}).get("name")
+                except OSError:
                     name = None
                 fische.append({"datei": n, "name": name if isinstance(name, str) else "?"})
             self.antworte(200, {"fische": fische, "zurueck": self.zurueck()})
@@ -171,7 +187,7 @@ class Frisch(http.server.SimpleHTTPRequestHandler):
         weg = urlsplit(self.path).path
         if not self.boerse or weg not in ("/boerse/fang", "/boerse/rueck"):
             return self.antworte(404, {"art": "unbekannt"})
-        if not self.eigene_herkunft():
+        if not self.eigener_host() or not self.eigene_herkunft():
             return self.antworte(403, {"art": "fremd"})
         try:
             laenge = int(self.headers.get("Content-Length") or 0)
@@ -181,10 +197,11 @@ class Frisch(http.server.SimpleHTTPRequestHandler):
             return self.antworte(400, {"art": "ungueltig"})
         koerper = self.rfile.read(laenge) if laenge else b""
         try:
-            if weg == "/boerse/fang":
-                self.fang(koerper)
-            else:
-                self.rueck()
+            with SPERRE:
+                if weg == "/boerse/fang":
+                    self.fang(koerper)
+                else:
+                    self.rueck()
         except OSError:
             self.antworte(503, {"art": "ordner_fehlt"})
 

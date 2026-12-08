@@ -1,6 +1,6 @@
 // Hält die Seite auf dem iPad vor: nach dem ersten Laden läuft das Riff auch,
 // wenn iSH (der kleine Webserver) nicht mehr läuft. Neue Fassung: STAND erhöhen.
-const STAND = "riff-3d-23";
+const STAND = "riff-3d-24";
 const DATEIEN = ["./", "index.html", "riff.js", "welt.js", "klang.js", "raum.js", "raster.js", "fisch3d.js", "anemone3d.js", "qualle3d.js", "seepferd3d.js", "yuka.min.js", "bewegung.js", "tanz.js", "seepferde.js", "seestern3d.js", "verhalten.js", "stimmung.js", "begegnung.js", "brut.js", "leben.js", "boerse.js", "jagd.js", "szene3d.js", "register.js", "kescher.js", "maler.js", "quallen.html", "quallen.js", "quallen-netz.js", "leuchtbild.js"];
 const FRIST_MS = 1500;
 
@@ -26,13 +26,13 @@ async function antworte(anfrage, vorrat, netz, frist) {
   }
 }
 
-// Der Börsenordner (/boerse/…, riff_server.py) ist kein Teil der Seite: Seine Antworten gelten nur im Augenblick
+// Börsenordner (/boerse/…) und Stick zu Hause (/zuhause/…, riff_server.py) sind kein Teil der Seite: Ihre Antworten gelten nur im Augenblick
 // (Stick gezogen, Ordner voll) und dürfen nie aus dem Vorrat kommen.
 function zustaendig(methode, adresse) {
   if (methode !== "GET") return false;
   let pfad = "";
   try { pfad = new URL(adresse).pathname; } catch (fehler) { return true; }
-  return !pfad.startsWith("/boerse/");
+  return !pfad.startsWith("/boerse/") && !pfad.startsWith("/zuhause/");
 }
 
 if (typeof module !== "undefined" && module.exports) {
