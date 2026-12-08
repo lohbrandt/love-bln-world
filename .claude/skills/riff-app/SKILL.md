@@ -5,23 +5,23 @@ description: Startet das Clownfisch-Riff (Python-Server) mit den zwei Ansichten 
 
 # Riff-App: Panorama und Zuhause anbieten
 
-Das Riff ist eine Webseite aus Zeichen (`ipad/riff-web/`), ausgeliefert von einem kleinen Python-Server
-(`ipad/panorama_server.py`). Das Startprogramm `ipad/riff.py` läuft auf macOS, Windows und Linux und braucht nur
+Das Riff ist eine Webseite aus Zeichen (`src/web/`), ausgeliefert von einem kleinen Python-Server
+(`src/riff_server.py`). Das Startprogramm `src/riff.py` läuft auf macOS, Windows und Linux und braucht nur
 Python 3 (keine Pakete). Der Server lauscht nur auf `127.0.0.1`.
 
 ## Die zwei Ansichten
 
 | Ansicht | Befehl | Seite | Was sie zeigt |
 |---|---|---|---|
-| Panorama | `python3 ipad/riff.py panorama [--stick ORDNER]` | `/panorama.html` | das ganze Riff eines Clubs, über mehrere Monitore, mit Fisch-Börse (Kescher: `Shift`+`H`, zurückbringen: `B`) |
-| Zuhause | `python3 ipad/riff.py zuhause [--stick ORDNER]` | `/zuhause.html` | die Kamera folgt dem Fisch vom Stick; er tanzt zur Musik; kein Nachwuchs, keine Börse |
+| Panorama | `python3 src/riff.py panorama [--stick ORDNER]` | `/panorama.html` | das ganze Riff eines Clubs, über mehrere Monitore, mit Fisch-Börse (Kescher: `Shift`+`H`, zurückbringen: `B`) |
+| Zuhause | `python3 src/riff.py zuhause [--stick ORDNER]` | `/zuhause.html` | die Kamera folgt dem Fisch vom Stick; er tanzt zur Musik; kein Nachwuchs, keine Börse |
 
-Ohne `--stick` gilt der Übungsordner `ipad/boerse-demo`. Weitere Schalter: `--port N` (Vorgabe 8010),
+Ohne `--stick` gilt der Übungsordner `boerse-demo`. Weitere Schalter: `--port N` (Vorgabe 8010),
 `--ohne-browser`. Windows: `py` statt `python3`, Pfade mit `\`.
 
 ## Welcher Fisch zu Hause schwimmt
 
-`GET /zuhause/fisch` (Logik in `waehle_zuhause` in `panorama_server.py`):
+`GET /zuhause/fisch` (Logik in `waehle_zuhause` in `src/riff_server.py`):
 
 1. Erster Start (keine `zuhause.json` auf dem Stick): zufällig einer der höchstens zwei Fische (`grund: "zufall"`).
 2. Danach: der jüngste Fisch, der seit dem letzten Start neu auf den Stick kam, also frisch aus dem Club (`"frisch"`).
@@ -48,11 +48,11 @@ Für Menschen ohne Programmiererfahrung immer auf die Schritt-für-Schritt-Anlei
 ## Prüfen
 
 ```sh
-python3 ipad/panorama_server_test.py
-python3 ipad/zuhause_server_test.py
-python3 ipad/riff_test.py
-node --test ipad/riff-web/*.test.js
+npm run test:unit     # JS (src/web/*.test.js) und Python (tests/python)
+npm run test:e2e      # Browser-Tests (tests/e2e, Playwright; vorher einmal npm ci)
 ```
+
+Die iPad-Fassung steht in `ipad/` (eigene README und VERSION) und nutzt dieselben Seiten aus `src/web/`.
 
 Änderungen an Server oder Szene immer testgetrieben (superpowers:test-driven-development).
 

@@ -1,0 +1,20 @@
+{
+ "art": "riff-fisch",
+ "version": 1,
+ "name": "Ayo",
+ "generation": 2,
+ "erbgut": {
+  "laenge": 1.4041587486397475,
+  "dicke": 0.8173979722312652,
+  "streifen": 1,
+  "streifenBreite": 0.6749280096497386,
+  "farbe": 0.7630053898319602,
+  "flosse": 1.0887082506902517,
+  "mut": 0.48672957462258637,
+  "tanzliebe": 0.1618005665950477,
+  "rhythmus": 0.2632562683429569,
+  "hoechstalter": 3252.5146778672934
+ },
+ "alter": 10,
+ "paarungen": 1
+}

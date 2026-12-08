@@ -1,0 +1,31 @@
+# love-bln-world – Hinweise für Claude Code
+
+Kommunikation mit Steffen auf Deutsch. Projektwissen (Regelwerk, Partner, Dokumente): Skill `love-bln-world`.
+Riff starten und anbieten: Skill `riff-app`.
+
+## Aufbau
+
+- `src/` – für den Rechner (macOS, Windows, Linux): `riff.py` (Start, `zuhause` | `panorama`), `riff_server.py`
+  (Webserver nur auf 127.0.0.1, Fisch-Börse, Zuhause-Fisch), `web/` (die Riff-Seiten, reines JavaScript ohne Build;
+  JS-Unit-Tests `*.test.js` direkt daneben), `panorama` (zsh-Start für den Mac)
+- `ipad/` – nur die iPad-Fassung: README (sechs Sprachen), `VERSION`, `ANLEITUNG.md`; nutzt `src/web/`
+- `tests/python/` – Unit-Tests des Servers, `tests/e2e/` – Browser-Tests (Playwright, Test-Stick in `tests/e2e/stick/`)
+- `docs/` – RFC (`docs/rfc/`), Installationsanleitung (`docs/installation/`), Entwürfe (`docs/superpowers/`)
+
+## Befehle
+
+```sh
+npm ci                  # einmal: Playwright für die Browser-Tests
+npm run test:unit       # node --test "src/web/*.test.js" und python3 -m unittest discover -s tests/python -t .
+npm run test:e2e        # npx playwright test
+python3 src/riff.py zuhause --stick ORDNER
+python3 src/riff.py panorama
+```
+
+## Regeln
+
+- Testgetrieben arbeiten (superpowers:test-driven-development); vor jedem PR Unit- und Browser-Tests laufen lassen.
+- Arbeit auf Branches, PR nach `develop`; `main` nur per PR von `develop`. Steffen reviewt und merged selbst.
+- Docs und RFC in sechs Sprachen (DE maßgeblich, EN, FR, ES, ZH, RU).
+- Python nur mit der Standardbibliothek; im Browser keine Abhängigkeiten aus dem Netz, nichts geht ins Internet.
+- Daten vom Stick sind Eingabe von außen: prüfen, klemmen, nur als Text anzeigen.

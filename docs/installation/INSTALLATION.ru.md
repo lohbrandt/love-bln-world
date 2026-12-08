@@ -86,10 +86,10 @@ IDE — это программа для чтения и редактирова�
 **Дома — твоя рыба с флешки:**
 
 ```sh
-python3 ipad/riff.py zuhause --stick ПУТЬ-К-ФЛЕШКЕ
+python3 src/riff.py zuhause --stick ПУТЬ-К-ФЛЕШКЕ
 ```
 
-Windows: `py ipad\riff.py zuhause --stick E:\`
+Windows: `py src\riff.py zuhause --stick E:\`
 
 Вот как выглядит путь к флешке:
 
@@ -101,12 +101,12 @@ Windows: `py ipad\riff.py zuhause --stick E:\`
 
 Совет: можно перетащить флешку из Finder или Проводника в окно терминала, и путь появится сам.
 
-Без `--stick` программа берёт тренировочную папку `ipad/boerse-demo`.
+Без `--stick` программа берёт тренировочную папку `boerse-demo`.
 
 **Панорама — весь риф:**
 
 ```sh
-python3 ipad/riff.py panorama
+python3 src/riff.py panorama
 ```
 
 Браузер откроется сам. Нажми **Нажмите, чтобы начать** и разреши доступ к микрофону, тогда рыбки станцуют под музыку. Без микрофона: **запустить демо** или клавиша `D`.

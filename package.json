@@ -1,0 +1,14 @@
+{
+  "name": "love-bln-world",
+  "private": true,
+  "description": "Clownfisch-Riff: Panorama des Clubs und Zuhause-Sicht des Fischs vom Stick",
+  "license": "CC0-1.0",
+  "scripts": {
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node --test \"src/web/*.test.js\" && python3 -m unittest discover -s tests/python -t . -v",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

@@ -86,10 +86,10 @@ In the terminal, inside the `love-bln-world` folder:
 **Home – your fish from the stick:**
 
 ```sh
-python3 ipad/riff.py zuhause --stick PATH-TO-STICK
+python3 src/riff.py zuhause --stick PATH-TO-STICK
 ```
 
-Windows: `py ipad\riff.py zuhause --stick E:\`
+Windows: `py src\riff.py zuhause --stick E:\`
 
 This is what the stick path looks like:
 
@@ -101,12 +101,12 @@ This is what the stick path looks like:
 
 Tip: You can drag the stick from Finder or Explorer into the terminal window, and the path appears.
 
-Without `--stick`, the program uses the practice folder `ipad/boerse-demo`.
+Without `--stick`, the program uses the practice folder `boerse-demo`.
 
 **Panorama – the whole reef:**
 
 ```sh
-python3 ipad/riff.py panorama
+python3 src/riff.py panorama
 ```
 
 The browser opens by itself. Click **Tap to start** and allow the microphone, then the fish dance to the music. Without a microphone: **start demo** or press the `D` key.
