@@ -1,0 +1,73 @@
+---
+name: riff-app
+description: Startet das Clownfisch-Riff (Python-Server) mit den zwei Ansichten Panorama (ganzes Riff eines Clubs) und Zuhause (Sicht des Fischs vom Stick). Verwenden, wenn jemand das Riff starten, zeigen, testen oder installieren will.
+---
+
+# Riff-App: Panorama und Zuhause anbieten
+
+Das Riff ist eine Webseite aus Zeichen (`ipad/riff-web/`), ausgeliefert von einem kleinen Python-Server
+(`ipad/panorama_server.py`). Das Startprogramm `ipad/riff.py` läuft auf macOS, Windows und Linux und braucht nur
+Python 3 (keine Pakete). Der Server lauscht nur auf `127.0.0.1`.
+
+## Die zwei Ansichten
+
+| Ansicht | Befehl | Seite | Was sie zeigt |
+|---|---|---|---|
+| Panorama | `python3 ipad/riff.py panorama [--stick ORDNER]` | `/panorama.html` | das ganze Riff eines Clubs, über mehrere Monitore, mit Fisch-Börse (Kescher: `Shift`+`H`, zurückbringen: `B`) |
+| Zuhause | `python3 ipad/riff.py zuhause [--stick ORDNER]` | `/zuhause.html` | die Kamera folgt dem Fisch vom Stick; er tanzt zur Musik; kein Nachwuchs, keine Börse |
+
+Ohne `--stick` gilt der Übungsordner `ipad/boerse-demo`. Weitere Schalter: `--port N` (Vorgabe 8010),
+`--ohne-browser`. Windows: `py` statt `python3`, Pfade mit `\`.
+
+## Welcher Fisch zu Hause schwimmt
+
+`GET /zuhause/fisch` (Logik in `waehle_zuhause` in `panorama_server.py`):
+
+1. Erster Start (keine `zuhause.json` auf dem Stick): zufällig einer der höchstens zwei Fische (`grund: "zufall"`).
+2. Danach: der jüngste Fisch, der seit dem letzten Start neu auf den Stick kam, also frisch aus dem Club (`"frisch"`).
+3. Nichts Neues: derselbe Fisch wie zuletzt (`"bleibt"`). Ist er fort (zurück in den Club gebracht), wieder zufällig.
+
+Der andere Fisch auf dem Stick schwimmt als Begleiter mit; gibt es keinen, ein namenloser Riff-Fisch.
+Geschrieben wird allein `zuhause.json` auf dem Stick.
+
+## So bietest du das Riff an
+
+1. Prüfen, dass Python 3 da ist: `python3 --version` (Windows `py --version`).
+2. Ansicht wählen. Fragt jemand nach „seinem Fisch“ oder „zu Hause“: `zuhause`. Fragt jemand nach dem Club, dem
+   ganzen Riff oder mehreren Bildschirmen: `panorama`. Unklar: beide nennen.
+3. Stick-Pfad erfragen oder finden: macOS `/Volumes/NAME`, Windows `E:\`, Linux `/media/BENUTZER/NAME`.
+4. Starten. Das Terminal bleibt offen; Beenden mit `Strg`+`C`. Im Browser „Antippen zum Starten“, Mikrofon
+   erlauben oder `D` für Demo-Musik.
+5. Bei Problemen die Tabelle „Wenn etwas nicht geht“ in der Installationsanleitung nutzen.
+
+Für Menschen ohne Programmiererfahrung immer auf die Schritt-für-Schritt-Anleitung verweisen, in ihrer Sprache:
+[DE](../../../docs/installation/INSTALLATION.de.md) · [EN](../../../docs/installation/INSTALLATION.en.md) ·
+[FR](../../../docs/installation/INSTALLATION.fr.md) · [ES](../../../docs/installation/INSTALLATION.es.md) ·
+[ZH](../../../docs/installation/INSTALLATION.zh.md) · [RU](../../../docs/installation/INSTALLATION.ru.md)
+
+## Prüfen
+
+```sh
+python3 ipad/panorama_server_test.py
+python3 ipad/zuhause_server_test.py
+python3 ipad/riff_test.py
+node --test ipad/riff-web/*.test.js
+```
+
+Änderungen an Server oder Szene immer testgetrieben (superpowers:test-driven-development).
+
+## Grenzen (ehrlich)
+
+- Eine Fischdatei auf einem Stick lässt sich kopieren; ohne Konten kann das kein Programm verhindern.
+- Eine Blockchain der Clubcommission mit dem CCC ist geplant, aber nicht gebaut. Die Fischdatei
+  (`art: "riff-fisch"`, `version: 1`) ist bewusst klein und ohne Daten über Menschen, damit eine spätere
+  Anbindung und ein Anonymisierungskonzept nichts davon zurücknehmen müssen.
+
+## Kurzfassung in sechs Sprachen
+
+- **DE:** Zwei Ansichten: `riff.py panorama` (ganzes Riff des Clubs) und `riff.py zuhause` (dein Fisch vom Stick).
+- **EN:** Two views: `riff.py panorama` (the club's whole reef) and `riff.py zuhause` (your fish from the stick).
+- **FR :** Deux vues : `riff.py panorama` (tout le récif du club) et `riff.py zuhause` (ton poisson depuis la clé).
+- **ES:** Dos vistas: `riff.py panorama` (todo el arrecife del club) y `riff.py zuhause` (tu pez desde la memoria USB).
+- **ZH：** 两种视图：`riff.py panorama`（俱乐部的整片珊瑚礁）和 `riff.py zuhause`（U 盘里你的鱼）。
+- **RU:** Два вида: `riff.py panorama` (весь риф клуба) и `riff.py zuhause` (твоя рыбка с флешки).
