@@ -43,6 +43,7 @@ Fassung für das iPad beschrieben; das Skript dafür (`ipad/ipad`) liegt nicht i
   Konzept für Version 2 (noch nicht gebaut): ein Aquarium für den ganzen Club
 - [`docs/anfrage-anthropic.md`](docs/anfrage-anthropic.md) – Anfrage an Anthropic (Mail, Entwurf)
 - [`docs/bilder/`](docs/bilder/) – vier Bilder: Register, Kescher, Raubfisch, Panorama
+- [`.claude/skills/love-bln-world/`](.claude/skills/love-bln-world/) – Projekt-Skill für Claude Code: Regelwerk, Arbeitsweise, Partner, Stand (Kurzbeschreibung in sechs Sprachen)
 
 Stand: erster Entwurf. Das Programm für zu Hause (der Fisch auf dem Stick lebt weiter) ist noch nicht gebaut.
 
@@ -51,6 +52,7 @@ Stand: erster Entwurf. Das Programm für zu Hause (der Fisch auf dem Stick lebt 
 ```sh
 node --test ipad/riff-web/*.test.js
 python3 ipad/panorama_server_test.py
+python3 .claude/skills/love-bln-world/skill_test.py
 ```
 
 ## Lizenz
