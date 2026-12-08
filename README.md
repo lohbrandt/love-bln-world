@@ -42,6 +42,8 @@ Fassung für das iPad beschrieben; das Skript dafür (`ipad/ipad`) liegt nicht i
 
 Stand: erster Entwurf. Das Programm für zu Hause (der Fisch auf dem Stick lebt weiter) ist noch nicht gebaut.
 
+- [`docs/anfrage-anthropic.md`](docs/anfrage-anthropic.md) – Anfrage an Anthropic (Mail, Entwurf)
+
 ## Tests
 
 ```sh
