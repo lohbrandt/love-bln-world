@@ -91,17 +91,6 @@ Die Fische verbinden die Menschen, ohne dass irgendwer etwas über die Menschen 
   zurück“ gilt je Stick und Abend.
 - **Tür-Seite und Außen-Anzeige** als zwei neue Seiten.
 
-## Der Krebs von Claude
-
-Von mi gewünscht (2026-12-08): Der Krebs von Anthropic darf nicht fehlen. Gemeint ist der kleine Krebs
-von Claude Code. Er soll im Aquarium wohnen, als einer der Krebse am Boden, die es seit Version 1 gibt.
-Er ist ein Zeichen von Anthropic; gezeigt wird er erst, wenn Anthropic zugestimmt hat. Die Bitte steht
-im Vorschlag an Anthropic (`2026-12-08-fisch-boerse-design.md`). Bis dahin leben dort nur die eigenen
-Krebse.
-
-Vorschlag von Claude: Er wird nicht gefangen, nicht gefressen und stirbt nicht; er winkt, wenn ein Fisch
-zurückgebracht wird.
-
 ## Nicht-Ziele
 
 - Keine Konten, keine Profile, keine Likes, keine Ranglisten von Menschen.

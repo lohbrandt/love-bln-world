@@ -76,11 +76,10 @@ Branches: gearbeitet wird auf `develop` (per Pull Request), `main` bekommt nur g
 - [`docs/rfc/0001-love-bln-world.md`](docs/rfc/0001-love-bln-world.md) – **RFC love-bln-world-0001**:
   Regelwerk (Clownfische, Regeln 1–10, Lebenszyklus der Fische, Partner), Entwurf zur Kommentierung. Auch auf [English](docs/rfc/0001-love-bln-world.en.md), [Français](docs/rfc/0001-love-bln-world.fr.md), [Español](docs/rfc/0001-love-bln-world.es.md), [中文](docs/rfc/0001-love-bln-world.zh.md) und [Русский](docs/rfc/0001-love-bln-world.ru.md)
 - [`docs/superpowers/specs/2026-12-08-fisch-boerse-design.md`](docs/superpowers/specs/2026-12-08-fisch-boerse-design.md) –
-  Konzept für den Club (was der Club braucht), Vorschlag an Anthropic, Entwurf
+  Konzept für den Club (was der Club braucht), Entwurf
 - [`docs/superpowers/plans/2026-12-08-fisch-boerse.md`](docs/superpowers/plans/2026-12-08-fisch-boerse.md) – Bauplan
 - [`docs/superpowers/specs/2026-12-08-fisch-boerse-v2-konzept.md`](docs/superpowers/specs/2026-12-08-fisch-boerse-v2-konzept.md) –
   Konzept für Version 2 (noch nicht gebaut): ein Aquarium für den ganzen Club
-- [`docs/anfrage-anthropic.md`](docs/anfrage-anthropic.md) – Anfrage an Anthropic (Mail, Entwurf)
 - [`docs/bilder/`](docs/bilder/) – vier Bilder: Register, Kescher, Raubfisch, Panorama
 - [`.claude/skills/love-bln-world/`](.claude/skills/love-bln-world/) – Projekt-Skill für Claude Code: Regelwerk, Arbeitsweise, Partner, Stand (Kurzbeschreibung in sechs Sprachen)
 
