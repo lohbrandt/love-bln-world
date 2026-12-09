@@ -17,20 +17,22 @@
 - **Invité qui veut multiplier les poissons** sans aller au club : copie des fichiers ou des puces, invente des poissons.
 - **Lecteur étranger** à proximité (téléphone dans la file) : veut reconnaître les invités.
 - **Club curieux ou compromis** : veut relier les visites d'invités individuels d'une soirée ou d'un club à l'autre.
+- **Club compromis avec sa propre clé de signature** : émet autant de poissons valablement signés qu'il veut ; il n'est limité que par le quota du répertoire.
 
 ## 3. Falsifier et copier
 
 | Attaque                         | Clé                           | puce simple (NTAG 215/216)    | puce sûre (NTAG 424 DNA, DESFire)     |
 |---------------------------------|-------------------------------|-------------------------------|---------------------------------------|
 | Inventer un poisson             | la signature l'empêche        | la signature l'empêche        | la signature l'empêche                |
-| Copier un poisson               | trivial                       | facile (copier les octets)    | seulement avec la clé de la puce      |
+| Copier un poisson               | trivial                       | facile (copier les octets)    | facile (NDEF librement lisible, voir ci-dessous)      |
 | Introduire la copie au club     | le club ne détecte le doublon qu'avec un répertoire | idem        | la puce prouve son authenticité par interrogation AES, si le club connaît la clé |
 
 Conclusions :
 
+- Le poisson se trouve sur la puce en NDEF librement lisible, car c'est la seule façon de le lire chez soi avec n'importe quel téléphone (Web NFC, Core NFC). N'importe qui peut copier les octets sur une puce simple ou une clé. La clé AES de la puce sûre prouve seulement que la puce est authentique, pas que le poisson est unique.
 - Chaque club DOIT vérifier à l'enregistrement si l'identifiant du poisson nage déjà. À l'intérieur d'un club avec une liste locale, d'un club à l'autre seulement avec un répertoire commun.
-- L'identifiant est réattribué à chaque émission. Une copie devient ainsi sans valeur au plus tard après la prochaine visite de l'original au club.
-- Les puces sûres déplacent le problème vers la gestion des clés. Une clé propre à chaque puce, dérivée d'une clé maîtresse, est usuelle ; la clé maîtresse est détenue par la Clubcommission, pas par chaque club ; le système et le répertoire sont administrés par le CCC (les deux sous réserve de leur accord). Une clé unique dans tous les clubs est à rejeter.
+- L'identifiant est réattribué à chaque émission. Une copie devient ainsi sans valeur après la prochaine visite de l'original au club, mais d'un club à l'autre seulement avec le répertoire commun. Le premier qui s'enregistre gagne : une copie peut devancer l'original et le supplanter.
+- Les puces sûres déplacent le problème vers la gestion des clés. Une clé propre à chaque puce, dérivée d'une clé maîtresse, est usuelle ; la clé maîtresse est détenue par la Clubcommission, pas par chaque club ; le système et le répertoire sont administrés par le CCC (les deux sous réserve de leur accord). Une clé unique dans tous les clubs est à rejeter. S'enregistrer hors ligne exigerait la clé maîtresse dans chaque lecteur de club, donc précisément le point d'attaque unique que ce RFC rejette. Sinon il reste un service en ligne qui dérive la clé de la puce, ou un module de sécurité (SAM) dans le lecteur. Quelle option : c'est ouvert (question au CCC et à Henry Dankert).
 - Il n'existe pas de protection complète contre la copie tant que la lecture à la maison se fait hors ligne et sans compte. C'est voulu : à la maison, les poissons ne se reproduisent pas, une copie n'y nuit donc pas.
 
 ## 4. Anonymat

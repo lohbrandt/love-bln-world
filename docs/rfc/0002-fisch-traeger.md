@@ -45,10 +45,10 @@ Nicht-Ziele:
 
 ## 4. Was das ehrlich leistet und was nicht
 
-- Eine Signatur verhindert, dass jemand neue Fische erfindet. Sie verhindert NICHT, dass jemand die Bytes eines echten Fischs kopiert, weder auf dem Stick noch auf einem einfachen Chip.
+- Eine Signatur verhindert, dass jemand neue Fische erfindet. Sie verhindert NICHT, dass jemand die Bytes eines echten Fischs kopiert, weder auf dem Stick noch auf einem Chip, auch nicht auf einem sicheren, denn der Fisch liegt frei lesbar.
 - Kopien zuhause sind harmlos: Dort vermehren sich Fische nicht (RFC 0001, 3.1).
 - Entscheidend ist der Moment, in dem ein Fisch einen Club betritt. Dort MUSS geprüft werden, ob dieser Fisch gerade schon anderswo schwimmt. Innerhalb eines Clubs reicht dafür eine lokale Liste. Über Clubs hinweg braucht es ein gemeinsames Verzeichnis, und genau das ist die Aufgabe der späteren Blockchain.
-- Chips mit geheimem Schlüssel (NTAG 424 DNA, DESFire) können beweisen, dass sie das Original sind. Das hilft aber nur, wenn die Schlüsselverwaltung sauber gelöst ist. Vorschlag, vorbehaltlich der Zustimmung beider: Den Hauptschlüssel hält die Clubcommission, das System und das Verzeichnis verwaltet der CCC. Ein einziger Schlüssel in allen Clubs wäre ein einziger Angriffspunkt und ist ausgeschlossen.
+- Chips mit geheimem Schlüssel (NTAG 424 DNA, DESFire) können beweisen, dass sie das Original sind. Das hilft aber nur, wenn die Schlüsselverwaltung sauber gelöst ist. Vorschlag, vorbehaltlich der Zustimmung beider: Den Hauptschlüssel hält die Clubcommission, das System und das Verzeichnis verwaltet der CCC. Ein einziger Schlüssel in allen Clubs wäre ein einziger Angriffspunkt und ist ausgeschlossen. Der Schlüssel beweist nur die Echtheit des Chips, nicht die Einmaligkeit des Fischs. Ob ein Club offline einchecken kann, ohne den Hauptschlüssel in jedes Lesegerät zu legen, ist offen (Online-Ableitung oder Sicherheitsmodul, siehe Sicherheit).
 
 ## 5. Spätere Blockchain-Anbindung
 

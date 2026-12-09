@@ -2,13 +2,13 @@
 
 Die Seiten liegen in `src/web/`; die Dateiliste unten bezieht sich auf diesen Ordner.
 
-Dieselben Clownfische und Anemonen wie in `../riff/`, aber als Webseite: Safari zeichnet sie
+Dieselben Clownfische und Anemonen wie im Panorama, aber als Webseite: Safari zeichnet sie
 flüssig (60–120 Bilder pro Sekunde statt etwa 5 in iSH), mit voller Farbschattierung und mit dem
 **Mikrofon des iPads**. Der Mac wird dafür nicht gebraucht.
 
 ## Starten
 
-1. **Am Mac** (aus `/Volumes/develop/lowhome`): `ipad/ipad web`. Das kopiert die Seite nach
+1. **Am Mac** (aus dem Projektordner): `ipad/ipad web`. Das kopiert die Seite nach
    `/root/riff-web` in iSH und startet dort einen kleinen Webserver, der nur auf dem iPad selbst
    erreichbar ist (`127.0.0.1:8000`). iSH muss dafür offen sein.
 2. **Am iPad: iSH und Safari nebeneinander** (Split View): in iSH oben auf `···` tippen,
@@ -238,7 +238,7 @@ die übrigen zeigen dann das Riff in ihrer Breite.
 
 ## Neue Fassung aufs iPad
 
-`ipad/ipad web` erneut. Der Wert `STAND` in `src/web/sw.js` ist jetzt `riff-3d-23`; mit jeder neuen Fassung auch `ipad/VERSION` erhöhen. Für eine bereits zum
+`ipad/ipad web` erneut. Der Wert `STAND` in `src/web/sw.js` ist jetzt `riff-3d-24`; mit jeder neuen Fassung auch `ipad/VERSION` erhöhen. Für eine bereits zum
 Home-Bildschirm hinzugefügte Seite diesen Wert erhöhen, sonst zeigt sie noch eine Weile die alte
 Fassung.
 

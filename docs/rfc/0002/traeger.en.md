@@ -28,6 +28,7 @@ Consequences to be aware of:
 
 - The genome is rounded to 256 steps. A fish then looks minimally different from before. For appearance this is sufficient; whether it is sufficient for inheritance will be tested in code.
 - Verifying the signature: in the browser with Web Crypto (Ed25519, available in current browsers), on the computer with an open-source Python library for Ed25519. The Python standard library cannot do Ed25519; for this one task an exception therefore applies to the rule "standard library only" (decision by Steffen Lohbrandt, 8 December 2026). Which library is determined during implementation.
+- Club and issue day are in plain text in the short form and readable by any phone in range. This reveals club and day and contradicts "no visit times" ([RFC 0002](../0002-fisch-traeger.en.md), Section 5). Identifier and signature stay the same until the next issue; the chip's random UID therefore does not prevent recognition in between. Open question: take club and day out of the readable data?
 
 ## 2. On the USB Stick
 
@@ -53,7 +54,7 @@ At most 225 bytes of payload plus a few bytes of NDEF header.
 
 Figures are taken from the NXP data sheets; before ordering, Henry Dankert will check the exact values (see [Hardware Questions](hardware-fragen.en.md)).
 
-Why NTAG 424 DNA for the pilot: the memory is just sufficient, Android and iPhone can read it, and it can hide the fixed serial number (UID) behind a random number. Without this function the UID is a lifelong identifier with which any reader can recognize the guest again.
+Why NTAG 424 DNA for the pilot: the memory is only just sufficient (2 bytes NLEN + 3 bytes record header + 24 bytes type name + 225 bytes payload = 254 of 256 bytes; a longer type name would not fit), Android and iPhone can read it, and it can hide the fixed serial number (UID) behind a random number. Without this function the UID is a lifelong identifier with which any reader can recognize the guest again.
 
 ## 4. Reading at Home
 
@@ -71,5 +72,5 @@ A reader at the Kescher (bar, entrance or cloakroom; the club decides).
 
 1. **Fish into the reef:** The guest places the chip on the reader. The club reads and verifies the fish, writes the chip without this fish and reads it back for verification. Only then does the fish swim in the aquarium.
 2. **Fish home:** The club writes the fish with a new identifier and a fresh signature to the chip, reads it back and only then removes it from the aquarium.
-3. **Interrupted write** (chip pulled away too early): Because the club acts only after a successful read-back, no fish is lost and none is duplicated. Whether the chip itself reliably prevents a half-written NDEF is a hardware question.
+3. **Interrupted write** (chip pulled away too early): The club acts only after a successful read-back; this is no guarantee: if the write succeeded but the read-back failed, the club considers it failed and the fish exists twice (on the chip and in the aquarium). A pending record per fish identifier, resolved at the next tap, is an open solution. Whether the chip itself reliably prevents a half-written NDEF is a hardware question.
 4. **Stick in the club:** the same steps via the USB port on the Kescher computer, as today.
