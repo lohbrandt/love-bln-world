@@ -27,7 +27,7 @@ Alle Pfade unten relativ zu `ipad/riff-web/`, außer anders genannt. Tests: `nod
 - Dateien aus dem Börsenordner und `localStorage` sind Eingabe von außen: Version prüfen, jedes Merkmal klemmen, Namen auf 24 Zeichen kürzen, im Bild nur über `textContent` ausgeben.
 - Der Server bleibt an `127.0.0.1`, schreibt nur in den Börsenordner, mit selbst erzeugten Dateinamen.
 - Die Börse ist in `index.html` und `panorama.html` immer an; `?boerse=0` schaltet sie ab (dann ist das Riff wie heute). Schnellmodus `?boerse`: alle Zeiten von `leben.js` und `jagd.js` durch 10 (und `laichenSchnell` an). `Szene3D` und `Brut` selbst bleiben ohne ihre Option `boerse` unverändert.
-- Lizenz MIT. Hinweis im Bild: „@lohbrandt · gebaut mit Claude Code“ (der Wortlaut „by Claude“ erst nach Zustimmung von Anthropic; eine Konstante `HINWEIS` in `leben.js`).
+- Lizenz MIT. Hinweis im Bild: „@lohbrandt · gebaut mit Claude Code“ (sachliche Angabe des Werkzeugs; eine Konstante `HINWEIS` in `leben.js`).
 
 ## Review Focus
 

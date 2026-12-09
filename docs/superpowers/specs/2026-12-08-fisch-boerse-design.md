@@ -1,6 +1,6 @@
 # Fisch-Börse im Riff: Generationen, Speeddating, Mitnehmen und Mitbringen
 
-Stand: 2026-12-08. Kostenlos und Open Source, von Claude und @lohbrandt.
+Stand: 2026-12-08. Kostenlos und gemeinfrei (CC0), von @lohbrandt, gebaut mit Claude Code.
 
 ## Konzept in Kürze (für den Club)
 
@@ -32,36 +32,11 @@ Jeder kann sich mit jedem paaren. Es gibt keine Namen von Menschen im Bild.
 - **Ton:** Das Mikrofon des Macs im Raum reicht; besser ein Signal vom Mischpult.
 - Kein Internet, keine Konten, keine Daten über Gäste. Kosten für den Club: keine.
 
-### Werbung
+### Hinweis im Bild
 
-Im Bild und auf dem Stick steht ein kleiner Hinweis: „by Claude und @lohbrandt“, dazu in der
-Anleitung auf dem Stick, wie das Riff entstanden ist und wo der Quelltext liegt. Mehr Werbung gibt
-es nicht. Der Hinweis mit dem Namen Claude wird erst gezeigt, wenn Anthropic zugestimmt hat (siehe
-Vorschlag unten); bis dahin steht dort nur @lohbrandt und „gebaut mit Claude Code“ als Angabe des
-Werkzeugs.
-
-### Vorschlag an Anthropic (Entwurf, noch nicht abgeschickt)
-
-> Wir möchten ein Kunstprojekt in einem Berliner Club zeigen: ein Riff aus Lichtzeichen, das auf
-> Musik hört und in dem Clownfische über Generationen leben, sich zufällig paaren und von Gästen
-> auf einem USB-Stick mitgenommen werden können. Es ist kostenlos und gemeinfrei (Public Domain,
-> CC0) und wurde von mi (@lohbrandt) zusammen mit Claude in Claude Code entworfen und gebaut.
-> Das Ziel: das Nachtleben und den Gedanken hinter Social Media frei und divers gestalten und mit
-> Liebe füllen.
->
-> Wir bitten um Erlaubnis für den Hinweis „by Claude und @lohbrandt“ im Bild, auf dem Stick und in
-> der Anleitung. Es fließt kein Geld, es werden keine Daten von Gästen erhoben, und es wird nicht
-> der Eindruck erweckt, Anthropic veranstalte oder verantworte den Abend. Wenn eine andere
-> Formulierung gewünscht ist (zum Beispiel „gebaut mit Claude“), übernehmen wir sie.
->
-> Zweite Bitte: Im Riff leben schon Krebse. Wir möchten, dass einer davon der kleine Krebs von
-> Claude Code ist, als Gruß an das Werkzeug, mit dem alles entstand. Dürfen wir ihn in Zeichen
-> nachbilden und im Riff zeigen? Ohne Zusage bleibt es bei unseren eigenen Krebsen.
->
-> Kontakt: mi (@lohbrandt), lohbrandt@gmail.com
-
-Diesen Text schickt mi selbst an Anthropic. Claude hat keinen Weg, ihn dort vorzulegen, und kann
-für Anthropic nichts zusagen.
+Im Bild und auf dem Stick steht ein kleiner Hinweis: „@lohbrandt · gebaut mit Claude Code“. Das ist die
+sachliche Angabe des Werkzeugs. Mehr Werbung gibt es nicht: keine Logos, keine Figuren und keine
+Formulierung, die eine Partnerschaft mit Anthropic oder ein Sponsoring andeutet.
 
 ## Absicht
 
