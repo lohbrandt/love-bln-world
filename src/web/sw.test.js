@@ -46,11 +46,11 @@ test("Nachwuchs wird ausgeliefert: brut.js im Vorrat, in beiden Seiten vor szene
   }
 });
 
-test("Fisch-Börse wird ausgeliefert: jedes Skript der Seite liegt im Vorrat, Stand riff-3d-23", () => {
+test("Fisch-Börse wird ausgeliefert: jedes Skript der Seite liegt im Vorrat, Stand riff-3d-24", () => {
   const fs = require("node:fs"), pfad = require("node:path");
   const lies = (n) => fs.readFileSync(pfad.join(__dirname, n), "utf8");
   const sw = lies("sw.js"), vorrat = JSON.parse(/const DATEIEN = (\[[^\]]*\]);/.exec(sw)[1]);
-  assert.ok(/const STAND = "riff-3d-23";/.test(sw));
+  assert.ok(/const STAND = "riff-3d-24";/.test(sw));
   const skripte = [...lies("index.html").matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
   assert.ok(skripte.length > 20);
   for (const s of skripte) assert.ok(vorrat.includes(s), s + " fehlt im Vorrat");
@@ -71,4 +71,5 @@ test("Börsenordner geht nie durch den Vorrat: nur GET außerhalb von /boerse/ w
   assert.equal(zustaendig("POST", "http://localhost:8010/index.html"), false);
   assert.equal(zustaendig("GET", "http://localhost:8010/riff-web/boerse.js"), true);
   assert.equal(zustaendig("GET", "kein url"), true);
+  assert.equal(zustaendig("GET", "http://localhost:8010/zuhause/fisch"), false);
 });

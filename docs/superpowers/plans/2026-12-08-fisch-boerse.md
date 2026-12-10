@@ -14,7 +14,7 @@
 
 Im Arbeitsbaum liegen uncommittete Änderungen an `brut.js`, `verhalten.js`, `verbund.js`, `panorama.js`, `sw.js` und ihren Tests (Clownfisch-Laichen). Der Plan baut auf diesem Stand auf. Erst diese Änderungen committen (mi entscheidet), dann einen Zweig `feature/fisch-boerse` von `develop` anlegen. Kein Push, kein Merge ohne Auftrag.
 
-Alle Pfade unten relativ zu `ipad/riff-web/`, außer anders genannt. Tests: `node --test ipad/riff-web/<datei>.test.js` aus `/Volumes/develop/lowhome`; am Ende jeder Aufgabe die ganze Reihe `node --test ipad/riff-web/*.test.js`.
+Alle Pfade unten relativ zu `ipad/riff-web/`, außer anders genannt. Tests: `node --test ipad/riff-web/<datei>.test.js` aus dem Projektordner; am Ende jeder Aufgabe die ganze Reihe `node --test ipad/riff-web/*.test.js`.
 
 ## Global Constraints
 
@@ -27,7 +27,7 @@ Alle Pfade unten relativ zu `ipad/riff-web/`, außer anders genannt. Tests: `nod
 - Dateien aus dem Börsenordner und `localStorage` sind Eingabe von außen: Version prüfen, jedes Merkmal klemmen, Namen auf 24 Zeichen kürzen, im Bild nur über `textContent` ausgeben.
 - Der Server bleibt an `127.0.0.1`, schreibt nur in den Börsenordner, mit selbst erzeugten Dateinamen.
 - Die Börse ist in `index.html` und `panorama.html` immer an; `?boerse=0` schaltet sie ab (dann ist das Riff wie heute). Schnellmodus `?boerse`: alle Zeiten von `leben.js` und `jagd.js` durch 10 (und `laichenSchnell` an). `Szene3D` und `Brut` selbst bleiben ohne ihre Option `boerse` unverändert.
-- Lizenz MIT. Hinweis im Bild: „@lohbrandt · gebaut mit Claude Code“ (der Wortlaut „by Claude“ erst nach Zustimmung von Anthropic; eine Konstante `HINWEIS` in `leben.js`).
+- Lizenz MIT. Hinweis im Bild: „@lohbrandt · gebaut mit Claude Code“ (sachliche Angabe des Werkzeugs; eine Konstante `HINWEIS` in `leben.js`).
 
 ## Review Focus
 
@@ -222,7 +222,7 @@ Alle Pfade unten relativ zu `ipad/riff-web/`, außer anders genannt. Tests: `nod
 
 ### Task 12: Ausliefern und Anleitung
 
-**Files:** Modify `sw.js` (`STAND` auf die nächste Nummer, `DATEIEN` um `leben.js`, `register.js`, `kescher.js`, `jagd.js`), `sw.test.js`, `index.html` und `panorama.html` (Skript-Einträge, in der Reihenfolge vor `szene3d.js`), `ANLEITUNG.md`; Create `/Volumes/develop/lowhome/LICENSE` (MIT, „Copyright (c) 2026 lohbrandt“)
+**Files:** Modify `sw.js` (`STAND` auf die nächste Nummer, `DATEIEN` um `leben.js`, `register.js`, `kescher.js`, `jagd.js`), `sw.test.js`, `index.html` und `panorama.html` (Skript-Einträge, in der Reihenfolge vor `szene3d.js`), `ANLEITUNG.md`; Create `LICENSE` (MIT, „Copyright (c) 2026 lohbrandt“)
 
 - [ ] **Step 1:** `sw.test.js`: jede in `index.html` per `<script src>` geladene Datei steht in `DATEIEN` (falls dieser Test schon so besteht, nur die Liste ergänzen).
 - [ ] **Step 2:** `ANLEITUNG.md`: neuer Abschnitt „Fisch-Börse“ (Schalter `?boerse` für schnell, `?boerse=0` für aus; was man sieht: Singles, Dates, Nachwuchs, Enden; Tasten `R`, `Shift+H`, `B`, `Esc`; Börsenordner `ipad/boerse-demo/`, höchstens zwei hinaus, einer zurück; was der Club braucht, aus dem Konzept) und Tastentabelle ergänzen. Abschnitt „Nachwuchs“ anpassen: mit Börse bleiben zwei Junge.

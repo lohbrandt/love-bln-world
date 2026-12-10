@@ -153,3 +153,50 @@ class OhneBoerse(Basis):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FremderHost(Basis):
+    """DNS-Rebinding: eine fremde Seite, deren Name auf 127.0.0.1 zeigt, schickt Host und Origin mit ihrem Namen."""
+
+    def kopf(self):
+        return {"Host": "boese.example:%d" % self.port, "Origin": "http://boese.example:%d" % self.port}
+
+    def test_fang_mit_fremdem_host_wird_abgelehnt(self):
+        status, inhalt, _ = self.frage("POST", "/boerse/fang", FISCH, kopf=self.kopf())
+        self.assertEqual((status, inhalt), (403, {"art": "fremd"}))
+        self.assertEqual(self.dateien(), [])
+
+    def test_stand_mit_fremdem_host_wird_abgelehnt(self):
+        self.assertEqual(self.frage("GET", "/boerse/stand", kopf=self.kopf())[0], 403)
+
+    def test_seiten_mit_fremdem_host_werden_abgelehnt(self):
+        self.assertEqual(self.frage("GET", "/index.html", kopf=self.kopf())[0], 403)
+
+    def test_localhost_ist_erlaubt(self):
+        k = {"Host": "localhost:%d" % self.port, "Origin": "http://localhost:%d" % self.port}
+        self.assertEqual(self.frage("POST", "/boerse/fang", FISCH, kopf=k)[0], 201)
+
+
+class Gleichzeitig(Basis):
+    def test_viele_gleichzeitige_faenge_bleiben_bei_zwei(self):
+        ergebnisse = []
+        schranke = threading.Barrier(20)
+
+        def werfen():
+            schranke.wait()
+            ergebnisse.append(self.frage("POST", "/boerse/fang", FISCH)[0])
+
+        faeden = [threading.Thread(target=werfen) for _ in range(20)]
+        for t in faeden:
+            t.start()
+        for t in faeden:
+            t.join()
+        self.assertEqual(ergebnisse.count(201), 2)
+        self.assertEqual(len(self.dateien()), 2)
+
+    def test_grosse_datei_im_ordner_wird_im_stand_nicht_gelesen(self):
+        with open(os.path.join(self.ordner, "fisch-0000abcd.json"), "w") as f:
+            json.dump(dict(FISCH, name="X" * (riff_server.MAX_BYTES + 10)), f)
+        status, stand, _ = self.frage("GET", "/boerse/stand")
+        self.assertEqual(status, 200)
+        self.assertEqual(stand["fische"][0]["name"], "?")
