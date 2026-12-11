@@ -72,6 +72,14 @@ Every participating club MUST have at least 9 rules and MAY set a 10th rule. Eac
 
 Rule 10 SHOULD make visible in advance what defines an event, for example a particular gender orientation or particular practices on offer that not every clownfish endorses for themselves. It MUST be published before tickets are purchased. It serves informed decision-making, not exclusion.
 
+### 4.1 Trust
+
+Today the people at a club's door act on what they believe the event, the club, the club commission and the city want. love-bln-world aims to build a general advance of trust: for clownfish who commit to rules 1–3. It is meant to give people who do not fit the expected picture a measure of objectivity.
+
+- The door MUST NOT be bypassed. It keeps the final say.
+- Trust MAY be lost. The clownfish MUST then earn it back, ask for it and request it again themselves.
+- Still open: how the advance of trust becomes visible at the door, who determines that it has been lost, and how it is regained. Participating clubs and the club commission will decide this together.
+
 ## 5. Partners and Roles
 
 | Partner               | Role in the project            | Concrete contribution                                                                                                                   |

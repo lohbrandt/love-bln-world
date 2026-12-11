@@ -72,6 +72,14 @@ Chaque club participant DOIT avoir au moins 9 règles et PEUT fixer une 10e règ
 
 La règle 10 DEVRAIT rendre visible à l'avance ce qui caractérise un événement, par exemple une orientation de genre particulière ou certaines pratiques proposées que tous les poissons-clowns n'approuvent pas pour eux-mêmes. Elle DOIT être publiée avant l'achat des billets. Elle sert une décision éclairée, non l'exclusion.
 
+### 4.1 Confiance
+
+Aujourd'hui, les videurs à la porte d'un club appliquent ce qu'elles pensent être la position de l'événement, du club, de la commission des clubs et de la ville. love-bln-world veut construire une confiance accordée d'avance, générale : pour les poissons-clowns qui adhèrent aux règles 1 à 3. Elle doit apporter une part d'objectivité aux personnes qui ne correspondent pas à l'image attendue.
+
+- La porte NE DOIT PAS être contournée. Elle garde le dernier mot.
+- La confiance PEUT être perdue. Le poisson-clown DOIT alors la regagner, la solliciter et la redemander lui-même.
+- Reste ouvert : comment la confiance accordée d'avance devient visible à la porte, qui constate qu'elle est perdue et comment elle se regagne. Les clubs participants et la commission des clubs le définiront ensemble.
+
 ## 5. Partenaires et rôles
 
 | Partenaire            | Rôle dans le projet               | Contribution concrète                                                                                                                              |

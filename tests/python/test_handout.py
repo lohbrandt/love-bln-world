@@ -57,3 +57,13 @@ class HandoutTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Auswahl(unittest.TestCase):
+    def test_readme_wird_nicht_gedruckt(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as ordner:
+            for name in ["README.md", "clubs-tuer.md", "clubs-tuer.en.md", "notiz.txt"]:
+                open(os.path.join(ordner, name), "w").close()
+            namen = [os.path.basename(p) for p in handout.handout_dateien(ordner)]
+            self.assertEqual(namen, ["clubs-tuer.en.md", "clubs-tuer.md"])

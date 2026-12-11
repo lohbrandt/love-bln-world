@@ -72,6 +72,14 @@ Cada club participante DEBE tener al menos 9 reglas y PUEDE establecer una déci
 
 La regla 10 DEBERÍA hacer visible de antemano lo que caracteriza a un evento, por ejemplo una orientación de género determinada o ciertas prácticas ofrecidas que no todo pez payaso aprueba para sí. DEBE estar publicada antes de la compra de la entrada. Sirve para una decisión informada, no para la exclusión.
 
+### 4.1 Confianza
+
+Hoy, los porteros de un club aplican lo que creen que piensan el evento, el club, la comisión de clubes y la ciudad. love-bln-world quiere construir una confianza anticipada general: para los peces payaso que se comprometen con las reglas 1–3. Debe dar un poco de objetividad a las personas que no encajan en la imagen esperada.
+
+- La puerta NO DEBE ser ignorada. Conserva la última palabra.
+- La confianza PUEDE perderse. Entonces el pez payaso DEBE volver a ganarla, pedirla y solicitarla por sí mismo.
+- Queda abierto cómo se hace visible la confianza anticipada en la puerta, quién determina que se ha perdido y cómo se recupera. Lo decidirán juntos los clubes participantes y la comisión de clubes.
+
 ## 5. Socios y funciones
 
 | Socio                 | Función en el proyecto             | Contribución concreta                                                                                                                      |

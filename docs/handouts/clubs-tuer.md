@@ -1,0 +1,38 @@
+# love-bln-world – für Clubs und Tür
+
+*Ein Blatt für Betreiber und Türteams. Entwurf zur Kommentierung, Dezember 2026.*
+
+## Unsere Bitte
+
+Stimmt als Club dem kurzen Regelwerk von love-bln-world zu. Wenn ihr wollt, veröffentlicht ihr eine eigene Regel 10.
+
+## Euer Aufwand
+
+- **An der Tür:** nichts Neues. Kein Gerät, keine Liste, keine App.
+- **Regel 10:** ein paar Sätze, vor dem Ticketkauf veröffentlicht.
+- **Das Riff** (Bildschirm mit Fischen im Club) ist freiwillig.
+
+## Euer Nutzen
+
+- Gäste wissen vorher, für wen ein Abend gedacht ist. Weniger kommen umsonst.
+- Geschützte Räume bleiben geschützt.
+- Die Tür bekommt Rückhalt: Stadt, Clubcommission und Club legen die Regeln offen fest.
+
+## Vertrauen
+
+Heute setzt ihr an der Tür um, was ihr für die Haltung von Veranstaltung, Club, Clubcommission und Stadt haltet.
+love-bln-world will einen **allgemeinen Vertrauensvorschuss** erarbeiten. Er gilt Clownfischen. So heißen alle Gäste, die sich auf die Regeln 1–3 einlassen.
+Er gibt Menschen eine faire Chance, die nicht ins erwartete Bild passen.
+Vertrauen kann verspielt werden. Dann muss der Clownfisch es selbst wieder erarbeiten.
+
+Offen ist, wie der Vorschuss an der Tür sichtbar wird. Das legen wir mit Clubs und Clubcommission gemeinsam fest.
+
+## Was sich nicht ändert
+
+- **Die Tür hat das letzte Wort.** Das Hausrecht bleibt beim Club.
+- Niemand übergeht oder kontrolliert euch.
+- Keine Daten über Gäste, kein Tracking.
+
+## Mitmachen
+
+Sprecht die Person an, die euch dieses Blatt gab. Regelwerk zum Lesen und Kommentieren: github.com/lohbrandt/love-bln-world

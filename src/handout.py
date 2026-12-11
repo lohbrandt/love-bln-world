@@ -103,12 +103,17 @@ def sprache_aus_name(pfad: str) -> str:
     return teile[-2] if len(teile) >= 3 and re.fullmatch(r"[a-z]{2,3}", teile[-2]) else "de"
 
 
+def handout_dateien(ordner: str) -> list:
+    """Alle Handouts (*.md außer README.md) im Ordner, sortiert."""
+    if not os.path.isdir(ordner):
+        return []
+    return sorted(os.path.join(ordner, f) for f in os.listdir(ordner) if f.endswith(".md") and f != "README.md")
+
+
 def main(argv: list) -> int:
-    wurzel = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    wurzel = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     ordner = os.path.join(wurzel, "docs", "handouts")
-    dateien = argv or sorted(
-        os.path.join(ordner, f) for f in os.listdir(ordner) if f.endswith(".md")
-    ) if (argv or os.path.isdir(ordner)) else []
+    dateien = argv or handout_dateien(ordner)
     if not dateien:
         print("Keine Handouts gefunden.", file=sys.stderr)
         return 1

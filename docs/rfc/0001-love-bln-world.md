@@ -70,6 +70,14 @@ Jeder teilnehmende Club MUSS mindestens 9 Regeln haben und KANN eine 10. Regel f
 
 Regel 10 SOLL vorab sichtbar machen, was eine Veranstaltung ausmacht, zum Beispiel eine bestimmte geschlechtliche Ausrichtung oder bestimmte angebotene Praktiken, die nicht jeder Clownfisch für sich gutheißt. Sie MUSS vor dem Ticketkauf veröffentlicht sein. Sie dient der informierten Entscheidung, nicht dem Ausschluss.
 
+### 4.1 Vertrauen
+
+Heute setzen die Menschen an der Tür eines Clubs um, was sie für die Haltung von Veranstaltung, Club, Clubkommission und Stadt halten. love-bln-world will einen allgemeinen Vertrauensvorschuss erarbeiten: für Clownfische, die sich auf die Regeln 1–3 einlassen. Er soll Menschen, die nicht ins erwartete Bild passen, ein Stück Objektivität geben.
+
+- Die Tür DARF NICHT übergangen werden. Sie behält das letzte Wort.
+- Vertrauen KANN verspielt werden. Dann MUSS der Clownfisch es selbst wieder erarbeiten, erbitten und anfragen.
+- Offen ist noch, wie der Vertrauensvorschuss an der Tür sichtbar wird, wer feststellt, dass er verspielt ist, und wie er zurückgewonnen wird. Das legen teilnehmende Clubs und Clubkommission gemeinsam fest.
+
 ## 5. Partner und Rollen
 
 | Partner               | Rolle im Projekt            | Konkreter Beitrag                                                                                                             |
