@@ -7,6 +7,23 @@
 - Die Gesamtzahl der Fische begrenzt der CCC, gleich verteilt auf alle Länder.
 - Die Optik des Riffs legen Club, Clubkommission und Land fest. Begleitfiguren und Seesterne vermehren sich nicht.
 
+## Vertrauen (Kern)
+
+Steffen, 11.12.2026: Aktuell setzen die Bouncer an den Türen um, was sie für die Meinung der Veranstaltung, des
+Clubs, der Clubkommission und der Stadt halten. love-bln-world will einen **allgemeinen Vertrauensvorschuss**
+erarbeiten – nicht um die Bouncer zu übergehen, lediglich um Objektivität für Menschen zu ermöglichen, die nicht
+ganz ins verstandene Bild passen. Vertrauen kann verspielt werden und muss dann umso härter durch die Clownfische
+wieder erarbeitet, erbeten, angefragt werden.
+
+In jedem Text so:
+
+1. Der Vorschuss ist **allgemein**: er gilt Clownfischen, die sich auf die Regeln 1–3 einlassen.
+2. **Die Tür behält das letzte Wort.** Bouncer werden nicht übergangen und nicht kontrolliert.
+3. Vertrauen **kann verspielt werden**; dann muss der Clownfisch es selbst wieder erarbeiten, erbitten, anfragen.
+
+**Offen, darum nie erfinden:** wie der Vorschuss an der Tür sichtbar wird, wer feststellt, dass er verspielt ist,
+und wie das Wiedererarbeiten abläuft. Schreiben: „wird gemeinsam mit Clubs und Clubcommission festgelegt“.
+
 ## Regelwerk
 
 | Regeln | Wer legt fest | Inhalt |

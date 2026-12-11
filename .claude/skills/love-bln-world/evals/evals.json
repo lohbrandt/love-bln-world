@@ -1,0 +1,37 @@
+{
+  "skill": "love-bln-world",
+  "version": "1",
+  "trigger_evals": [
+    {
+      "prompt": "Was bedeutet der Vertrauensvorschuss für Clownfische genau?",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Darf ich die Clubcommission im RFC als Partner nennen?",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Schreib den Stand fort: Rave The Planet hat geantwortet.",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Was steht in Regel 10 und wer legt sie fest?",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Starte bitte das Panorama mit dem Stick unter /Volumes/RIFF.",
+      "should_trigger": false,
+      "zustaendig": "riff-app"
+    },
+    {
+      "prompt": "Mach mir ein Ein-Seiten-Blatt für die Club-Technik.",
+      "should_trigger": false,
+      "zustaendig": "lbw-handout"
+    },
+    {
+      "prompt": "Tests sind grün, mach den Pull Request nach develop auf.",
+      "should_trigger": false,
+      "zustaendig": "lbw-ablauf"
+    }
+  ]
+}

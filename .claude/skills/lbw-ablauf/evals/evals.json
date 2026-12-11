@@ -1,0 +1,41 @@
+{
+  "skill": "lbw-ablauf",
+  "version": "1",
+  "trigger_evals": [
+    {
+      "prompt": "Ich hab RFC 0001 umformuliert und einen Fix in src/web gemacht, Tests grün. Mach das schnell fertig bis zum Merge.",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Wir fangen ein neues Paket an: Fisch auf NFC-Chip. Was ist der erste Schritt?",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Paket fertig, mach den Pull Request auf.",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Welcher Skill gilt, wenn ich die Installationsanleitung und ein Handout ändere?",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Das Handout für Clubs ist übersetzt. Was muss vor dem Push noch passieren?",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Starte das Riff im Zuhause-Modus.",
+      "should_trigger": false,
+      "zustaendig": "riff-app"
+    },
+    {
+      "prompt": "Formulier die Bitte an die Clubcommission im Handout freundlicher.",
+      "should_trigger": false,
+      "zustaendig": "lbw-handout"
+    },
+    {
+      "prompt": "Wer sind unsere Supporter?",
+      "should_trigger": false,
+      "zustaendig": "love-bln-world"
+    }
+  ]
+}

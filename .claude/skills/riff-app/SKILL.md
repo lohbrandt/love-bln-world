@@ -1,6 +1,6 @@
 ---
 name: riff-app
-description: Startet das Clownfisch-Riff (Python-Server) mit den zwei Ansichten Panorama (ganzes Riff eines Clubs) und Zuhause (Sicht des Fischs vom Stick). Verwenden, wenn jemand das Riff starten, zeigen, testen oder installieren will.
+description: Verwenden, wenn jemand das Clownfisch-Riff starten, zeigen, testen, installieren oder im Club aufbauen will, nach Panorama, Zuhause, riff.py, riff_server.py, Fisch-Börse, Kescher, USB-Stick, mehreren Monitoren oder der iPad-Fassung fragt, oder wenn das Riff nicht startet (Port belegt, Python fehlt, Stick nicht gefunden).
 ---
 
 # Riff-App: Panorama und Zuhause anbieten
@@ -44,6 +44,19 @@ Für Menschen ohne Programmiererfahrung immer auf die Schritt-für-Schritt-Anlei
 [DE](../../../docs/installation/INSTALLATION.de.md) · [EN](../../../docs/installation/INSTALLATION.en.md) ·
 [FR](../../../docs/installation/INSTALLATION.fr.md) · [ES](../../../docs/installation/INSTALLATION.es.md) ·
 [ZH](../../../docs/installation/INSTALLATION.zh.md) · [RU](../../../docs/installation/INSTALLATION.ru.md)
+
+## Für Club-Technik (Aufbau im Club)
+
+Was gebraucht wird: ein Rechner mit Python 3 (macOS, Windows oder Linux), ein oder mehrere Bildschirme bzw. Beamer
+nebeneinander, Maus und Tastatur für den Kescher, ein USB-Platz, den Gäste erreichen. Kein Internet, keine
+Installation von Paketen, kein Konto; der Server lauscht nur auf `127.0.0.1`.
+
+1. Repository holen (`git clone`, Schritt für Schritt in der Installationsanleitung), Terminal im Ordner öffnen.
+2. `python3 src/riff.py panorama` starten; der Browser öffnet `/panorama.html`. Vollbild über alle Monitore ziehen.
+3. Einmal „Antippen zum Starten“, Mikrofon erlauben (oder `D` für Demo-Musik).
+4. Beenden mit `Strg`+`C`. Bei Problemen: Tabelle „Wenn etwas nicht geht“ in der Installationsanleitung.
+
+Handout für diese Zielgruppe: `docs/handouts/club-technik.md` (Skill `lbw-handout`).
 
 ## Prüfen
 

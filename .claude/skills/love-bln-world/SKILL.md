@@ -1,6 +1,6 @@
 ---
 name: love-bln-world
-description: Projektwissen für love-bln-world (Clownfisch-Regelwerk, RFC, Partner, Dokumente). Use for any work on this repository - rules, six-language docs, partner wording, workflow.
+description: Verwenden bei jeder Arbeit im Repository love-bln-world, wenn es um Clownfische, Fische, das Regelwerk (Regeln 1–10), Vertrauen und Vertrauensvorschuss, den RFC, Zielgruppen, Partner und Supporter, Anschreiben, was ins öffentliche Repo darf oder den aktuellen Stand geht. Use for any work on this repository - rules, trust, six-language docs, audiences, partner wording.
 ---
 
 # love-bln-world
@@ -8,13 +8,15 @@ description: Projektwissen für love-bln-world (Clownfisch-Regelwerk, RFC, Partn
 Awareness, Vielfalt und Liebe für Clownfische: eine weltweite Tanz- und Friedenskultur, die in den Berliner Clubs beginnt.
 Initiatoren: Steffen Lohbrandt und Thomas Weisheit. Arbeitssprache mit den Initiatoren: Deutsch.
 
-Für Start, Panorama, Zuhause-Sicht und Installation der Riff-App gilt der App-Skill unter `.claude/skills/`.
+Weitere Skills: `riff-app` (Riff starten, installieren), `lbw-ablauf` (Schritte je Paket bis zum Pull Request),
+`lbw-handout` (Handouts für Zielgruppen).
 Dieser Skill beschreibt nur das Projekt selbst und wiederholt die App-Bedienung nicht.
 
 ## Arbeitsweise
 
 - Zuerst `superpowers:using-superpowers`, bei allem Neuen `superpowers:brainstorming`, für Code `superpowers:test-driven-development`.
-- Modelle nach Fähigkeit einsetzen: leichte Teilaufgaben an kleinere Modelle, anspruchsvolle an stärkere.
+- Modelle nach Fähigkeit einsetzen: Fachtexte, Regeln, Handouts und Übersetzungen schreibt das große Modell; kleinere
+  Modelle und lokale Ollama-Modelle nur für Mechanisches und zum Prüfen (Rückübersetzung, Lesbarkeit).
 - Terminal-Aufgaben auf Steffens Mac über Desktop Commander erledigen.
 - Websuche mit Perplexity gibt es nur lokal auf dem Mac, nicht in der Cloud.
 - Steffen reviewt und merged Pull Requests selbst. Nicht selbst mergen.
@@ -25,7 +27,8 @@ Dieser Skill bleibt schlank: hier steht nur der Einstieg, die Details liegen je 
 
 | Kategorie | Datei | Wann lesen |
 |---|---|---|
-| Konzept und Regelwerk | `references/konzept.md` | Clownfische, Fische, Regeln 1–10 |
+| Konzept und Regelwerk | `references/konzept.md` | Clownfische, Fische, Vertrauen (Kern), Regeln 1–10 |
+| Zielgruppen | `references/zielgruppen.md` | wen wir worum bitten, Aufwand, Sorgen, Ton; vor Handout oder Anschreiben |
 | Dokumente, Repo und Post | `references/dokumente.md` | RFC und Docs schreiben, was nie ins öffentliche Repo darf, Anschreiben |
 | Partner und Supporter | `references/partner.md` | Rollen, Status und Ton gegenüber Partnern |
 | Stand | `references/stand.md` | was zuletzt passiert ist; nach jeder Änderung fortschreiben |
