@@ -66,7 +66,7 @@ Cada club participante DEBE tener al menos 9 reglas y PUEDE establecer una déci
 | Reglas        | Fijadas por                  | En Berlín             | Contenido                                                                                                                  |
 |---------------|------------------------------|-----------------------|----------------------------------------------------------------------------------------------------------------------------|
 | 1–3           | Mundial, igual para todos    | –                     | 1\. Hay agua. 2. Todos los peces payaso se ayudan entre sí. 3. Todos los peces payaso se respetan entre sí.                |
-| 4–6           | Región                       | Ciudad de Berlín      | Abierto, a fijar por la Ciudad de Berlín                                                                                   |
+| 4–6           | Región (geográfico-cultural) | Ciudad de Berlín      | Abierto, a fijar por la Ciudad de Berlín                                                                                   |
 | 7–9           | Comisión de clubes           | Clubcommission Berlin | Abierto, a fijar por la Clubcommission Berlin                                                                              |
 | 10 (opcional) | Club                         | Cada club por sí mismo| Protege a las personas invitadas de un evento que no es adecuado para ellas                                               |
 
@@ -86,7 +86,7 @@ Hoy, los porteros de un club aplican lo que creen que piensan el evento, el club
 |-----------------------|------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
 | Chaos Computer Club   | Software y seguridad               | Implementación técnica exclusiva de la cadena de bloques y la seguridad, limitación del número de peces, protección de los peces payaso frente al rastreo |
 | Anthropic             | Implementación de IA               | Colaboración solicitada, sin consentimiento. Sin patrocinio, sin aprobación, sin afiliación.                                               |
-| Ciudad de Berlín      | Región, reglas 4–6                 | Apoyo a los clubes berlineses, fijación de las reglas regionales                                                                           |
+| Ciudad de Berlín      | Región (geográfico-cultural), reglas 4–6 | Apoyo a los clubes berlineses, fijación de las reglas regionales                                                                           |
 | Clubcommission Berlin | Comisión de clubes, reglas 7–9     | Arraigo en la cultura de clubes berlinesa y en su conducta, fijación de las reglas 7–9                                                     |
 | Clubes berlineses     | Lugares del proyecto, regla 10     | Participación, regla 10 propia opcional                                                                                                    |
 | Ravers de todo el mundo | Peces payaso                     | Participar, difundir, dar comentarios                                                                                                      |

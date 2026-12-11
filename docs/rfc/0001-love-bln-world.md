@@ -64,7 +64,7 @@ Jeder teilnehmende Club MUSS mindestens 9 Regeln haben und KANN eine 10. Regel f
 | Regeln        | Festgelegt von            | In Berlin             | Inhalt                                                                                                                  |
 |---------------|---------------------------|-----------------------|-------------------------------------------------------------------------------------------------------------------------|
 | 1–3           | Weltweit, für alle gleich | –                     | 1\. Es gibt Wasser. 2. Alle Clownfische helfen sich untereinander. 3. Alle Clownfische respektieren sich untereinander. |
-| 4–6           | Region                    | Stadt Berlin          | Offen, von der Stadt Berlin festzulegen                                                                                 |
+| 4–6           | Region (geografisch-kulturell) | Stadt Berlin          | Offen, von der Stadt Berlin festzulegen                                                                                 |
 | 7–9           | Clubkommission            | Clubcommission Berlin | Offen, von der Clubcommission Berlin festzulegen                                                                        |
 | 10 (optional) | Club                      | Jeder Club selbst     | Schützt Gäste vor einer für sie falschen Veranstaltung                                                                  |
 
@@ -84,7 +84,7 @@ Heute setzen die Menschen an der Tür eines Clubs um, was sie für die Haltung v
 |-----------------------|-----------------------------|-------------------------------------------------------------------------------------------------------------------------------|
 | Chaos Computer Club   | Software und Security       | Alleinige technische Umsetzung von Blockchain und Sicherheit, Begrenzung der Fischanzahl, Schutz der Clownfische vor Tracking |
 | Anthropic             | KI-Umsetzung                | Partnerschaft angefragt, keine Zustimmung. Kein Sponsoring, keine Billigung, keine Zugehörigkeit.                             |
-| Stadt Berlin          | Region, Regeln 4–6          | Unterstützung der Berliner Clubs, Festlegung der regionalen Regeln                                                            |
+| Stadt Berlin          | Region (geografisch-kulturell), Regeln 4–6 | Unterstützung der Berliner Clubs, Festlegung der regionalen Regeln                                                            |
 | Clubcommission Berlin | Clubkommission, Regeln 7–9  | Verankerung in der Berliner Clubkultur und deren Verhalten, Festlegung der Regeln 7–9                                         |
 | Berliner Clubs        | Orte des Projekts, Regel 10 | Teilnahme, optionale eigene Regel 10                                                                                          |
 | Raver weltweit        | Clownfische                 | Mitmachen, weitertragen, Feedback geben                                                                                       |

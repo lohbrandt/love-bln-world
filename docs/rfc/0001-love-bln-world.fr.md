@@ -66,7 +66,7 @@ Chaque club participant DOIT avoir au moins 9 règles et PEUT fixer une 10e règ
 | Règles        | Fixées par                       | À Berlin              | Contenu                                                                                                                      |
 |---------------|----------------------------------|-----------------------|------------------------------------------------------------------------------------------------------------------------------|
 | 1–3           | Mondialement, identiques pour tous | –                   | 1\. Il y a de l'eau. 2. Tous les poissons-clowns s'entraident. 3. Tous les poissons-clowns se respectent mutuellement.       |
-| 4–6           | Région                           | Ville de Berlin       | Ouvert, à fixer par la Ville de Berlin                                                                                       |
+| 4–6           | Région (géographique et culturelle) | Ville de Berlin       | Ouvert, à fixer par la Ville de Berlin                                                                                       |
 | 7–9           | Commission des clubs             | Clubcommission Berlin | Ouvert, à fixer par la Clubcommission Berlin                                                                                 |
 | 10 (optionnelle) | Club                          | Chaque club lui-même  | Protège les invités d'un événement qui ne leur convient pas                                                                  |
 
@@ -86,7 +86,7 @@ Aujourd'hui, les videurs à la porte d'un club appliquent ce qu'elles pensent ê
 |-----------------------|-----------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
 | Chaos Computer Club   | Logiciel et sécurité              | Mise en œuvre technique exclusive de la blockchain et de la sécurité, limitation du nombre de poissons, protection des poissons-clowns contre le traçage |
 | Anthropic             | Mise en œuvre de l'IA             | Partenariat demandé, aucun accord. Aucun parrainage, aucune approbation, aucune affiliation.                                                       |
-| Ville de Berlin       | Région, règles 4–6                | Soutien aux clubs berlinois, fixation des règles régionales                                                                                        |
+| Ville de Berlin       | Région (géographique et culturelle), règles 4–6 | Soutien aux clubs berlinois, fixation des règles régionales                                                                                        |
 | Clubcommission Berlin | Commission des clubs, règles 7–9  | Ancrage dans la culture club berlinoise et dans ses usages, fixation des règles 7–9                                                                |
 | Clubs berlinois       | Lieux du projet, règle 10         | Participation, règle 10 propre et optionnelle                                                                                                      |
 | Ravers du monde entier | Poissons-clowns                  | Participer, faire connaître, donner son avis                                                                                                       |

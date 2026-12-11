@@ -66,7 +66,7 @@ Every participating club MUST have at least 9 rules and MAY set a 10th rule. Eac
 | Rules         | Set by                      | In Berlin             | Content                                                                                                                  |
 |---------------|-----------------------------|-----------------------|--------------------------------------------------------------------------------------------------------------------------|
 | 1–3           | Worldwide, the same for all | –                     | 1\. There is water. 2. All clownfish help one another. 3. All clownfish respect one another.                             |
-| 4–6           | Region                      | City of Berlin        | Open, to be set by the City of Berlin                                                                                    |
+| 4–6           | Region (geographic-cultural) | City of Berlin        | Open, to be set by the City of Berlin                                                                                    |
 | 7–9           | Club commission             | Clubcommission Berlin | Open, to be set by the Clubcommission Berlin                                                                             |
 | 10 (optional) | Club                        | Each club itself      | Protects guests from an event that is wrong for them                                                                     |
 
@@ -86,7 +86,7 @@ Today the people at a club's door act on what they believe the event, the club, 
 |-----------------------|--------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------|
 | Chaos Computer Club   | Software and security          | Sole technical implementation of blockchain and security, limiting the number of fish, protecting clownfish from tracking              |
 | Anthropic             | AI implementation              | Partnership requested, no consent. No sponsorship, no endorsement, no affiliation.                                                      |
-| City of Berlin        | Region, Rules 4–6              | Support for Berlin clubs, setting the regional rules                                                                                    |
+| City of Berlin        | Region (geographic-cultural), Rules 4–6 | Support for Berlin clubs, setting the regional rules                                                                                    |
 | Clubcommission Berlin | Club commission, Rules 7–9     | Anchoring in Berlin club culture and its conduct, setting Rules 7–9                                                                     |
 | Berlin clubs          | Venues of the project, Rule 10 | Participation, optional own Rule 10                                                                                                     |
 | Ravers worldwide      | Clownfish                      | Join in, spread the word, give feedback                                                                                                 |
