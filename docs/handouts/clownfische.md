@@ -1,5 +1,7 @@
 # love-bln-world – für Clownfische
 
+**Sprachen / Languages:** [Deutsch](clownfische.md) · [English](clownfische.en.md) · [Français](clownfische.fr.md) · [Español](clownfische.es.md) · [中文](clownfische.zh.md) · [Русский](clownfische.ru.md)
+
 *Ein Blatt für Gäste. Entwurf zur Kommentierung, Dezember 2026.*
 
 ## Unsere Bitte

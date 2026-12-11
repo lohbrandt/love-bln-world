@@ -1,5 +1,7 @@
 # love-bln-world – für Clubs und Tür
 
+**Sprachen / Languages:** [Deutsch](clubs-tuer.md) · [English](clubs-tuer.en.md) · [Français](clubs-tuer.fr.md) · [Español](clubs-tuer.es.md) · [中文](clubs-tuer.zh.md) · [Русский](clubs-tuer.ru.md)
+
 *Ein Blatt für Betreiber und Türteams. Entwurf zur Kommentierung, Dezember 2026.*
 
 ## Unsere Bitte

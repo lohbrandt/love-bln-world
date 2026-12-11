@@ -30,7 +30,7 @@ Stadt und Clubcommission mitmachen (Status: `partner.md`); nie als beteiligt dar
 | Regeln | Wer legt fest | Inhalt |
 |---|---|---|
 | 1–3 | weltweit | 1 Es gibt Wasser. 2 Alle Clownfische helfen sich untereinander. 3 Alle Clownfische respektieren sich untereinander. |
-| 4–6 | Region (hier: Stadt Berlin) | offen |
+| 4–6 | Region, geografisch-kulturell (hier: Stadt Berlin) | offen |
 | 7–9 | Clubkommission (hier: Clubcommission Berlin) | offen |
 | 10 (optional) | der Club | schützt Clownfische davor, zur für sie falschen Veranstaltung zu gehen, etwa durch Angabe der geschlechtlichen Ausrichtung oder angebotener Praktiken |
 

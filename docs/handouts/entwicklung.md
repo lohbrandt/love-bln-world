@@ -1,5 +1,7 @@
 # love-bln-world – für Entwicklung und CCC
 
+**Sprachen / Languages:** [Deutsch](entwicklung.md) · [English](entwicklung.en.md) · [Français](entwicklung.fr.md) · [Español](entwicklung.es.md) · [中文](entwicklung.zh.md) · [Русский](entwicklung.ru.md)
+
 *Ein Blatt für Entwicklerinnen und Entwickler. Entwurf zur Kommentierung, Dezember 2026.*
 
 ## Unsere Bitte

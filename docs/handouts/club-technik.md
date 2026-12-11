@@ -1,5 +1,7 @@
 # love-bln-world – für Club-Technik
 
+**Sprachen / Languages:** [Deutsch](club-technik.md) · [English](club-technik.en.md) · [Français](club-technik.fr.md) · [Español](club-technik.es.md) · [中文](club-technik.zh.md) · [Русский](club-technik.ru.md)
+
 *Ein Blatt für Technikerinnen und Techniker im Club. Entwurf zur Kommentierung, Dezember 2026.*
 
 ## Unsere Bitte

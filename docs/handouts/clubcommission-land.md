@@ -1,5 +1,7 @@
 # love-bln-world – für Clubcommission und Land Berlin
 
+**Sprachen / Languages:** [Deutsch](clubcommission-land.md) · [English](clubcommission-land.en.md) · [Français](clubcommission-land.fr.md) · [Español](clubcommission-land.es.md) · [中文](clubcommission-land.zh.md) · [Русский](clubcommission-land.ru.md)
+
 *Ein Blatt für Verbände und Verwaltung. Entwurf zur Kommentierung, Dezember 2026.*
 
 ## Unsere Bitte
