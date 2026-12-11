@@ -9,7 +9,7 @@ Baut für einen Pilotabend das Riff auf: ein Panorama aus Lichtzeichen, in dem F
 ## Euer Aufwand
 
 - Ein Rechner mit Python 3 (macOS, Windows oder Linux). Keine Pakete, kein Konto.
-- Ein oder mehrere Bildschirme oder Beamer nebeneinander.
+- Ein oder mehrere Bildschirme oder Beamer nebeneinander (je Monitor ein Browserfenster; am Mac hilft `src/panorama`).
 - Maus und Tastatur für den Kescher, dazu ein USB-Platz, den Gäste erreichen.
 - Start mit einem Befehl: `python3 src/riff.py panorama`
 - Kein Internet nötig. Der Server lauscht nur auf dem eigenen Rechner (`127.0.0.1`).
@@ -17,7 +17,7 @@ Baut für einen Pilotabend das Riff auf: ein Panorama aus Lichtzeichen, in dem F
 ## Euer Nutzen
 
 - Ein Hingucker, der auf die Musik hört.
-- Gäste nehmen Fische auf dem Stick mit und bringen sie wieder. Das bindet an den Club.
+- Gäste nehmen Fische auf dem Stick mit und können sie beim nächsten Besuch wieder mitbringen.
 - Freie Software, prüfbar, ohne Lizenzkosten.
 
 ## Vertrauen

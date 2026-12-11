@@ -78,7 +78,7 @@ Hoy, los porteros de un club aplican lo que creen que piensan el evento, el club
 
 - La puerta NO DEBE ser ignorada. Conserva la última palabra.
 - La confianza PUEDE perderse. Entonces el pez payaso DEBE volver a ganarla, pedirla y solicitarla por sí mismo.
-- Queda abierto cómo se hace visible la confianza anticipada en la puerta, quién determina que se ha perdido y cómo se recupera. Lo decidirán juntos los clubes participantes y la comisión de clubes.
+- Queda abierto cómo se hace visible la confianza anticipada en la puerta, quién determina que se ha perdido y cómo se recupera. Todavía no está definido.
 
 ## 5. Socios y funciones
 

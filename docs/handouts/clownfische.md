@@ -13,8 +13,8 @@ Sei ein Clownfisch. Das heißt: Du lässt dich auf drei Regeln ein. 1. Es gibt W
 
 ## Dein Nutzen
 
-- Clubs sagen vorher (Regel 10), für wen ein Abend gedacht ist. Du kommst nicht umsonst.
-- Du bekommst einen Vertrauensvorschuss, auch wenn du nicht ins erwartete Bild passt.
+- Clubs können vorher sagen (Regel 10), für wen ein Abend gedacht ist. So kommst du seltener umsonst.
+- Wir arbeiten an einem Vertrauensvorschuss, auch für Menschen, die nicht ins erwartete Bild passen.
 - Zu Hause tanzt dein Fisch zu deiner Musik.
 
 ## Vertrauen
@@ -24,13 +24,12 @@ love-bln-world will einen **allgemeinen Vertrauensvorschuss** für alle Clownfis
 Die Tür behält trotzdem das letzte Wort.
 Vertrauen kann verspielt werden. Dann musst du es selbst wieder erarbeiten, erbitten und anfragen.
 
-Offen ist, wie das an der Tür sichtbar wird. Das legen Clubs und Clubcommission gemeinsam fest.
+Noch offen ist, wie das an der Tür sichtbar wird.
 
 ## Was sich nicht ändert
 
 - Du bleibst anonym. Stick und Fisch tragen keine Angaben zu dir.
 - Keine Ortung, kein Tracking, keine Verknüpfung mit Ticket oder Ausweis.
-- Niemand bewertet dich als Mensch.
 
 ## Mitmachen
 

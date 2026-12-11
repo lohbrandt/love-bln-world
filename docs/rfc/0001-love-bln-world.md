@@ -76,7 +76,7 @@ Heute setzen die Menschen an der Tür eines Clubs um, was sie für die Haltung v
 
 - Die Tür DARF NICHT übergangen werden. Sie behält das letzte Wort.
 - Vertrauen KANN verspielt werden. Dann MUSS der Clownfisch es selbst wieder erarbeiten, erbitten und anfragen.
-- Offen ist noch, wie der Vertrauensvorschuss an der Tür sichtbar wird, wer feststellt, dass er verspielt ist, und wie er zurückgewonnen wird. Das legen teilnehmende Clubs und Clubkommission gemeinsam fest.
+- Offen ist noch, wie der Vertrauensvorschuss an der Tür sichtbar wird, wer feststellt, dass er verspielt ist, und wie er zurückgewonnen wird. Das ist noch nicht festgelegt.
 
 ## 5. Partner und Rollen
 

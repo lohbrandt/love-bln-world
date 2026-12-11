@@ -4,7 +4,7 @@
 
 ## Unsere Bitte
 
-Stimmt als Club dem kurzen Regelwerk von love-bln-world zu. Wenn ihr wollt, veröffentlicht ihr eine eigene Regel 10.
+Stimmt als Club dem kurzen Regelwerk von love-bln-world zu. Heute gelten die Regeln 1–3. Wenn ihr wollt, veröffentlicht ihr eine eigene Regel 10.
 
 ## Euer Aufwand
 
@@ -14,9 +14,9 @@ Stimmt als Club dem kurzen Regelwerk von love-bln-world zu. Wenn ihr wollt, ver�
 
 ## Euer Nutzen
 
-- Gäste wissen vorher, für wen ein Abend gedacht ist. Weniger kommen umsonst.
+- Mit Regel 10 wissen Gäste vorher, für wen ein Abend gedacht ist. Weniger kommen umsonst.
 - Geschützte Räume bleiben geschützt.
-- Die Tür bekommt Rückhalt: Stadt, Clubcommission und Club legen die Regeln offen fest.
+- Die Tür bekommt Rückhalt: Die Regeln stehen offen und für alle gleich da. Stadt und Clubcommission sind angefragt, die Regeln 4–9 zu ergänzen.
 
 ## Vertrauen
 
@@ -25,7 +25,7 @@ love-bln-world will einen **allgemeinen Vertrauensvorschuss** erarbeiten. Er gil
 Er gibt Menschen eine faire Chance, die nicht ins erwartete Bild passen.
 Vertrauen kann verspielt werden. Dann muss der Clownfisch es selbst wieder erarbeiten.
 
-Offen ist, wie der Vorschuss an der Tür sichtbar wird. Das legen wir mit Clubs und Clubcommission gemeinsam fest.
+Noch offen ist, wie der Vorschuss an der Tür sichtbar wird. Eure Erfahrung an der Tür brauchen wir dafür.
 
 ## Was sich nicht ändert
 

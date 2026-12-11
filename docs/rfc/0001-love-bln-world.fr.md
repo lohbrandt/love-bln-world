@@ -78,7 +78,7 @@ Aujourd'hui, les videurs à la porte d'un club appliquent ce qu'elles pensent ê
 
 - La porte NE DOIT PAS être contournée. Elle garde le dernier mot.
 - La confiance PEUT être perdue. Le poisson-clown DOIT alors la regagner, la solliciter et la redemander lui-même.
-- Reste ouvert : comment la confiance accordée d'avance devient visible à la porte, qui constate qu'elle est perdue et comment elle se regagne. Les clubs participants et la commission des clubs le définiront ensemble.
+- Reste ouvert : comment la confiance accordée d'avance devient visible à la porte, qui constate qu'elle est perdue et comment elle se regagne. Cela n'est pas encore défini.
 
 ## 5. Partenaires et rôles
 

@@ -1,6 +1,6 @@
 ---
 name: love-bln-world
-description: Verwenden bei jeder Arbeit im Repository love-bln-world, wenn es um Clownfische, Fische, das Regelwerk (Regeln 1–10), Vertrauen und Vertrauensvorschuss, den RFC, Zielgruppen, Partner und Supporter, Anschreiben, was ins öffentliche Repo darf oder den aktuellen Stand geht. Use for any work on this repository - rules, trust, six-language docs, audiences, partner wording.
+description: Verwenden, wenn es in love-bln-world um Clownfische, Fische, das Regelwerk (Regeln 1–10), Vertrauen und Vertrauensvorschuss, den Inhalt des RFC, Zielgruppen, Partner und Supporter, Anschreiben, was ins öffentliche Repo darf oder den aktuellen Stand geht. Use for project knowledge - rules, trust, audiences, partners, public-repo limits.
 ---
 
 # love-bln-world

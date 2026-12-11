@@ -78,7 +78,7 @@ Today the people at a club's door act on what they believe the event, the club, 
 
 - The door MUST NOT be bypassed. It keeps the final say.
 - Trust MAY be lost. The clownfish MUST then earn it back, ask for it and request it again themselves.
-- Still open: how the advance of trust becomes visible at the door, who determines that it has been lost, and how it is regained. Participating clubs and the club commission will decide this together.
+- Still open: how the advance of trust becomes visible at the door, who determines that it has been lost, and how it is regained. This has not been decided yet.
 
 ## 5. Partners and Roles
 

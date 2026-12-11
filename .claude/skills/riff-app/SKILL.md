@@ -52,8 +52,10 @@ nebeneinander, Maus und Tastatur für den Kescher, ein USB-Platz, den Gäste err
 Installation von Paketen, kein Konto; der Server lauscht nur auf `127.0.0.1`.
 
 1. Repository holen (`git clone`, Schritt für Schritt in der Installationsanleitung), Terminal im Ordner öffnen.
-2. `python3 src/riff.py panorama` starten; der Browser öffnet `/panorama.html`. Vollbild über alle Monitore ziehen.
-3. Einmal „Antippen zum Starten“, Mikrofon erlauben (oder `D` für Demo-Musik).
+2. `python3 src/riff.py panorama` starten; der Browser öffnet `/panorama.html`. Mehrere Monitore: je Monitor ein
+   Browserfenster mit derselben Adresse, auf seinen Monitor ziehen, `F` für Vollbild; Pfeiltasten gleichen die
+   Fenster an (am Mac erklärt `src/panorama` die Schritte).
+3. In jedem Fenster „Antippen zum Starten“, Mikrofon erlauben (oder `D` für Demo-Musik).
 4. Beenden mit `Strg`+`C`. Bei Problemen: Tabelle „Wenn etwas nicht geht“ in der Installationsanleitung.
 
 Handout für diese Zielgruppe: `docs/handouts/club-technik.md` (Skill `lbw-handout`).

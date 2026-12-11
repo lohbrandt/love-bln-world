@@ -24,7 +24,7 @@ Heute setzt die Tür um, was sie für die Haltung von Veranstaltung, Club, Clubc
 love-bln-world will einen **allgemeinen Vertrauensvorschuss** für Clownfische erarbeiten. So heißen Gäste, die sich auf die Regeln 1–3 einlassen.
 Er gibt Menschen, die nicht ins erwartete Bild passen, ein Stück Objektivität.
 Die Tür behält das letzte Wort. Vertrauen kann verspielt werden und muss dann wieder erarbeitet werden.
-Wie das im Einzelnen geschieht, legen Clubs und Clubcommission gemeinsam fest.
+Wie das im Einzelnen geschieht, ist noch offen. Ihre Ebene kann es mitgestalten.
 
 ## Was sich nicht ändert
 

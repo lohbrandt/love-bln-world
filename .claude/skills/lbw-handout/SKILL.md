@@ -35,7 +35,7 @@ Anrede nach `zielgruppen.md` („ihr“, „du“ oder „Sie“), im ganzen Bla
 - Ein Gedanke pro Satz, meist unter 15 Wörtern, aktiv, die Handelnden nennen („Der Club legt fest …“).
 - Keine Fachwörter ohne Erklärung im selben Satz; „Clownfisch“ beim ersten Vorkommen erklären.
 - Jede Zusage braucht eine Quelle im Repo. „Keine Daten zur Person, kein Tracking“: RFC 0002. Nicht Belegtes
-  heißt „offen“ oder „wird gemeinsam festgelegt“.
+  heißt „noch offen“. Nichts versprechen, was erst erarbeitet wird (der Vorschuss ist ein Ziel, kein Zustand).
 - Nie erfinden: Vertrauens-Mechanismus, Termine, Geld, Zusagen von Partnern. Partner nur mit Status
   („angefragt“), nie als Unterstützer, solange sie nicht zugesagt haben.
 

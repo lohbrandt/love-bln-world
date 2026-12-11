@@ -22,7 +22,8 @@ In jedem Text so:
 3. Vertrauen **kann verspielt werden**; dann muss der Clownfisch es selbst wieder erarbeiten, erbitten, anfragen.
 
 **Offen, darum nie erfinden:** wie der Vorschuss an der Tür sichtbar wird, wer feststellt, dass er verspielt ist,
-und wie das Wiedererarbeiten abläuft. Schreiben: „wird gemeinsam mit Clubs und Clubcommission festgelegt“.
+wie das Wiedererarbeiten abläuft und wer das festlegt. Schreiben: „noch offen“. Ebenso offen: die Regeln 4–9 und ob
+Stadt und Clubcommission mitmachen (Status: `partner.md`); nie als beteiligt darstellen.
 
 ## Regelwerk
 

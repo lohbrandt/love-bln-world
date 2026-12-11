@@ -24,15 +24,43 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10pt }
 a { color: inherit }
 """.strip()
 
-_LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+_LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+_PLATZ = re.compile("\x00(\\d+)\x00")
+
+
+def _ziel(url: str):
+    """Erlaubtes Linkziel (http/https oder relativ ohne Schema) oder None."""
+    if re.match(r"https?://", url, re.I):
+        pass
+    elif url.startswith(("//", "/\\", "\\")) or "\\" in url or re.match(r"[^/?#]*:", url):
+        return None
+    return html.escape(re.sub(r"\.md(?=$|[#?])", ".html", url), quote=True)
 
 
 def _inline(text: str) -> str:
-    t = html.escape(text, quote=True)
-    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
-    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
-    t = re.sub(r"(?<![\w*])\*(?!\s)([^*]+?)\*(?![\w*])", r"<em>\1</em>", t)
-    t = _LINK.sub(lambda m: '<a href="%s">%s</a>' % (m.group(2), m.group(1)), t)
+    teile = []
+
+    def merke(h: str) -> str:
+        teile.append(h)
+        return "\x00%d\x00" % (len(teile) - 1)
+
+    def hervor(t: str) -> str:
+        t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+        return re.sub(r"(?<![\w*])\*(?!\s)([^*]+?)\*(?![\w*])", r"<em>\1</em>", t)
+
+    def link(m):
+        ziel = _ziel(m.group(2))
+        if ziel is None:
+            return m.group(0)
+        return merke('<a href="%s">%s</a>' % (ziel, hervor(html.escape(m.group(1), quote=True))))
+
+    t = text.replace("\x00", "")
+    t = re.sub(r"`([^`]+)`", lambda m: merke("<code>%s</code>" % html.escape(m.group(1), quote=True)), t)
+    # Linktext darf Code-Platzhalter enthalten; sie werden unten wieder eingesetzt
+    t = _LINK.sub(link, t)
+    t = hervor(html.escape(t, quote=True))
+    while _PLATZ.search(t):
+        t = _PLATZ.sub(lambda m: teile[int(m.group(1))], t)
     return t
 
 
@@ -58,12 +86,16 @@ def _koerper(markdown: str) -> str:
             absatz_ende()
             n = len(m.group(1))
             out.append("<h%d>%s</h%d>" % (n, _inline(m.group(2)), n))
-        elif re.match(r"\s*([-*]|\d+\.)\s+", z):
-            absatz_ende()
+        elif not absatz and re.match(r"\s*([-*]|\d+\.)\s+", z):
             geordnet = bool(re.match(r"\s*\d+\.", z))
             punkte = []
-            while i < len(zeilen) and re.match(r"\s*([-*]|\d+\.)\s+", zeilen[i]):
-                punkte.append(re.sub(r"^\s*([-*]|\d+\.)\s+", "", zeilen[i].rstrip()))
+            while i < len(zeilen):
+                if re.match(r"\s*([-*]|\d+\.)\s+", zeilen[i]):
+                    punkte.append(re.sub(r"^\s*([-*]|\d+\.)\s+", "", zeilen[i].rstrip()))
+                elif zeilen[i].strip() and zeilen[i][0].isspace():
+                    punkte[-1] += " " + zeilen[i].strip()
+                else:
+                    break
                 i += 1
             tag = "ol" if geordnet else "ul"
             out.append("<%s>%s</%s>" % (tag, "".join("<li>%s</li>" % _inline(p) for p in punkte), tag))
