@@ -87,7 +87,8 @@ Code de sortie du vérificateur (`pruefer`) : 0 en ordre ; 1 doublon, contresign
 - **Les abus passent inaperçus :** un blocage n'indique aucun club. Qui bloque à tort n'est pas reconnaissable dans le répertoire.
 - **Identifiants fixes :** le journal montre quels jours un poisson a nagé. Qui lit son identifiant dans plusieurs clubs voit son parcours.
 - **Heures :** les contresignatures portent l'heure à la seconde. Elle révèle quand le journal a grandi, pas par qui. Contre-mesure, non construite : ne publier des points de contrôle qu'une fois par jour.
-- **Confirmation perdue :** dans de rares cas, une entrée est dans le journal alors que la réponse était 503 ou n'est pas arrivée. Il faut alors renvoyer ; l'interface refuse un doublon.
+- **Confirmation perdue :** dans de rares cas, une entrée est dans le journal alors que la réponse était 503 ou n'est pas arrivée. Il faut alors renvoyer ; l'interface refuse les arrivées, départs et naissances en double, et un blocage en double ne nuit pas.
+- **Poissons sans parents :** l'exploitant peut à tout moment les écrire directement dans le journal. Le vérificateur ne le signale pas.
 - **Vérificateur chez l'exploitant :** il utilise la copie des clés des témoins de celui-ci. Il n'est indépendant qu'avec sa propre copie.
 - **Essayé uniquement sur Mac avec OrbStack.** La limite totale (1000) et les pays (seulement DE) sont des valeurs provisoires.
 

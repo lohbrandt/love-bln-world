@@ -84,8 +84,9 @@ zählt Einträge, die der letzte Prüfpunkt noch nicht abdeckt.
 - **Sperre umgehbar:** Sie gilt dem Fisch, nicht der Person. Mit einem neuen Fisch ist sie umgangen.
 - **Missbrauch fällt nicht auf:** Eine Sperre nennt keinen Club. Wer zu Unrecht sperrt, ist im Verzeichnis nicht zu erkennen.
 - **Feste Kennungen:** Das Log zeigt, an welchen Tagen ein Fisch schwamm. Wer seine Kennung in mehreren Clubs abliest, sieht seinen Weg.
-- **Uhrzeiten:** Gegenzeichnungen tragen die Zeit in Sekunden. Sie verrät, wann das Log wuchs, nicht durch wen. Gegenmittel, nicht gebaut: Prüfpunkte nur einmal am Tag veröffentlichen.
-- **Verlorene Bestätigung:** Selten steht ein Eintrag im Log, obwohl die Antwort 503 war oder ausblieb. Dann noch einmal senden; ein Doppel lehnt die Schnittstelle ab.
+- **Uhrzeiten:** Gegenzeichnungen tragen die Zeit in Sekunden. Sie verrät, wann das Log wuchs, nicht durch wen. Gegenmittel, nicht gebaut: Prüfpunkte nur täglich veröffentlichen.
+- **Verlorene Bestätigung:** Selten steht ein Eintrag im Log, obwohl die Antwort 503 war oder ausblieb. Dann noch einmal senden; doppelte Check-ins, Check-outs und Geburten weist die Schnittstelle ab, eine doppelte Sperre schadet nicht.
+- **Fische ohne Eltern:** Der Betreiber kann sie jederzeit direkt ins Log schreiben. Der Prüfer meldet das nicht.
 - **Prüfer beim Betreiber:** Er nutzt dessen Kopie der Zeugen-Schlüssel. Unabhängig ist er erst mit einer eigenen.
 - **Nur auf dem Mac mit OrbStack erprobt.** Gesamtgrenze (1000) und Länder (nur DE) sind Platzhalter.
 

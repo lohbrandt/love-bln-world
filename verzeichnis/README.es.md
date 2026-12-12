@@ -86,7 +86,8 @@ Código de salida del verificador (`pruefer`): 0 en orden; 1 duplicado, contrafi
 - **El abuso pasa desapercibido:** un bloqueo no nombra ningún club. Quien bloquea sin razón no se puede reconocer en el registro.
 - **Identificadores fijos:** la bitácora muestra qué días nadó un pez. Quien lee su identificador en varios clubes ve su recorrido.
 - **Horas:** las contrafirmas llevan la hora con precisión de segundos. Revela cuándo creció la bitácora, no por quién. Contramedida, no construida: publicar puntos de control solo una vez al día.
-- **Confirmación perdida:** en casos raros, una entrada está en la bitácora aunque la respuesta fuera 503 o no llegara. Entonces hay que enviarla otra vez; la interfaz rechaza un duplicado.
+- **Confirmación perdida:** en casos raros, una entrada está en la bitácora aunque la respuesta fuera 503 o no llegara. Entonces hay que enviarla otra vez; la interfaz rechaza check-ins, check-outs y nacimientos duplicados, y un bloqueo duplicado no hace daño.
+- **Peces sin padres:** el operador puede escribirlos directamente en la bitácora en cualquier momento. El verificador no lo comunica.
 - **Verificador del lado del operador:** usa la copia de las claves de los testigos que tiene este. Solo es independiente con una copia propia.
 - **Probado solo en Mac con OrbStack.** El límite total (1000) y los países (solo DE) son valores provisionales.
 

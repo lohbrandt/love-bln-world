@@ -9,7 +9,8 @@ from tests.python.test_skills import pruefe_privat
 
 REPO = Path(__file__).resolve().parents[2]
 ORDNER = REPO / "verzeichnis"
-SPRACHEN = {"": "Deutsch", ".en": "English", ".fr": "Français", ".es": "Español", ".zh": "中文", ".ru": "Русский"}
+SPRACHEN = {"": "Deutsch", ".en": "English", ".fr": "Français", ".es": "Español", ".zh": "中文",
+            ".ru": "Русский"}
 LEISTE = "**Sprachen / Languages:** " + " · ".join(f"[{name}](README{l}.md)" for l, name in SPRACHEN.items())
 # Fische stehen für Vertrauen, nicht für Geld: Diese Wörter kommen nicht vor, auch nicht in den Übersetzungen.
 VERBOTEN = re.compile(r"währung|waehrung|bank|token|\bcoins?\b|currenc|monnaie|devise|banque|jeton|moneda|banco|divisa"
@@ -43,8 +44,9 @@ class AnleitungTests(unittest.TestCase):
                 schichten = bloecke(text(l), "mermaid")
                 self.assertEqual(len(schichten), 1)
                 self.assertNotRegex(schichten[0], r"https?://|click ")
+                vorlage = bloecke(deutsch, "mermaid")[0]
                 for muster in (r"subgraph S\d", r"-->.*|---.*"):
-                    self.assertEqual(re.findall(muster, schichten[0]), re.findall(muster, bloecke(deutsch, "mermaid")[0]))
+                    self.assertEqual(re.findall(muster, schichten[0]), re.findall(muster, vorlage))
 
     def test_vorschlag_an_den_ccc(self):
         kopf = text("").split("\n## ", 1)[0]

@@ -28,6 +28,15 @@ class AblageMitAusfall(SpeicherAblage):
         return super().anhaengen(zeile, erwartet)
 
 
+class AblageMitFremdemEintrag(SpeicherAblage):
+    """Nach dem ersten Fisch schreibt jemand anderes dazwischen."""
+
+    def anhaengen(self, zeile, erwartet=None):
+        index = super().anhaengen(zeile, erwartet)
+        super().anhaengen(b"fremd")
+        return index
+
+
 class StartbestandTests(unittest.TestCase):
     def lege_an(self, ablage, anzahl=2, club="club-a", land="DE"):
         """Gibt die ausgegebenen Fische zurück; eine Absage kommt als SystemExit mit Grund."""
@@ -84,6 +93,11 @@ class StartbestandTests(unittest.TestCase):
             self.lege_an(ablage, 4)
         # Ausgegeben ist genau, was sicher im Log steht.
         self.assertEqual(self.ausgabe.getvalue().splitlines(), [json.loads(z)["fisch"] for z in ablage.alle()])
+
+    def test_fremder_eintrag_dazwischen_bricht_mit_grund_ab(self):
+        with self.assertRaisesRegex(SystemExit, r"nach 1 von 2 Fischen \(jemand schreibt gleichzeitig\)"):
+            self.lege_an(AblageMitFremdemEintrag())
+        self.assertEqual(len(self.ausgabe.getvalue().splitlines()), 1)
 
 
 if __name__ == "__main__":
