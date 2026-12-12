@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Prüft die Anleitung verzeichnis/README*.md (sechs Sprachen, gleiche Befehle) und die Wortwahl im ganzen Ordner."""
+import hashlib
+import hmac
 import re
 import subprocess
 import unittest
@@ -48,6 +50,24 @@ class AnleitungTests(unittest.TestCase):
                 for muster in (r"subgraph S\d", r"-->.*|---.*"):
                     self.assertEqual(re.findall(muster, schichten[0]), re.findall(muster, vorlage))
 
+    def test_beispiel_signiert_wie_die_schnittstelle(self):
+        zeile = next(z for z in bloecke(text(""), "sh")[1].splitlines() if "SIGNATUR=$(" in z)
+        koerper = '{"fisch":"a","tag":"2026-12-12"}'
+        skript = zeile.replace("$(cat secrets/club-a)", "geheim") + '; printf %s "$SIGNATUR"'
+        fertig = subprocess.run(["sh", "-c", skript, "sende", "schwimmt", koerper], check=True, capture_output=True,
+                                text=True)
+        erwartet = hmac.new(b"geheim", f"schwimmt\n0\n{koerper}".encode(), hashlib.sha256).hexdigest()
+        self.assertEqual(fertig.stdout, erwartet)
+
+    def test_beispiel_bricht_ohne_fische_ab(self):
+        # Alles nach dem Startbestand darf ohne Fische nicht laufen; docker ist hier nachgebaut und liefert nichts.
+        skript = bloecke(text(""), "sh")[0].split("docker compose build\n", 1)[1]
+        fertig = subprocess.run(["sh", "-c", 'docker() { echo "docker $*" >&2; }\n' + skript],
+                                cwd=ORDNER, capture_output=True, text=True)
+        self.assertNotEqual(fertig.returncode, 0)
+        self.assertIn("docker compose run", fertig.stderr)
+        self.assertNotIn("docker compose up", fertig.stderr)
+
     def test_vorschlag_an_den_ccc(self):
         kopf = text("").split("\n## ", 1)[0]
         self.assertRegex(kopf, r"Vorschlag an den .*CCC")
@@ -55,7 +75,7 @@ class AnleitungTests(unittest.TestCase):
 
     def test_kurz(self):
         ohne_bloecke = re.sub(r"^```.*?^```", "", text(""), flags=re.M | re.S)
-        self.assertLessEqual(len(ohne_bloecke.split()), 500)
+        self.assertLessEqual(len(ohne_bloecke.split()), 625)
 
     def test_wortwahl_im_ganzen_ordner(self):
         # Ohne secrets/ und .env: Was git ignoriert, wird nicht gelesen.

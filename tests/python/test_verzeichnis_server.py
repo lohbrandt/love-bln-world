@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Tests für den Verzeichnis-Server: echter Server auf 127.0.0.1:0 mit SpeicherAblage."""
+import hashlib
+import hmac
 import http.client
 import json
 import os
@@ -10,7 +12,6 @@ from datetime import date
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "verzeichnis", "api"))
 import ablage  # noqa: E402
-import clubs  # noqa: E402
 import regeln  # noqa: E402
 import server  # noqa: E402
 import tessera_ablage  # noqa: E402
@@ -18,6 +19,11 @@ import tessera_ablage  # noqa: E402
 HEUTE = date(2026, 12, 12)
 GEHEIMNIS = b"geheimnis-club-a-0123456789"
 A, B, C, D = ("a" * 64, "b" * 64, "c" * 64, "d" * 64)
+
+
+def mac(art, flag, koerper):
+    """Das Format von Hand, nicht über clubs.py: So muss ein Club signieren (Anleitung: openssl)."""
+    return hmac.new(GEHEIMNIS, f"{art}\n{flag}\n".encode() + koerper, hashlib.sha256).hexdigest()
 
 
 class KaputteAblage:
@@ -113,7 +119,7 @@ class ServerTests(unittest.TestCase):
 
     def poste(self, art, daten, club="club-a", signatur=None, nachgereicht=False, roh=None):
         koerper = roh if roh is not None else json.dumps(daten).encode()
-        kopf = {"X-Club": club, "X-Signatur": signatur or clubs.signiere(GEHEIMNIS, koerper)}
+        kopf = {"X-Club": club, "X-Signatur": signatur or mac(art, int(nachgereicht), koerper)}
         if nachgereicht:
             kopf["X-Nachgereicht"] = "1"
         return self.anfrage("POST", "/eintrag/" + art, koerper, kopf)
@@ -151,13 +157,35 @@ class ServerTests(unittest.TestCase):
     def test_signatur_grossbuchstaben_ok(self):
         self.vorbereiten()
         koerper = json.dumps({"fisch": A, "tag": "2026-12-12"}).encode()
-        sig = clubs.signiere(GEHEIMNIS, koerper).upper()
+        sig = mac("schwimmt", 0, koerper).upper()
         kopf = {"X-Club": "club-a", "X-Signatur": sig}
         self.assertEqual(self.anfrage("POST", "/eintrag/schwimmt", koerper, kopf)[0], 201)
 
     def test_vertauschter_koerper_401(self):
-        signatur = clubs.signiere(GEHEIMNIS, json.dumps({"fisch": A, "tag": "2026-12-12"}).encode())
+        signatur = mac("schwimmt", 0, json.dumps({"fisch": A, "tag": "2026-12-12"}).encode())
         self.assertEqual(self.poste("schwimmt", {"fisch": B, "tag": "2026-12-12"}, signatur=signatur)[0], 401)
+
+    def test_abgefangene_anfrage_mit_anderer_art_401(self):
+        # Check-in, Check-out und Sperre haben dieselben Felder: Ohne Bindung an die Art würde aus einem Check-in
+        # eine Sperre.
+        self.vorbereiten()
+        daten = {"fisch": A, "tag": "2026-12-12"}
+        signatur = mac("schwimmt", 0, json.dumps(daten).encode())
+        for art in ("vertrauen_entzogen", "an_land"):
+            with self.subTest(art):
+                self.assertEqual(self.poste(art, daten, signatur=signatur), (401, {"grund": "signatur"}))
+        self.assertEqual(len(self.ablage.alle()), 2)
+        self.assertEqual(self.poste("schwimmt", daten, signatur=signatur)[0], 201)
+
+    def test_nachgereicht_nachtraeglich_geaendert_401(self):
+        self.vorbereiten()
+        daten = {"fisch": A, "tag": "2026-12-12"}
+        for signiert, gesendet in ((0, True), (1, False)):
+            with self.subTest(signiert=signiert):
+                signatur = mac("schwimmt", signiert, json.dumps(daten).encode())
+                self.assertEqual(self.poste("schwimmt", daten, signatur=signatur, nachgereicht=gesendet),
+                                 (401, {"grund": "signatur"}))
+        self.assertEqual(len(self.ablage.alle()), 2)
 
     def test_doppel_409(self):
         self.vorbereiten()
@@ -186,7 +214,7 @@ class ServerTests(unittest.TestCase):
 
     def test_koerper_zu_gross_413(self):
         koerper = b"x" * 5000
-        kopf = {"X-Club": "club-a", "X-Signatur": clubs.signiere(GEHEIMNIS, koerper)}
+        kopf = {"X-Club": "club-a", "X-Signatur": mac("schwimmt", 0, koerper)}
         self.assertEqual(self.anfrage("POST", "/eintrag/schwimmt", koerper, kopf)[0], 413)
 
     def test_ablage_enthaelt_keinen_club_bei_schwimmt(self):

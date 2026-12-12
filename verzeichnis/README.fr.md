@@ -43,7 +43,7 @@ cd verzeichnis
 bash schluessel.sh
 docker compose build
 FISCHE=$(docker compose run --rm -T verzeichnis-api python3 -B - --anzahl 2 < startbestand.py)
-docker compose up -d --wait
+: "${FISCHE:?}" && docker compose up -d --wait
 ```
 
 `startbestand.py` écrit deux premiers poissons sans parents dans le journal vide, car une naissance exige deux parents.
@@ -51,7 +51,7 @@ Ensuite, `club-a` enregistre l'arrivée des deux et déclare une naissance :
 
 ```sh
 sende() {
-  SIGNATUR=$(printf %s "$2" | openssl dgst -sha256 -hmac "$(cat secrets/club-a)" | awk '{print $NF}')
+  SIGNATUR=$(printf '%s\n0\n%s' "$1" "$2" | openssl dgst -sha256 -hmac "$(cat secrets/club-a)" | awk '{print $NF}')
   curl -s -H "X-Club: club-a" -H "X-Signatur: $SIGNATUR" --data-binary "$2" "http://127.0.0.1:8470/eintrag/$1"; echo
 }
 TAG=$(date -u +%F)
@@ -71,8 +71,9 @@ docker compose down -v
 ```
 
 Code de sortie du vérificateur (`pruefer`) : 0 en ordre ; 1 doublon, contresignature manquante **ou** entrées modifiées
-(la sortie dit lequel) ; 2 journal illisible ou pas entièrement lisible. Il ne juge pas l'âge du point de contrôle ;
-`nach_pruefpunkt` compte les entrées que le dernier point de contrôle ne couvre pas encore.
+(la sortie dit lequel) ; 2 journal illisible ou pas entièrement lisible, y compris si une entrée contient des champs
+étrangers. Il ne juge pas l'âge du point de contrôle ; `nach_pruefpunkt` compte les entrées que le dernier point de
+contrôle ne couvre pas encore.
 
 ## Ce que montrent les tests
 
@@ -86,10 +87,14 @@ Code de sortie du vérificateur (`pruefer`) : 0 en ordre ; 1 doublon, contresign
 - **Blocage contournable :** il vise le poisson, pas la personne. Un nouveau poisson suffit à le contourner.
 - **Les abus passent inaperçus :** un blocage n'indique aucun club. Qui bloque à tort n'est pas reconnaissable dans le répertoire.
 - **Identifiants fixes :** le journal montre quels jours un poisson a nagé. Qui lit son identifiant dans plusieurs clubs voit son parcours.
-- **Heures :** les contresignatures portent l'heure à la seconde. Elle révèle quand le journal a grandi, pas par qui. Contre-mesure, non construite : ne publier des points de contrôle qu'une fois par jour.
+- **Naissances :** une naissance indique le club, le jour et les deux parents. Elle révèle donc où les parents ont nagé ce jour-là.
+- **Heures :** des points de contrôle paraissent chaque seconde. Qui suit le journal voit quand quel poisson a été inscrit, mais pas par quel club, sauf pour les naissances. Contre-mesure, non construite : ne publier les entrées et les points de contrôle qu'une fois par jour.
+- **Exploitant de l'interface :** il voit le club et l'heure exacte de chaque requête. Qu'il n'en enregistre rien n'est pas vérifiable.
+- **Antidatage :** un club peut donner aux entrées transmises après coup n'importe quelle date passée, au plus tôt celle de la naissance du poisson. Un poisson expiré peut ainsi être enregistré de nouveau à l'arrivée et se reproduire.
 - **Confirmation perdue :** dans de rares cas, une entrée est dans le journal alors que la réponse était 503 ou n'est pas arrivée. Il faut alors renvoyer ; l'interface refuse les arrivées, départs et naissances en double, et un blocage en double ne nuit pas.
-- **Poissons sans parents :** l'exploitant peut à tout moment les écrire directement dans le journal. Le vérificateur ne le signale pas.
+- **Le vérificateur ne vérifie pas tout :** il vérifie les doublons, la forme des entrées, les contresignatures et le hachage racine, mais pas les blocages, la durée de vie, le contingent ni les parents. Si l'exploitant écrit des poissons sans parents directement dans le journal, il ne le signale pas.
 - **Vérificateur chez l'exploitant :** il utilise la copie des clés des témoins de celui-ci. Il n'est indépendant qu'avec sa propre copie.
+- **OrbStack ouvre le journal :** sur le Mac, tout programme atteint directement le journal et les témoins (`*.orb.local`). Il peut lire le journal et y écrire des entrées sans signature, en contournant toutes les règles.
 - **Essayé uniquement sur Mac avec OrbStack.** La limite totale (1000) et les pays (seulement DE) sont des valeurs provisoires.
 
 ## Questions ouvertes au CCC

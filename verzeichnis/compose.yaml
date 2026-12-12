@@ -2,7 +2,8 @@
 #
 #   cd verzeichnis && bash schluessel.sh && docker compose up -d --build
 #
-# - Nach außen nur 127.0.0.1:8470. Log und Zeugen liegen im Netz `intern` ohne Weg nach draußen.
+# - Nach außen nur 127.0.0.1:8470. Log und Zeugen liegen im Netz `intern` ohne Weg nach draußen und ohne Port auf dem
+#   Rechner. OrbStack macht Container dem Mac trotzdem direkt erreichbar (*.orb.local): siehe README.md, Grenzen.
 # - Nutzer: Compose reicht Secrets aus Dateien mit den Rechten des Rechners durch (0600). Darum laufen alle Dienste
 #   mit der Nutzer-Kennung, der die Dateien gehören; schluessel.sh schreibt sie nach .env (keine Geheimnisse darin).
 # - VERZEICHNIS_PORT und VERZEICHNIS_SECRETS stellen Port und Schlüssel-Ordner um; die Ablauftests nutzen das, damit sie

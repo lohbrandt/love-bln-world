@@ -1,6 +1,7 @@
 """HTTP-Schnittstelle des Verzeichnisses (nur Standardbibliothek, Antworten nur JSON).
 
-POST /eintrag/<art>   Kopfzeilen X-Club, X-Signatur (HMAC über den Körper), optional X-Nachgereicht: 1
+POST /eintrag/<art>   Kopfzeilen X-Club, X-Signatur (HMAC über Art, Nachgereicht und Körper, siehe clubs.py),
+                      optional X-Nachgereicht: 1
 GET  /kontingent/<land>, GET /fisch/<hash>, GET /gesund   ohne Signatur
 Es wird nichts protokolliert: weder Körper noch Club-Namen.
 
@@ -115,14 +116,14 @@ def baue_server(ablage: Ablage, geheimnisse: dict, konfig: Konfig, heute: Callab
             koerper = self.rfile.read(int(laenge))
             club = self.headers.get("X-Club")
             signatur = self.headers.get("X-Signatur")
+            nachgereicht = self.headers.get("X-Nachgereicht") == "1"
             if not isinstance(club, str) or not isinstance(signatur, str) \
-                    or not ist_echt(geheimnisse, club, koerper, signatur.strip().lower()):
+                    or not ist_echt(geheimnisse, club, art, nachgereicht, koerper, signatur.strip().lower()):
                 return self.antworte(401, {"grund": "signatur"})
             try:
                 daten = json.loads(koerper)
             except (ValueError, RecursionError):
                 return self.antworte(400, {"grund": "json"})
-            nachgereicht = self.headers.get("X-Nachgereicht") == "1"
             with sperre:
                 if unklar:
                     try:

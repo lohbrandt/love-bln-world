@@ -41,7 +41,7 @@ cd verzeichnis
 bash schluessel.sh
 docker compose build
 FISCHE=$(docker compose run --rm -T verzeichnis-api python3 -B - --anzahl 2 < startbestand.py)
-docker compose up -d --wait
+: "${FISCHE:?}" && docker compose up -d --wait
 ```
 
 `startbestand.py` schreibt zwei erste Fische ohne Eltern in das leere Log, denn eine Geburt braucht zwei Eltern.
@@ -49,7 +49,7 @@ Danach checkt `club-a` beide ein und meldet eine Geburt:
 
 ```sh
 sende() {
-  SIGNATUR=$(printf %s "$2" | openssl dgst -sha256 -hmac "$(cat secrets/club-a)" | awk '{print $NF}')
+  SIGNATUR=$(printf '%s\n0\n%s' "$1" "$2" | openssl dgst -sha256 -hmac "$(cat secrets/club-a)" | awk '{print $NF}')
   curl -s -H "X-Club: club-a" -H "X-Signatur: $SIGNATUR" --data-binary "$2" "http://127.0.0.1:8470/eintrag/$1"; echo
 }
 TAG=$(date -u +%F)
@@ -68,9 +68,9 @@ docker compose run --rm --build pruefer
 docker compose down -v
 ```
 
-Endstand des Prüfers: 0 in Ordnung; 1 Doppel, fehlende Gegenzeichnung **oder** veränderte Einträge (was davon, steht
-in der Ausgabe); 2 Log nicht oder nicht ganz lesbar. Das Alter des Prüfpunkts beurteilt er nicht; `nach_pruefpunkt`
-zählt Einträge, die der letzte Prüfpunkt noch nicht abdeckt.
+Endstand des Prüfers: 0 in Ordnung; 1 Doppel, fehlende Gegenzeichnung **oder** veränderte Einträge (was davon, steht in
+der Ausgabe); 2 Log nicht oder nicht ganz lesbar, auch wenn ein Eintrag fremde Felder hat. Das Alter des Prüfpunkts
+beurteilt er nicht; `nach_pruefpunkt` zählt Einträge, die der letzte Prüfpunkt noch nicht abdeckt.
 
 ## Was die Tests zeigen
 
@@ -84,10 +84,14 @@ zählt Einträge, die der letzte Prüfpunkt noch nicht abdeckt.
 - **Sperre umgehbar:** Sie gilt dem Fisch, nicht der Person. Mit einem neuen Fisch ist sie umgangen.
 - **Missbrauch fällt nicht auf:** Eine Sperre nennt keinen Club. Wer zu Unrecht sperrt, ist im Verzeichnis nicht zu erkennen.
 - **Feste Kennungen:** Das Log zeigt, an welchen Tagen ein Fisch schwamm. Wer seine Kennung in mehreren Clubs abliest, sieht seinen Weg.
-- **Uhrzeiten:** Gegenzeichnungen tragen die Zeit in Sekunden. Sie verrät, wann das Log wuchs, nicht durch wen. Gegenmittel, nicht gebaut: Prüfpunkte nur täglich veröffentlichen.
+- **Geburten:** Eine Geburt nennt Club, Tag und beide Eltern. Sie verrät also, wo die Eltern an diesem Tag schwammen.
+- **Uhrzeiten:** Prüfpunkte erscheinen im Sekundentakt. Wer mitliest, sieht, wann welcher Fisch eingetragen wurde, außer bei Geburten aber nicht, von welchem Club. Gegenmittel, nicht gebaut: Einträge und Prüfpunkte nur täglich veröffentlichen.
+- **Betreiber der Schnittstelle:** Er sieht Club und genaue Zeit jeder Anfrage. Dass er nichts davon speichert, lässt sich nicht prüfen.
+- **Rückdatieren:** Nachgereichte Einträge kann ein Club beliebig zurückdatieren, bis zur Geburt des Fischs. So kann ein abgelaufener Fisch wieder einchecken und sich vermehren.
 - **Verlorene Bestätigung:** Selten steht ein Eintrag im Log, obwohl die Antwort 503 war oder ausblieb. Dann noch einmal senden; doppelte Check-ins, Check-outs und Geburten weist die Schnittstelle ab, eine doppelte Sperre schadet nicht.
-- **Fische ohne Eltern:** Der Betreiber kann sie jederzeit direkt ins Log schreiben. Der Prüfer meldet das nicht.
+- **Prüfer prüft nicht alles:** Er prüft Doppel, Form der Einträge, Gegenzeichnungen und Wurzel-Hash, nicht aber Sperre, Lebensdauer, Kontingent und Eltern. Schreibt der Betreiber Fische ohne Eltern direkt ins Log, meldet er das nicht.
 - **Prüfer beim Betreiber:** Er nutzt dessen Kopie der Zeugen-Schlüssel. Unabhängig ist er erst mit einer eigenen.
+- **OrbStack öffnet das Log:** Auf dem Mac erreicht jedes Programm Log und Zeugen direkt (`*.orb.local`). Es kann das Log lesen und ohne Signatur Einträge hineinschreiben, an allen Regeln vorbei.
 - **Nur auf dem Mac mit OrbStack erprobt.** Gesamtgrenze (1000) und Länder (nur DE) sind Platzhalter.
 
 ## Offene Fragen an den CCC

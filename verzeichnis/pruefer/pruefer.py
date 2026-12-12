@@ -5,7 +5,7 @@
 
 Ausgabe: JSON-Zeilen auf stdout, zuletzt die Summe; nie ein Club.
     {"fisch": ..., "tag": ..., "index": ...}    Check-in eines Fischs, der schon schwimmt
-    {"unlesbar": index}                         Eintrag, der nicht ins Format passt
+    {"unlesbar": index}                         Eintrag, der nicht ins Format passt, auch mit fremden Feldern
     {"fehler": ...}                             was nicht stimmt; bei Endstand 2 ohne Summe danach
     {"geprueft": n, "doppel": m, "gegengezeichnet": true|false, "pruefpunkt_groesse": k, "nach_pruefpunkt": x,
      "eintraege_echt": true|false}
@@ -48,13 +48,30 @@ def finde_doppel(eintraege: list) -> list:
     return doppel
 
 
+def passt_ins_format(eintrag: dict) -> bool:
+    """Genau die Felder der Art mit gültigen Werten. So fällt auf, wenn ein Club, ein Name oder eine Uhrzeit dabeisteht."""
+    art, fisch, tag = eintrag["art"], eintrag["fisch"], eintrag["tag"]
+    felder = regeln.FELDER[art] | {"art"} | ({"club"} if art == "geboren" else set())
+    if set(eintrag) - {"nachgereicht"} != felder or eintrag.get("nachgereicht", True) is not True:
+        return False
+    if not regeln.HASH.fullmatch(fisch) or not regeln.TAG.fullmatch(tag):
+        return False
+    regeln.ein_jahr_spaeter(date.fromisoformat(tag))
+    if art != "geboren":
+        return True
+    eltern = eintrag["eltern"]
+    # Zwei verschiedene Eltern, oder keine: So schreibt startbestand.py die ersten Fische.
+    return (isinstance(eltern, list) and len(eltern) in (0, 2) and len(set(eltern)) == len(eltern)
+            and all(regeln.HASH.fullmatch(e) for e in eltern)
+            and all(isinstance(eintrag[feld], str) and eintrag[feld] for feld in ("club", "land")))
+
+
 def lies_eintrag(zeile: bytes) -> dict:
     """Der Eintrag, oder {} wenn er nicht ins Format passt (das Log ist Eingabe von außen)."""
     try:
         eintrag = json.loads(zeile)
-        art, fisch, tag = eintrag["art"], eintrag["fisch"], eintrag["tag"]
-        if art in regeln.FELDER and regeln.HASH.fullmatch(fisch) and regeln.TAG.fullmatch(tag):
-            regeln.ein_jahr_spaeter(date.fromisoformat(tag))
+        # Byte für Byte wie von der Schnittstelle geschrieben: Ein doppelter Schlüssel fiele beim Lesen sonst weg.
+        if passt_ins_format(eintrag) and regeln.serialisiere(eintrag) == zeile:
             return eintrag
     except (ValueError, KeyError, TypeError, RecursionError):
         pass

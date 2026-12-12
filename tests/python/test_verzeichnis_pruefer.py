@@ -117,7 +117,7 @@ class LaufTests(unittest.TestCase):
         self.assertEqual((endstand, meldungen[-1]["eintraege_echt"]), (0, True))
 
     def test_ausgabe_ohne_club(self):
-        self.lauf([geboren(), eintrag("schwimmt", club="club-a"), eintrag("schwimmt", club="club-a"),
+        self.lauf([geboren(), eintrag("schwimmt"), eintrag("schwimmt"), eintrag("schwimmt", club="club-a"),
                    b'{"club":"club-a"}'])
         self.assertIn(A, self.text)
         self.assertNotIn("club", self.text)
@@ -134,6 +134,31 @@ class LaufTests(unittest.TestCase):
         self.assertEqual([m["unlesbar"] for m in meldungen if "unlesbar" in m], list(range(1, len(kaputt) + 1)))
         self.assertIn({"fisch": A, "tag": TAG, "index": len(kaputt) + 1}, meldungen)
         self.assertEqual(meldungen[-1]["doppel"], 1)
+
+    def test_fremde_felder_und_falsche_werte_unlesbar(self):
+        ohne_land = geboren()
+        del ohne_land["land"]
+        falsch = [eintrag("schwimmt", club="club-a"), eintrag("schwimmt", name="Kim"),
+                  eintrag("schwimmt", uhrzeit="23:00"), eintrag("an_land", land="DE"),
+                  eintrag("vertrauen_entzogen", club="club-a"), geboren(name="Kim"), ohne_land,
+                  eintrag("schwimmt", nachgereicht=False), eintrag("schwimmt", nachgereicht="23:00"),
+                  {**geboren(), "eltern": ["c" * 64]}, {**geboren(), "eltern": ["c" * 64, "Kim"]},
+                  {**geboren(), "eltern": ["c" * 64] * 2}, {**geboren(), "eltern": "Kim"},
+                  {**geboren(), "club": ["Kim"]}, {**geboren(), "club": ""}, {**geboren(), "land": 7},
+                  # Ein doppelter Schlüssel fiele beim Lesen weg: im Log steht er trotzdem.
+                  b'{"art":"schwimmt","fisch":"Kim","fisch":"' + A.encode() + b'","tag":"' + TAG.encode() + b'"}']
+        for zeile in falsch:
+            with self.subTest(zeile):
+                endstand, meldungen = self.lauf([geboren(B), zeile])
+                self.assertEqual((endstand, meldungen[0]), (2, {"unlesbar": 1}))
+                self.assertNotIn("Kim", self.text)
+
+    def test_erlaubte_formen(self):
+        # Ohne Eltern: Startbestand. Nachgereicht ist bei jeder Art erlaubt.
+        endstand, meldungen = self.lauf([
+            {**geboren(), "eltern": []}, geboren(B, nachgereicht=True), eintrag("schwimmt", nachgereicht=True),
+            eintrag("an_land", nachgereicht=True), eintrag("vertrauen_entzogen", nachgereicht=True)])
+        self.assertEqual((endstand, len(meldungen)), (0, 1))
 
     def test_log_nicht_lesbar(self):
         def wirft(fehler):

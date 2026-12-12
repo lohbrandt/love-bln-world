@@ -42,7 +42,7 @@ cd verzeichnis
 bash schluessel.sh
 docker compose build
 FISCHE=$(docker compose run --rm -T verzeichnis-api python3 -B - --anzahl 2 < startbestand.py)
-docker compose up -d --wait
+: "${FISCHE:?}" && docker compose up -d --wait
 ```
 
 `startbestand.py` escribe dos primeros peces sin padres en la bitácora vacía, porque un nacimiento necesita dos padres.
@@ -50,7 +50,7 @@ Después, `club-a` registra la entrada de ambos y comunica un nacimiento:
 
 ```sh
 sende() {
-  SIGNATUR=$(printf %s "$2" | openssl dgst -sha256 -hmac "$(cat secrets/club-a)" | awk '{print $NF}')
+  SIGNATUR=$(printf '%s\n0\n%s' "$1" "$2" | openssl dgst -sha256 -hmac "$(cat secrets/club-a)" | awk '{print $NF}')
   curl -s -H "X-Club: club-a" -H "X-Signatur: $SIGNATUR" --data-binary "$2" "http://127.0.0.1:8470/eintrag/$1"; echo
 }
 TAG=$(date -u +%F)
@@ -70,8 +70,9 @@ docker compose down -v
 ```
 
 Código de salida del verificador (`pruefer`): 0 en orden; 1 duplicado, contrafirma ausente **o** entradas modificadas
-(la salida dice cuál); 2 bitácora ilegible o no del todo legible. No juzga la antigüedad del punto de control;
-`nach_pruefpunkt` cuenta las entradas que el último punto de control todavía no cubre.
+(la salida dice cuál); 2 bitácora ilegible o no del todo legible, también si una entrada tiene campos ajenos. No juzga
+la antigüedad del punto de control; `nach_pruefpunkt` cuenta las entradas que el último punto de control todavía no
+cubre.
 
 ## Qué muestran los tests
 
@@ -85,10 +86,14 @@ Código de salida del verificador (`pruefer`): 0 en orden; 1 duplicado, contrafi
 - **Bloqueo eludible:** afecta al pez, no a la persona. Con un pez nuevo queda eludido.
 - **El abuso pasa desapercibido:** un bloqueo no nombra ningún club. Quien bloquea sin razón no se puede reconocer en el registro.
 - **Identificadores fijos:** la bitácora muestra qué días nadó un pez. Quien lee su identificador en varios clubes ve su recorrido.
-- **Horas:** las contrafirmas llevan la hora con precisión de segundos. Revela cuándo creció la bitácora, no por quién. Contramedida, no construida: publicar puntos de control solo una vez al día.
+- **Nacimientos:** un nacimiento nombra el club, el día y a ambos padres. Revela, por tanto, dónde nadaron los padres ese día.
+- **Horas:** los puntos de control aparecen cada segundo. Quien lee la bitácora de forma continua ve cuándo se inscribió qué pez, pero no por qué club, salvo en los nacimientos. Contramedida, no construida: publicar entradas y puntos de control solo una vez al día.
+- **Operador de la interfaz:** ve el club y la hora exacta de cada solicitud. Que no guarda nada de ello no se puede comprobar.
+- **Antedatar:** un club puede antedatar a voluntad las entradas comunicadas más tarde, hasta el nacimiento del pez. Así, un pez caducado puede volver a hacer check-in y reproducirse.
 - **Confirmación perdida:** en casos raros, una entrada está en la bitácora aunque la respuesta fuera 503 o no llegara. Entonces hay que enviarla otra vez; la interfaz rechaza check-ins, check-outs y nacimientos duplicados, y un bloqueo duplicado no hace daño.
-- **Peces sin padres:** el operador puede escribirlos directamente en la bitácora en cualquier momento. El verificador no lo comunica.
+- **El verificador no lo comprueba todo:** comprueba duplicados, forma de las entradas, contrafirmas y hash raíz, pero no bloqueos, vida útil, cupo ni padres. Si el operador escribe peces sin padres directamente en la bitácora, no lo comunica.
 - **Verificador del lado del operador:** usa la copia de las claves de los testigos que tiene este. Solo es independiente con una copia propia.
+- **OrbStack abre la bitácora:** en el Mac, cualquier programa llega directamente a la bitácora y a los testigos (`*.orb.local`). Puede leer la bitácora y escribir en ella entradas sin firma, al margen de todas las reglas.
 - **Probado solo en Mac con OrbStack.** El límite total (1000) y los países (solo DE) son valores provisionales.
 
 ## Preguntas abiertas al CCC

@@ -24,24 +24,30 @@ class ClubsTests(unittest.TestCase):
         self._tmp.cleanup()
 
     def test_echte_signatur(self):
-        signatur = signiere(GEHEIMNIS, KOERPER)
-        self.assertEqual(signatur, hmac.new(GEHEIMNIS, KOERPER, hashlib.sha256).hexdigest())
-        self.assertTrue(ist_echt({"club-a": GEHEIMNIS}, "club-a", KOERPER, signatur))
+        signatur = signiere(GEHEIMNIS, "schwimmt", False, KOERPER)
+        self.assertEqual(signatur, hmac.new(GEHEIMNIS, b"schwimmt\n0\n" + KOERPER, hashlib.sha256).hexdigest())
+        self.assertTrue(ist_echt({"club-a": GEHEIMNIS}, "club-a", "schwimmt", False, KOERPER, signatur))
 
     def test_falscher_koerper(self):
-        signatur = signiere(GEHEIMNIS, KOERPER)
+        signatur = signiere(GEHEIMNIS, "schwimmt", False, KOERPER)
         geaendert = bytearray(KOERPER)
         geaendert[0] ^= 0x01
-        self.assertFalse(ist_echt({"club-a": GEHEIMNIS}, "club-a", bytes(geaendert), signatur))
+        self.assertFalse(ist_echt({"club-a": GEHEIMNIS}, "club-a", "schwimmt", False, bytes(geaendert), signatur))
+
+    def test_andere_art_oder_nachgereicht(self):
+        signatur = signiere(GEHEIMNIS, "schwimmt", False, KOERPER)
+        for art, nachgereicht in (("vertrauen_entzogen", False), ("schwimmt", True)):
+            with self.subTest(art=art, nachgereicht=nachgereicht):
+                self.assertFalse(ist_echt({"club-a": GEHEIMNIS}, "club-a", art, nachgereicht, KOERPER, signatur))
 
     def test_unbekannter_club(self):
-        signatur = signiere(GEHEIMNIS, KOERPER)
-        self.assertFalse(ist_echt({"club-a": GEHEIMNIS}, "club-b", KOERPER, signatur))
+        signatur = signiere(GEHEIMNIS, "schwimmt", False, KOERPER)
+        self.assertFalse(ist_echt({"club-a": GEHEIMNIS}, "club-b", "schwimmt", False, KOERPER, signatur))
 
     def test_falsches_geheimnis_und_leere_signatur(self):
-        signatur = signiere(b"y" * 32, KOERPER)
-        self.assertFalse(ist_echt({"club-a": GEHEIMNIS}, "club-a", KOERPER, signatur))
-        self.assertFalse(ist_echt({"club-a": GEHEIMNIS}, "club-a", KOERPER, ""))
+        signatur = signiere(b"y" * 32, "schwimmt", False, KOERPER)
+        self.assertFalse(ist_echt({"club-a": GEHEIMNIS}, "club-a", "schwimmt", False, KOERPER, signatur))
+        self.assertFalse(ist_echt({"club-a": GEHEIMNIS}, "club-a", "schwimmt", False, KOERPER, ""))
 
     def test_lade_geheimnisse_ueberspringt_leere(self):
         (self.ordner / "club-a").write_bytes(GEHEIMNIS)

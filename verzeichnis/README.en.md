@@ -42,7 +42,7 @@ cd verzeichnis
 bash schluessel.sh
 docker compose build
 FISCHE=$(docker compose run --rm -T verzeichnis-api python3 -B - --anzahl 2 < startbestand.py)
-docker compose up -d --wait
+: "${FISCHE:?}" && docker compose up -d --wait
 ```
 
 `startbestand.py` writes two first fish without parents into the empty log, because a birth needs two parents. Then
@@ -50,7 +50,7 @@ docker compose up -d --wait
 
 ```sh
 sende() {
-  SIGNATUR=$(printf %s "$2" | openssl dgst -sha256 -hmac "$(cat secrets/club-a)" | awk '{print $NF}')
+  SIGNATUR=$(printf '%s\n0\n%s' "$1" "$2" | openssl dgst -sha256 -hmac "$(cat secrets/club-a)" | awk '{print $NF}')
   curl -s -H "X-Club: club-a" -H "X-Signatur: $SIGNATUR" --data-binary "$2" "http://127.0.0.1:8470/eintrag/$1"; echo
 }
 TAG=$(date -u +%F)
@@ -70,8 +70,8 @@ docker compose down -v
 ```
 
 Exit code of the checker (`pruefer`): 0 all right; 1 duplicate, missing cosignature **or** altered entries (the output
-says which); 2 log not readable or not completely readable. It does not judge the age of the checkpoint;
-`nach_pruefpunkt` counts entries that the latest checkpoint does not cover yet.
+says which); 2 log not readable or not completely readable, also if an entry has foreign fields. It does not judge the
+age of the checkpoint; `nach_pruefpunkt` counts entries that the latest checkpoint does not cover yet.
 
 ## What the tests show
 
@@ -85,10 +85,14 @@ says which); 2 log not readable or not completely readable. It does not judge th
 - **The lock can be circumvented:** It applies to the fish, not to the person. A new fish gets around it.
 - **Abuse goes unnoticed:** A lock names no club. Whoever locks wrongly cannot be identified in the directory.
 - **Fixed identifiers:** The log shows on which days a fish swam. Whoever reads its identifier in several clubs sees its path.
-- **Times of day:** Cosignatures carry the time in seconds. It reveals when the log grew, not through whom. Countermeasure, not built: publish checkpoints only once a day.
+- **Births:** A birth names the club, the day and both parents. So it reveals where the parents swam on that day.
+- **Times of day:** Checkpoints appear every second. Whoever reads along sees when which fish was entered but, except for births, not by which club. Countermeasure, not built: publish entries and checkpoints only once a day.
+- **Operator of the interface:** It sees the club and the exact time of every request. That it stores none of this cannot be verified.
+- **Backdating:** A club can backdate entries submitted later as far as it likes, back to the birth of the fish. This way an expired fish can check in again and multiply.
 - **Lost confirmation:** In rare cases, an entry is in the log although the answer was 503 or never came. Then send it again; the interface rejects duplicate check-ins, check-outs and births, and a duplicate lock does no harm.
-- **Fish without parents:** The operator can write them directly into the log at any time. The checker does not report this.
+- **The checker does not check everything:** It checks duplicates, the form of the entries, cosignatures and the root hash, but not locks, lifespan, quota and parents. If the operator writes fish without parents directly into the log, it does not report this.
 - **Checker at the operator:** It uses the operator's copy of the witness keys. It is independent only with a copy of its own.
+- **OrbStack opens the log:** On the Mac, every program can reach the log and the witnesses directly (`*.orb.local`). It can read the log and write entries into it without a signature, bypassing all rules.
 - **Tried only on a Mac with OrbStack.** The overall limit (1000) and the countries (only DE) are placeholders.
 
 ## Open questions for the CCC

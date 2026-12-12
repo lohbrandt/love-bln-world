@@ -211,7 +211,7 @@ class Aufbau(unittest.TestCase):
 
     @classmethod
     def in_schnittstelle(cls, ausdruck: str, *argumente) -> str:
-        """Log und Zeugen sind vom Rechner aus nicht erreichbar; gefragt wird aus dem Container der Schnittstelle."""
+        """Log und Zeugen haben keinen Port auf dem Rechner; gefragt wird aus dem Container der Schnittstelle."""
         skript = ("import sys; from datetime import date; from tessera_ablage import TesseraAblage; "
                   f"log = TesseraAblage('http://log:2024'); print({ausdruck}, end='')")
         return cls.compose("exec", "-T", "verzeichnis-api", "python3", "-B", "-c", skript, *argumente)
@@ -266,8 +266,8 @@ class Aufbau(unittest.TestCase):
     @classmethod
     def poste_koerper(cls, art, daten, **kopf):
         koerper = json.dumps(daten).encode()
-        return cls.anfrage("POST", "/eintrag/" + art, koerper,
-                           {"X-Club": "club-a", "X-Signatur": clubs.signiere(cls.geheimnis, koerper), **kopf})
+        signatur = clubs.signiere(cls.geheimnis, art, kopf.get("X-Nachgereicht") == "1", koerper)
+        return cls.anfrage("POST", "/eintrag/" + art, koerper, {"X-Club": "club-a", "X-Signatur": signatur, **kopf})
 
     @staticmethod
     def warte(bedingung, meldung, sekunden=WARTEN):
