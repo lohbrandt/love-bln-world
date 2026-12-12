@@ -5,6 +5,8 @@
 # - Nach außen nur 127.0.0.1:8470. Log und Zeugen liegen im Netz `intern` ohne Weg nach draußen.
 # - Nutzer: Compose reicht Secrets aus Dateien mit den Rechten des Rechners durch (0600). Darum laufen alle Dienste
 #   mit der Nutzer-Kennung, der die Dateien gehören; schluessel.sh schreibt sie nach .env (keine Geheimnisse darin).
+# - VERZEICHNIS_PORT und VERZEICHNIS_SECRETS stellen Port und Schlüssel-Ordner um; die Ablauftests nutzen das, damit sie
+#   neben einem laufenden Prototyp stehen können. Nach außen bleibt es immer bei 127.0.0.1.
 # - Unter `configs` stehen nur öffentliche Schlüssel und Regeln.
 name: verzeichnis-prototyp
 
@@ -117,8 +119,10 @@ services:
     read_only: true
     networks: [intern, vorn]
     ports:
-      - "127.0.0.1:8470:8470"
+      - "127.0.0.1:${VERZEICHNIS_PORT:-8470}:8470"
     environment:
+      ABLAGE: "tessera"
+      LOG_ADRESSE: "http://log:2024"
       # Platzhalter; die echte Grenze und die Länder legt der CCC fest.
       GESAMTGRENZE: "1000"
       LAENDER: "DE"
@@ -150,20 +154,20 @@ volumes:
 
 secrets:
   log:
-    file: secrets/log
+    file: ${VERZEICHNIS_SECRETS:-./secrets}/log
   zeuge-a:
-    file: secrets/zeuge-a
+    file: ${VERZEICHNIS_SECRETS:-./secrets}/zeuge-a
   zeuge-b:
-    file: secrets/zeuge-b
+    file: ${VERZEICHNIS_SECRETS:-./secrets}/zeuge-b
   zeuge-c:
-    file: secrets/zeuge-c
+    file: ${VERZEICHNIS_SECRETS:-./secrets}/zeuge-c
   club-a:
-    file: secrets/club-a
+    file: ${VERZEICHNIS_SECRETS:-./secrets}/club-a
   club-b:
-    file: secrets/club-b
+    file: ${VERZEICHNIS_SECRETS:-./secrets}/club-b
 
 configs:
   zeugen-regel:
-    file: secrets/oeffentlich/zeugen-regel
+    file: ${VERZEICHNIS_SECRETS:-./secrets}/oeffentlich/zeugen-regel
   logs:
-    file: secrets/oeffentlich/logs.yaml
+    file: ${VERZEICHNIS_SECRETS:-./secrets}/oeffentlich/logs.yaml

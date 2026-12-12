@@ -4,7 +4,10 @@ from typing import Protocol
 
 class Ablage(Protocol):
     def anhaengen(self, zeile: bytes) -> int:
-        """Hängt eine Zeile an und gibt ihren Index zurück. Wirft bei Fehlern (dann gilt nichts als gespeichert)."""
+        """Hängt eine Zeile an und gibt ihren Index zurück. Wirft bei Fehlern.
+
+        Nach einem Fehler ist offen, ob die Zeile gespeichert ist (z. B. Zeitüberschreitung): neu lesen mit alle().
+        """
         ...
 
     def alle(self) -> list[bytes]:

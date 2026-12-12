@@ -53,7 +53,7 @@ class ComposeTests(unittest.TestCase):
                 if zeile.strip():
                     self.assertRegex(zeile.strip(), r'^- "127\.0\.0\.1:', name)
                     gefunden.append((name, zeile.strip()))
-        self.assertEqual(gefunden, [("verzeichnis-api", '- "127.0.0.1:8470:8470"')])
+        self.assertEqual(gefunden, [("verzeichnis-api", '- "127.0.0.1:${VERZEICHNIS_PORT:-8470}:8470"')])
         # Kurzform `ports: [...]` würde die Prüfung oben umgehen.
         self.assertNotRegex(compose(), r"(?m)^ *ports: *\S")
         self.assertNotIn("network_mode", compose())
@@ -121,6 +121,19 @@ class ComposeTests(unittest.TestCase):
         quelle = (ORDNER / "log" / "main.go").read_text(encoding="utf-8")
         self.assertNotIn(".WithAntispam(", quelle)
         self.assertNotRegex(quelle, r"FailOpen:\s*true|FailOpen\s*=")
+
+    def test_schnittstelle_schreibt_ins_log(self):
+        umgebung = abschnitt(dienste()["verzeichnis-api"], "environment", 4)
+        self.assertRegex(umgebung, r'(?m)^ *ABLAGE: "tessera"$')
+        self.assertRegex(umgebung, r'(?m)^ *LOG_ADRESSE: "http://log:2024"$')
+
+    def test_secrets_ordner_umstellbar(self):
+        # Ablauftests nutzen einen eigenen Ordner; ohne Angabe bleibt es bei verzeichnis/secrets.
+        dateien = re.findall(r"(?m)^ *file: (\S+)$", compose())
+        self.assertEqual(len(dateien), 8)
+        for datei in dateien:
+            self.assertTrue(datei.startswith("${VERZEICHNIS_SECRETS:-./secrets}/"), datei)
+        self.assertIn('"${VERZEICHNIS_SECRETS:-secrets}"', (ORDNER / "schluessel.sh").read_text(encoding="utf-8"))
 
     def test_schluesselskript(self):
         skript = ORDNER / "schluessel.sh"

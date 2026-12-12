@@ -3,6 +3,7 @@
 //	POST /add        Körper = ein Eintrag, Antwort = Index als Zahl (erst, wenn er dauerhaft im Log steht)
 //	GET  /checkpoint letzter veröffentlichter Prüfpunkt, gegengezeichnet nach der Zeugen-Regel
 //	GET  /tile/...   Kacheln und Eintragsbündel nach C2SP tlog-tiles
+//	GET  /groesse    Zahl der Einträge im Log, auch solcher, die noch kein Prüfpunkt abdeckt
 //	GET  /gesund     200, sobald das Log Einträge annimmt
 //
 // Gleiche Einträge werden absichtlich NICHT zusammengefasst (anders als im Beispiel der Quelle): Ein Fisch darf am
@@ -79,7 +80,7 @@ func start() error {
 	}
 	// Ohne FailOpen: Reichen die Gegenzeichnungen nicht, bleibt der alte Prüfpunkt stehen.
 	// Der Kontext ist bewusst nicht ctx, damit beim Beenden der letzte Prüfpunkt noch entstehen kann.
-	log, beende, _, err := tessera.NewAppender(context.Background(), treiber, tessera.NewAppendOptions().
+	log, beende, leser, err := tessera.NewAppender(context.Background(), treiber, tessera.NewAppendOptions().
 		WithCheckpointSigner(unterschrift).
 		WithCheckpointInterval(time.Second).
 		WithCheckpointPublicationTimeout(5*time.Second).
@@ -95,6 +96,7 @@ func start() error {
 	dateien := http.FileServer(http.Dir(*ablage))
 	wege.Handle("GET /checkpoint", dateien)
 	wege.Handle("GET /tile/", dateien)
+	wege.HandleFunc("GET /groesse", groesse(leser))
 	wege.HandleFunc("GET /gesund", func(w http.ResponseWriter, _ *http.Request) { fmt.Fprintln(w, "ok") })
 
 	server := &http.Server{Addr: *horcht, Handler: wege, ReadTimeout: 10 * time.Second}
@@ -129,6 +131,20 @@ func anhaengen(log *tessera.Appender) http.HandlerFunc {
 			return
 		}
 		fmt.Fprintf(w, "%d", index.Index)
+	}
+}
+
+// groesse nennt den Stand, bis zu dem Einträge gelesen werden können. Der Prüfpunkt kann dahinter zurückliegen, solange
+// Gegenzeichnungen fehlen.
+func groesse(leser tessera.LogReader) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		zahl, err := leser.IntegratedSize(r.Context())
+		if err != nil {
+			slog.Error("Größe nicht lesbar", slog.Any("fehler", err))
+			http.Error(w, "groesse nicht lesbar", http.StatusServiceUnavailable)
+			return
+		}
+		fmt.Fprintf(w, "%d", zahl)
 	}
 }
 

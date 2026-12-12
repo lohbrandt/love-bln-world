@@ -3,6 +3,8 @@
 POST /eintrag/<art>   Kopfzeilen X-Club, X-Signatur (HMAC über den Körper), optional X-Nachgereicht: 1
 GET  /kontingent/<land>, GET /fisch/<hash>, GET /gesund   ohne Signatur
 Es wird nichts protokolliert: weder Körper noch Club-Namen.
+
+Umgebung: ABLAGE=tessera (Vorgabe, Log unter LOG_ADRESSE) oder ABLAGE=speicher (nur für Tests, nichts bleibt erhalten).
 """
 import json
 import os
@@ -18,6 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ablage import Ablage, SpeicherAblage  # noqa: E402
 from clubs import ist_echt, lade_geheimnisse  # noqa: E402
 from regeln import Abgelehnt, Konfig, Zustand, pruefe, serialisiere  # noqa: E402
+from tessera_ablage import TesseraAblage  # noqa: E402
 
 MAX_KOERPER = 4096
 HASH = re.compile(r"[0-9a-fA-F]{64}")
@@ -31,7 +34,13 @@ KONFLIKTE = {
 def baue_server(ablage: Ablage, geheimnisse: dict, konfig: Konfig, heute: Callable[[], date],
                 adresse: tuple) -> ThreadingHTTPServer:
     sperre = threading.Lock()
-    zustand = Zustand.aus_eintraegen([json.loads(z) for z in ablage.alle()], konfig)
+
+    def lies_zustand() -> Zustand:
+        return Zustand.aus_eintraegen([json.loads(z) for z in ablage.alle()], konfig)
+
+    zustand = lies_zustand()
+    # Nach einem Fehler beim Anhängen ist offen, ob der Eintrag im Log steht: vor dem nächsten Schreiben neu lesen.
+    unklar = False
 
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
@@ -71,6 +80,7 @@ def baue_server(ablage: Ablage, geheimnisse: dict, konfig: Konfig, heute: Callab
             return self.antworte(404, {"grund": "nicht gefunden"})
 
         def do_POST(self):
+            nonlocal zustand, unklar
             pfad = self.path.split("?", 1)[0]
             if not pfad.startswith("/eintrag/") or "/" in pfad[len("/eintrag/"):]:
                 return self.antworte(404, {"grund": "nicht gefunden"}, schliessen=True)
@@ -92,6 +102,12 @@ def baue_server(ablage: Ablage, geheimnisse: dict, konfig: Konfig, heute: Callab
                 return self.antworte(400, {"grund": "json"})
             nachgereicht = self.headers.get("X-Nachgereicht") == "1"
             with sperre:
+                if unklar:
+                    try:
+                        zustand = lies_zustand()
+                    except Exception:
+                        return self.antworte(503, {"grund": "ablage nicht erreichbar"})
+                    unklar = False
                 try:
                     eintrag = pruefe(zustand, art, daten, club, heute(), nachgereicht)
                 except Abgelehnt as fehler:
@@ -99,11 +115,21 @@ def baue_server(ablage: Ablage, geheimnisse: dict, konfig: Konfig, heute: Callab
                 try:
                     index = ablage.anhaengen(serialisiere(eintrag))
                 except Exception:
+                    unklar = True
                     return self.antworte(503, {"grund": "ablage nicht erreichbar"})
                 zustand.anwenden(eintrag)
             return self.antworte(201, {"index": index})
 
     return ThreadingHTTPServer(adresse, Handler)
+
+
+def waehle_ablage(umgebung) -> Ablage:
+    art = umgebung.get("ABLAGE", "tessera")
+    if art == "tessera":
+        return TesseraAblage(umgebung.get("LOG_ADRESSE", "http://log:2024"))
+    if art == "speicher":
+        return SpeicherAblage()
+    sys.exit(f"ABLAGE muss tessera oder speicher sein, nicht {art!r}.")
 
 
 def main(umgebung=None) -> None:
@@ -118,7 +144,11 @@ def main(umgebung=None) -> None:
         konfig = Konfig(gesamtgrenze=grenze, laender=laender)
     except ValueError as fehler:
         sys.exit(f"Ungültige Konfiguration (GESAMTGRENZE, LAENDER): {fehler}")
-    httpd = baue_server(SpeicherAblage(), geheimnisse, konfig, date.today, ("0.0.0.0", 8470))
+    ablage = waehle_ablage(umgebung)
+    try:
+        httpd = baue_server(ablage, geheimnisse, konfig, date.today, ("0.0.0.0", 8470))
+    except (OSError, ValueError) as fehler:
+        sys.exit(f"Log nicht lesbar, der Server startet nicht: {fehler}")
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

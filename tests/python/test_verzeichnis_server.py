@@ -13,6 +13,7 @@ import ablage  # noqa: E402
 import clubs  # noqa: E402
 import regeln  # noqa: E402
 import server  # noqa: E402
+import tessera_ablage  # noqa: E402
 
 HEUTE = date(2026, 12, 12)
 GEHEIMNIS = b"geheimnis-club-a-0123456789"
@@ -26,6 +27,28 @@ class KaputteAblage:
     def alle(self):
         return [regeln.serialisiere({"art": "geboren", "fisch": A, "tag": "2026-12-01",
                                      "eltern": [C, D], "club": "club-a", "land": "DE"})]
+
+
+class UnklareAblage(ablage.SpeicherAblage):
+    """Hängt an und meldet trotzdem einen Fehler (z. B. Zeitüberschreitung); auf Wunsch ist auch das Lesen gestört."""
+
+    def __init__(self):
+        super().__init__()
+        self.unklar = False
+        self.lesen_gestoert = False
+        self.gelesen = 0
+
+    def anhaengen(self, zeile):
+        index = super().anhaengen(zeile)
+        if self.unklar:
+            raise TimeoutError("keine Antwort")
+        return index
+
+    def alle(self):
+        self.gelesen += 1
+        if self.lesen_gestoert:
+            raise OSError("Log nicht erreichbar")
+        return super().alle()
 
 
 class ServerTests(unittest.TestCase):
@@ -166,6 +189,33 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(status, 503)
         self.assertIn("grund", antwort)
         self.assertFalse(self.anfrage("GET", "/fisch/" + A)[1]["schwimmt"])
+
+    def test_unklares_anhaengen_wird_nachgelesen(self):
+        self.ablage = UnklareAblage()
+        self.vorbereiten()
+        checkin = {"fisch": A, "tag": "2026-12-12"}
+        self.ablage.unklar = True
+        self.assertEqual(self.poste("schwimmt", checkin)[0], 503)
+        self.ablage.unklar = False
+        # Solange der Stand unklar ist und das Log nicht lesbar: nichts Neues annehmen.
+        self.ablage.lesen_gestoert = True
+        self.assertEqual(self.poste("schwimmt", checkin), (503, {"grund": "ablage nicht erreichbar"}))
+        self.assertEqual(self.poste("schwimmt", {"fisch": B, "tag": "2026-12-12"})[0], 503)
+        self.assertEqual(len(self.ablage._zeilen), 3)
+        # Wieder lesbar: Der Eintrag steht im Log, die Wiederholung ist ein Doppel.
+        self.ablage.lesen_gestoert = False
+        self.assertEqual(self.poste("schwimmt", checkin), (409, {"grund": "schwimmt schon"}))
+        self.assertTrue(self.anfrage("GET", "/fisch/" + A)[1]["schwimmt"])
+        gelesen = self.ablage.gelesen
+        self.assertEqual(self.poste("schwimmt", {"fisch": B, "tag": "2026-12-12"}), (201, {"index": 3}))
+        self.assertEqual(self.ablage.gelesen, gelesen)  # Stand ist wieder klar, kein erneutes Lesen
+
+    def test_ablage_nach_umgebung(self):
+        self.assertIsInstance(server.waehle_ablage({"ABLAGE": "speicher"}), ablage.SpeicherAblage)
+        for umgebung in ({}, {"ABLAGE": "tessera", "LOG_ADRESSE": "http://log:2024"}):
+            self.assertIsInstance(server.waehle_ablage(umgebung), tessera_ablage.TesseraAblage)
+        with self.assertRaises(SystemExit):
+            server.waehle_ablage({"ABLAGE": "zettel"})
 
     def test_ohne_geheimnisse_kein_start(self):
         with self.assertRaises(SystemExit):
