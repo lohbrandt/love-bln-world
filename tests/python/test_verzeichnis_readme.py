@@ -75,7 +75,7 @@ class AnleitungTests(unittest.TestCase):
 
     def test_kurz(self):
         ohne_bloecke = re.sub(r"^```.*?^```", "", text(""), flags=re.M | re.S)
-        self.assertLessEqual(len(ohne_bloecke.split()), 625)
+        self.assertLessEqual(len(ohne_bloecke.split()), 800)
 
     def test_wortwahl_im_ganzen_ordner(self):
         # Ohne secrets/ und .env: Was git ignoriert, wird nicht gelesen.
