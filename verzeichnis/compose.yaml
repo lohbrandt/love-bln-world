@@ -141,6 +141,29 @@ services:
       retries: 5
       start_period: 10s
 
+  # Läuft nur auf Abruf, meldet und endet: docker compose run --rm --build pruefer
+  # Wartet absichtlich auf keinen anderen Dienst: `run` würde ausgefallene Zeugen sonst neu starten.
+  pruefer:
+    <<: *absicherung
+    image: verzeichnis-prototyp/pruefer
+    build:
+      context: pruefer
+      additional_contexts:
+        api: api
+      args:
+        NUTZER: "${VERZEICHNIS_UID}:${VERZEICHNIS_GID}"
+    profiles: [pruefer]
+    restart: "no"
+    init: true
+    user: "${VERZEICHNIS_UID}:${VERZEICHNIS_GID}"
+    read_only: true
+    networks: [intern]
+    environment:
+      LOG_ADRESSE: "http://log:2024"
+    configs:
+      - source: zeugen-regel
+        target: /etc/verzeichnis/zeugen-regel
+
 networks:
   intern:
     internal: true

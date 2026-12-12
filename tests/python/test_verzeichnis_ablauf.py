@@ -199,6 +199,17 @@ class Aufbau(unittest.TestCase):
         return cls.befehl("docker", "compose", "-p", PROJEKT, "-f", str(ORDNER / "compose.yaml"), *teile)
 
     @classmethod
+    def pruefer(cls, *schalter) -> tuple:
+        """Startet den Prüfer; gibt Endstand und Meldungen zurück (ein Endstand über 0 ist hier kein Fehler)."""
+        fertig = subprocess.run(
+            ["docker", "compose", "-p", PROJEKT, "-f", str(ORDNER / "compose.yaml"), "run", "--rm", "-T", *schalter,
+             "pruefer"], env=cls.umgebung, capture_output=True, text=True, timeout=120)
+        try:
+            return fertig.returncode, [json.loads(z) for z in fertig.stdout.splitlines()]
+        except ValueError:
+            raise AssertionError(f"{fertig.returncode}\n{fertig.stdout}\n{fertig.stderr}") from None
+
+    @classmethod
     def in_schnittstelle(cls, ausdruck: str, *argumente) -> str:
         """Log und Zeugen sind vom Rechner aus nicht erreichbar; gefragt wird aus dem Container der Schnittstelle."""
         skript = ("import sys; from datetime import date; from tessera_ablage import TesseraAblage; "
@@ -249,10 +260,10 @@ class Aufbau(unittest.TestCase):
             verbindung.close()
 
     @classmethod
-    def poste(cls, art, fisch):
+    def poste(cls, art, fisch, **kopf):
         koerper = json.dumps({"fisch": fisch, "tag": cls.heute()}).encode()
         return cls.anfrage("POST", "/eintrag/" + art, koerper,
-                           {"X-Club": "club-a", "X-Signatur": clubs.signiere(cls.geheimnis, koerper)})
+                           {"X-Club": "club-a", "X-Signatur": clubs.signiere(cls.geheimnis, koerper), **kopf})
 
     @staticmethod
     def warte(bedingung, meldung, sekunden=WARTEN):
@@ -276,7 +287,7 @@ class Aufbau(unittest.TestCase):
 
 @unittest.skipIf(KEIN_ABLAUF, KEIN_ABLAUF)
 class AblaufTests(Aufbau):
-    FISCHE = [f"{n:064x}" for n in range(1, 6)]
+    FISCHE = [f"{n:064x}" for n in range(1, 7)]
 
     @classmethod
     def setUpClass(cls):
@@ -322,6 +333,39 @@ class AblaufTests(Aufbau):
         self.assertEqual(status, 201)
         neu = self.warte_auf_pruefpunkt(antwort["index"] + 1)
         self.assertEqual(gegenzeichnungen(neu), {"zeuge-a", "zeuge-b"})
+
+    def test_pruefer_meldet_nachgereichtes_doppel(self):
+        self.compose("build", "pruefer")
+        fisch = self.FISCHE[5]
+        self.assertEqual(self.poste("schwimmt", fisch)[0], 201)
+        stand = len(self.eintraege())
+        self.warte_auf_pruefpunkt(stand)
+        self.assertEqual(self.pruefer(), (0, [{"geprueft": stand, "doppel": 0, "gegengezeichnet": True,
+                                               "pruefpunkt_groesse": stand, "nach_pruefpunkt": 0}]))
+
+        # Ein Zeuge fehlt: Das Doppel wird trotzdem gemeldet, 2 von 3 reichen.
+        self.addCleanup(self.alle_zeugen_zurueck)
+        self.compose("stop", "zeuge-c")
+        self.assertEqual(self.poste("schwimmt", fisch, **{"X-Nachgereicht": "1"}), (201, {"index": stand}))
+        self.warte_auf_pruefpunkt(stand + 1)
+        doppel = {"fisch": fisch, "tag": self.heute(), "index": stand}
+        summe = {"geprueft": stand + 1, "doppel": 1, "gegengezeichnet": True, "pruefpunkt_groesse": stand + 1,
+                 "nach_pruefpunkt": 0}
+        self.assertEqual(self.pruefer(), (1, [doppel, summe]))
+        self.assertNotIn("zeuge-c", self.compose("ps", "--services", "--status", "running").split())
+
+        # Gegenprobe: Verlangt die Regel 3 von 3, reicht derselbe Prüfpunkt nicht.
+        regel = (self.ordner / "secrets" / "oeffentlich" / "zeugen-regel").read_text(encoding="utf-8")
+        self.assertIn("group zeugen 2 ", regel)
+        streng = self.ordner / "strenge-regel"
+        streng.write_text(regel.replace("group zeugen 2 ", "group zeugen 3 "), encoding="utf-8")
+        self.assertEqual(self.pruefer("-v", f"{streng}:/tmp/regel:ro", "-e", "ZEUGEN_REGEL=/tmp/regel"),
+                         (1, [doppel, {**summe, "gegengezeichnet": False}]))
+
+        # Ohne Log keine Aussage.
+        self.addCleanup(self.compose, "start", "--wait", "log")
+        self.compose("stop", "log")
+        self.assertEqual(self.pruefer(), (2, [{"fehler": "log nicht lesbar"}]))
 
     def test_zwei_zeugen_aus_kein_neuer_pruefpunkt(self):
         fisch = self.FISCHE[3]

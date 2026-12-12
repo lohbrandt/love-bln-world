@@ -9,7 +9,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 ORDNER = REPO / "verzeichnis"
 GO_DIENSTE = {"log", "zeuge-a", "zeuge-b", "zeuge-c"}
-DIENSTE = GO_DIENSTE | {"verzeichnis-api"}
+EINMALIG = {"pruefer"}  # läuft auf Abruf, meldet und endet
+DIENSTE = GO_DIENSTE | {"verzeichnis-api"} | EINMALIG
 
 
 def ohne_kommentare(text: str) -> str:
@@ -69,7 +70,7 @@ class ComposeTests(unittest.TestCase):
                     self.assertNotRegex(zeile, verdacht, str(datei))
 
     def test_images_gepinnt(self):
-        self.assertGreaterEqual({d.parent.name for d in dockerfiles()}, {"api", "log", "zeuge"})
+        self.assertGreaterEqual({d.parent.name for d in dockerfiles()}, {"api", "log", "pruefer", "zeuge"})
         for datei in dockerfiles():
             text = ohne_kommentare(datei.read_text(encoding="utf-8"))
             stufen = set(re.findall(r"(?mi)^FROM\s+\S+\s+AS\s+(\S+)", text))
@@ -95,14 +96,35 @@ class ComposeTests(unittest.TestCase):
     def test_gesundheit_und_reihenfolge(self):
         alle = dienste()
         for name, block in alle.items():
-            self.assertRegex(block, r"(?m)^    healthcheck:", name)
+            if name not in EINMALIG:
+                self.assertRegex(block, r"(?m)^    healthcheck:", name)
         self.assertEqual(abschnitt(alle["log"], "depends_on", 4).count("condition: service_healthy"), 3)
         self.assertIn("condition: service_healthy", abschnitt(alle["verzeichnis-api"], "depends_on", 4))
 
     def test_log_und_zeugen_nur_intern(self):
         self.assertIn("internal: true", abschnitt(abschnitt(compose(), "networks", 0), "intern", 2))
-        for name in GO_DIENSTE:
+        for name in GO_DIENSTE | EINMALIG:
             self.assertRegex(dienste()[name], r"(?m)^    networks: \[intern\]$", name)
+
+    def test_pruefer_nur_auf_abruf_und_ohne_geheimnisse(self):
+        block = dienste()["pruefer"]
+        self.assertRegex(block, r"(?m)^    <<: \*absicherung$")
+        self.assertRegex(block, r"(?m)^    profiles: \[pruefer\]$")
+        self.assertRegex(block, r'(?m)^    restart: "no"$')
+        for verboten in ("secrets", "volumes", "ports"):
+            self.assertNotRegex(block, rf"(?m)^    {verboten}:", verboten)
+        self.assertEqual(re.findall(r"source: (\S+)", abschnitt(block, "configs", 4)), ["zeugen-regel"])
+        # Sonst startet `docker compose run pruefer` ausgefallene Dienste neu, statt den Ausfall zu melden.
+        self.assertNotIn("depends_on", block)
+        # secrets/ liegt in verzeichnis/ und darf nie in einen Bau geraten.
+        self.assertEqual(re.findall(r"(?m)^ *(?:context|api): (\S+)$", block), ["pruefer", "api"])
+
+    def test_pruefer_baut_aus_derselben_quelle_wie_das_log(self):
+        def quelle(ordner):
+            text = (ORDNER / ordner / "Dockerfile").read_text(encoding="utf-8")
+            return re.findall(r"(?m)^(?:FROM golang|ADD ).*$", text)
+        self.assertEqual(len(quelle("log")), 2)
+        self.assertEqual(quelle("pruefer"), quelle("log"))
 
     def test_secrets_ignoriert(self):
         for pfad in ("verzeichnis/secrets/log", "verzeichnis/secrets/oeffentlich/logs.yaml", "verzeichnis/.env"):
