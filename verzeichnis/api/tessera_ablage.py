@@ -7,6 +7,8 @@ nimmt das Log weiter Einträge an, die erst ein späterer Prüfpunkt abdeckt.
 import urllib.error
 import urllib.request
 
+from ablage import StandVeraltet
+
 BUENDEL = 256
 # Das Log antwortet sonst nach gut 0,1 s; die Frist liegt weit darüber, damit ein Ergebnis selten unklar bleibt.
 FRIST = 15
@@ -39,12 +41,19 @@ class TesseraAblage:
         # Ohne Proxy: Das Log liegt im internen Netz.
         self._netz = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
-    def _hole(self, pfad: str, koerper: bytes = None) -> bytes:
-        with self._netz.open(f"{self._basis}/{pfad}", data=koerper, timeout=FRIST) as antwort:
+    def _hole(self, pfad: str, koerper: bytes = None, kopf: dict = None) -> bytes:
+        anfrage = urllib.request.Request(f"{self._basis}/{pfad}", data=koerper, headers=kopf or {})
+        with self._netz.open(anfrage, timeout=FRIST) as antwort:
             return antwort.read()
 
-    def anhaengen(self, zeile: bytes) -> int:
-        return int(self._hole("add", zeile))
+    def anhaengen(self, zeile: bytes, erwartet: int = None) -> int:
+        kopf = {} if erwartet is None else {"X-Groesse": str(erwartet)}
+        try:
+            return int(self._hole("add", zeile, kopf))
+        except urllib.error.HTTPError as fehler:
+            if fehler.code == 412:
+                raise StandVeraltet from fehler
+            raise
 
     def alle(self) -> list[bytes]:
         """Alle Einträge des Logs, auch gleiche und auch solche, die noch kein Prüfpunkt abdeckt."""

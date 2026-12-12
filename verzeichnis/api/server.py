@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Callable
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ablage import Ablage, SpeicherAblage  # noqa: E402
+from ablage import Ablage, SpeicherAblage, StandVeraltet  # noqa: E402
 from clubs import ist_echt, lade_geheimnisse  # noqa: E402
 from regeln import Abgelehnt, Konfig, Zustand, pruefe, serialisiere  # noqa: E402
 from tessera_ablage import TesseraAblage  # noqa: E402
@@ -35,12 +35,35 @@ def baue_server(ablage: Ablage, geheimnisse: dict, konfig: Konfig, heute: Callab
                 adresse: tuple) -> ThreadingHTTPServer:
     sperre = threading.Lock()
 
-    def lies_zustand() -> Zustand:
-        return Zustand.aus_eintraegen([json.loads(z) for z in ablage.alle()], konfig)
+    zustand, groesse, unklar = None, 0, True
 
-    zustand = lies_zustand()
-    # Nach einem Fehler beim Anhängen ist offen, ob der Eintrag im Log steht: vor dem nächsten Schreiben neu lesen.
-    unklar = False
+    def lies_neu() -> None:
+        """Baut den Zustand aus allen Einträgen; `groesse` ist die Zahl der Einträge, auf denen er beruht."""
+        nonlocal zustand, groesse, unklar
+        zeilen = ablage.alle()
+        zustand, groesse, unklar = Zustand.aus_eintraegen([json.loads(z) for z in zeilen], konfig), len(zeilen), False
+
+    def haenge_an(eintrag: dict) -> int:
+        """Hängt nur an, wenn das Log noch so groß ist wie der Stand, gegen den geprüft wurde.
+
+        Nach einem Fehler ist offen, ob der Eintrag im Log steht, und er kann auch später noch ankommen. Dann wird vor
+        dem nächsten Schreiben neu gelesen; kommt er erst danach an, passt die Größe nicht mehr.
+        """
+        nonlocal groesse, unklar
+        unklar = True
+        try:
+            index = ablage.anhaengen(serialisiere(eintrag), groesse)
+        except StandVeraltet:
+            lies_neu()
+            raise
+        if index != groesse:
+            raise ValueError("Index passt nicht zum Stand")
+        zustand.anwenden(eintrag)
+        groesse += 1
+        unklar = False
+        return index
+
+    lies_neu()
 
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
@@ -80,7 +103,6 @@ def baue_server(ablage: Ablage, geheimnisse: dict, konfig: Konfig, heute: Callab
             return self.antworte(404, {"grund": "nicht gefunden"})
 
         def do_POST(self):
-            nonlocal zustand, unklar
             pfad = self.path.split("?", 1)[0]
             if not pfad.startswith("/eintrag/") or "/" in pfad[len("/eintrag/"):]:
                 return self.antworte(404, {"grund": "nicht gefunden"}, schliessen=True)
@@ -104,20 +126,17 @@ def baue_server(ablage: Ablage, geheimnisse: dict, konfig: Konfig, heute: Callab
             with sperre:
                 if unklar:
                     try:
-                        zustand = lies_zustand()
+                        lies_neu()
                     except Exception:
                         return self.antworte(503, {"grund": "ablage nicht erreichbar"})
-                    unklar = False
                 try:
                     eintrag = pruefe(zustand, art, daten, club, heute(), nachgereicht)
                 except Abgelehnt as fehler:
                     return self.antworte(409 if fehler.grund in KONFLIKTE else 400, {"grund": fehler.grund})
                 try:
-                    index = ablage.anhaengen(serialisiere(eintrag))
+                    index = haenge_an(eintrag)
                 except Exception:
-                    unklar = True
                     return self.antworte(503, {"grund": "ablage nicht erreichbar"})
-                zustand.anwenden(eintrag)
             return self.antworte(201, {"index": index})
 
     return ThreadingHTTPServer(adresse, Handler)

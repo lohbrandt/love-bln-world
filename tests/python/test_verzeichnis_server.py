@@ -21,7 +21,7 @@ A, B, C, D = ("a" * 64, "b" * 64, "c" * 64, "d" * 64)
 
 
 class KaputteAblage:
-    def anhaengen(self, zeile):
+    def anhaengen(self, zeile, erwartet=None):
         raise OSError("Platte voll")
 
     def alle(self):
@@ -38,8 +38,8 @@ class UnklareAblage(ablage.SpeicherAblage):
         self.lesen_gestoert = False
         self.gelesen = 0
 
-    def anhaengen(self, zeile):
-        index = super().anhaengen(zeile)
+    def anhaengen(self, zeile, erwartet=None):
+        index = super().anhaengen(zeile, erwartet)
         if self.unklar:
             raise TimeoutError("keine Antwort")
         return index
@@ -49,6 +49,40 @@ class UnklareAblage(ablage.SpeicherAblage):
         if self.lesen_gestoert:
             raise OSError("Log nicht erreichbar")
         return super().alle()
+
+
+class SpaeteAblage(ablage.SpeicherAblage):
+    """Der erste Eintrag bleibt unterwegs hängen und kommt erst an, nachdem die Schnittstelle neu gelesen hat."""
+
+    def __init__(self):
+        super().__init__()
+        self.haengt = False
+        self.unterwegs = None
+
+    def anhaengen(self, zeile, erwartet=None):
+        if self.haengt:
+            self.haengt, self.unterwegs = False, zeile
+            raise TimeoutError("keine Antwort")
+        return super().anhaengen(zeile, erwartet)
+
+    def alle(self):
+        zeilen = super().alle()
+        if self.unterwegs:
+            self._zeilen.append(self.unterwegs)
+            self.unterwegs = None
+        return zeilen
+
+
+class VerschobeneAblage(ablage.SpeicherAblage):
+    """Nennt beim nächsten Anhängen einen anderen Index als erwartet: Vor dem Eintrag steht schon ein fremder."""
+
+    fremd = None
+
+    def anhaengen(self, zeile, erwartet=None):
+        if self.fremd:
+            self._zeilen.append(self.fremd)
+            self.fremd = None
+        return super().anhaengen(zeile)
 
 
 class ServerTests(unittest.TestCase):
@@ -209,6 +243,37 @@ class ServerTests(unittest.TestCase):
         gelesen = self.ablage.gelesen
         self.assertEqual(self.poste("schwimmt", {"fisch": B, "tag": "2026-12-12"}), (201, {"index": 3}))
         self.assertEqual(self.ablage.gelesen, gelesen)  # Stand ist wieder klar, kein erneutes Lesen
+
+    def test_spaet_angekommener_eintrag_ergibt_kein_doppel(self):
+        self.ablage = SpaeteAblage()
+        self.vorbereiten()
+        checkin = {"fisch": A, "tag": "2026-12-12"}
+        self.ablage.haengt = True
+        self.assertEqual(self.poste("schwimmt", checkin)[0], 503)
+        # Beim Neulesen fehlt der Eintrag noch, beim Anhängen steht er schon da.
+        self.assertEqual(self.poste("schwimmt", checkin), (503, {"grund": "ablage nicht erreichbar"}))
+        self.assertTrue(self.anfrage("GET", "/fisch/" + A)[1]["schwimmt"])  # sofort neu gelesen
+        self.assertEqual(self.poste("schwimmt", checkin), (409, {"grund": "schwimmt schon"}))
+        self.assertEqual(len(self.ablage._zeilen), 3)
+        self.assertEqual(self.poste("schwimmt", {"fisch": B, "tag": "2026-12-12"}), (201, {"index": 3}))
+
+    def test_spaete_sperre_gilt(self):
+        self.ablage = SpaeteAblage()
+        self.vorbereiten()
+        self.ablage.haengt = True
+        self.assertEqual(self.poste("vertrauen_entzogen", {"fisch": A, "tag": "2026-12-12"})[0], 503)
+        checkin = {"fisch": A, "tag": "2026-12-12"}
+        self.assertEqual(self.poste("schwimmt", checkin)[0], 503)
+        self.assertEqual(self.poste("schwimmt", checkin), (409, {"grund": "gesperrt"}))
+
+    def test_anderer_index_macht_den_stand_unklar(self):
+        self.ablage = VerschobeneAblage()
+        self.vorbereiten()
+        self.ablage.fremd = regeln.serialisiere({"art": "schwimmt", "fisch": B, "tag": "2026-12-12"})
+        self.assertEqual(self.poste("schwimmt", {"fisch": A, "tag": "2026-12-12"})[0], 503)
+        for fisch in (A, B):
+            self.assertEqual(self.poste("schwimmt", {"fisch": fisch, "tag": "2026-12-12"}),
+                             (409, {"grund": "schwimmt schon"}))
 
     def test_ablage_nach_umgebung(self):
         self.assertIsInstance(server.waehle_ablage({"ABLAGE": "speicher"}), ablage.SpeicherAblage)

@@ -1,6 +1,7 @@
 // verzeichnis-log: kleines Programm um die Bibliothek Tessera (POSIX-Ablage).
 //
 //	POST /add        Körper = ein Eintrag, Antwort = Index als Zahl (erst, wenn er dauerhaft im Log steht)
+//	                 Mit Kopfzeile X-Groesse: N nur, wenn das Log genau N Einträge hat, sonst 412
 //	GET  /checkpoint letzter veröffentlichter Prüfpunkt, gegengezeichnet nach der Zeugen-Regel
 //	GET  /tile/...   Kacheln und Eintragsbündel nach C2SP tlog-tiles
 //	GET  /groesse    Zahl der Einträge im Log, auch solcher, die noch kein Prüfpunkt abdeckt
@@ -20,6 +21,8 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"strconv"
+	"sync"
 	"syscall"
 	"time"
 
@@ -92,7 +95,7 @@ func start() error {
 	}
 
 	wege := http.NewServeMux()
-	wege.HandleFunc("POST /add", anhaengen(log))
+	wege.HandleFunc("POST /add", anhaengen(log, leser))
 	dateien := http.FileServer(http.Dir(*ablage))
 	wege.Handle("GET /checkpoint", dateien)
 	wege.Handle("GET /tile/", dateien)
@@ -112,7 +115,11 @@ func start() error {
 	return errors.Join(server.Shutdown(frist), beende(frist))
 }
 
-func anhaengen(log *tessera.Appender) http.HandlerFunc {
+// anhaengen nimmt immer nur einen Eintrag zur gleichen Zeit an: Größe prüfen, anhängen und auf das Ergebnis warten
+// gehören zusammen. Das läuft auch zu Ende, wenn die Gegenseite nicht mehr wartet; sonst könnte ein Eintrag noch
+// nach der nächsten Prüfung ankommen.
+func anhaengen(log *tessera.Appender, leser tessera.LogReader) http.HandlerFunc {
+	var einzeln sync.Mutex
 	return func(w http.ResponseWriter, r *http.Request) {
 		eintrag, err := io.ReadAll(http.MaxBytesReader(w, r.Body, maxEintrag))
 		var zuGross *http.MaxBytesError
@@ -124,7 +131,27 @@ func anhaengen(log *tessera.Appender) http.HandlerFunc {
 			http.Error(w, "eintrag fehlt", http.StatusBadRequest)
 			return
 		}
-		index, err := log.Add(r.Context(), tessera.NewEntry(eintrag))()
+		ctx := context.WithoutCancel(r.Context())
+		einzeln.Lock()
+		defer einzeln.Unlock()
+		if erwartet := r.Header.Get("X-Groesse"); erwartet != "" {
+			soll, err := strconv.ParseUint(erwartet, 10, 64)
+			if err != nil {
+				http.Error(w, "x-groesse ungueltig", http.StatusBadRequest)
+				return
+			}
+			ist, err := leser.IntegratedSize(ctx)
+			if err != nil {
+				slog.Error("Größe nicht lesbar", slog.Any("fehler", err))
+				http.Error(w, "groesse nicht lesbar", http.StatusServiceUnavailable)
+				return
+			}
+			if ist != soll {
+				http.Error(w, "andere groesse", http.StatusPreconditionFailed)
+				return
+			}
+		}
+		index, err := log.Add(ctx, tessera.NewEntry(eintrag))()
 		if err != nil {
 			slog.Error("Anhängen fehlgeschlagen", slog.Any("fehler", err))
 			http.Error(w, "nicht angehaengt", http.StatusServiceUnavailable)

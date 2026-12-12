@@ -24,6 +24,7 @@ ORDNER = Path(__file__).resolve().parents[2] / "verzeichnis"
 sys.path.insert(0, str(ORDNER / "api"))
 import clubs  # noqa: E402
 import regeln  # noqa: E402
+from ablage import SpeicherAblage, StandVeraltet  # noqa: E402
 from tessera_ablage import TesseraAblage, buendel_pfad, lies_buendel  # noqa: E402
 
 PROJEKT = "verzeichnis-test"
@@ -55,7 +56,8 @@ class NachgebautesLog:
                 self.antworte(*log.antworten.get(self.path, (404, b"fehlt")))
 
             def do_POST(self):
-                log.angehaengt.append((self.path, self.rfile.read(int(self.headers["Content-Length"]))))
+                koerper = self.rfile.read(int(self.headers["Content-Length"]))
+                log.angehaengt.append((self.path, koerper, self.headers.get("X-Groesse")))
                 self.antworte(*log.antworten.get(self.path, (404, b"fehlt")))
 
         self.httpd = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
@@ -122,12 +124,24 @@ class TesseraAblageTests(unittest.TestCase):
     def test_anhaengen_und_pruefpunkt(self):
         self.log.antworten = {"/add": (200, b"41"), "/checkpoint": (200, "name\n42\n— zeuge".encode())}
         self.assertEqual(self.ablage.anhaengen(b"zeile"), 41)
-        self.assertEqual(self.log.angehaengt, [("/add", b"zeile")])
+        self.assertEqual(self.log.angehaengt, [("/add", b"zeile", None)])
+        self.assertEqual(self.ablage.anhaengen(b"zeile", 41), 41)
+        self.assertEqual(self.log.angehaengt[-1], ("/add", b"zeile", "41"))
         self.assertEqual(self.ablage.pruefpunkt(), "name\n42\n— zeuge")
         for antwort in ((503, b"nicht angehaengt"), (200, b"kein index")):
             self.log.antworten = {"/add": antwort}
             with self.subTest(antwort), self.assertRaises((OSError, ValueError)):
                 self.ablage.anhaengen(b"zeile")
+
+    def test_anhaengen_nur_bei_erwarteter_groesse(self):
+        self.log.antworten = {"/add": (412, b"andere groesse")}
+        with self.assertRaises(StandVeraltet):
+            self.ablage.anhaengen(b"zeile", 0)
+        speicher = SpeicherAblage()
+        self.assertEqual(speicher.anhaengen(b"zeile", 0), 0)
+        with self.assertRaises(StandVeraltet):
+            speicher.anhaengen(b"zeile", 0)
+        self.assertEqual(speicher.alle(), [b"zeile"])
 
 
 def warum_kein_ablauf() -> str:
@@ -190,6 +204,13 @@ class Aufbau(unittest.TestCase):
         skript = ("import sys; from datetime import date; from tessera_ablage import TesseraAblage; "
                   f"log = TesseraAblage('http://log:2024'); print({ausdruck}, end='')")
         return cls.compose("exec", "-T", "verzeichnis-api", "python3", "-B", "-c", skript, *argumente)
+
+    @classmethod
+    def status_beim_anhaengen(cls, zeile: str, groesse) -> int:
+        skript = ("import http.client, sys; v = http.client.HTTPConnection('log', 2024, timeout=10); "
+                  "v.request('POST', '/add', sys.argv[1].encode(), {'X-Groesse': sys.argv[2]}); "
+                  "print(v.getresponse().status)")
+        return int(cls.compose("exec", "-T", "verzeichnis-api", "python3", "-c", skript, zeile, str(groesse)))
 
     @classmethod
     def pruefpunkt(cls) -> str:
@@ -255,7 +276,7 @@ class Aufbau(unittest.TestCase):
 
 @unittest.skipIf(KEIN_ABLAUF, KEIN_ABLAUF)
 class AblaufTests(Aufbau):
-    FISCHE = [f"{n:064x}" for n in range(1, 5)]
+    FISCHE = [f"{n:064x}" for n in range(1, 6)]
 
     @classmethod
     def setUpClass(cls):
@@ -281,6 +302,18 @@ class AblaufTests(Aufbau):
             self.assertEqual(self.poste(art, fisch)[0], 201, art)
         self.assertEqual([e["art"] for e in self.eintraege() if e["fisch"] == fisch],
                          ["geboren", "schwimmt", "an_land", "schwimmt"])
+
+    def test_log_lehnt_andere_groesse_ab(self):
+        fisch = self.FISCHE[4]
+        zeile = regeln.serialisiere({"art": "schwimmt", "fisch": fisch, "tag": self.heute()}).decode()
+        stand = len(self.eintraege())
+        for groesse, status in ((stand - 1, 412), (stand + 1, 412), ("viele", 400), (stand, 200)):
+            self.assertEqual(self.status_beim_anhaengen(zeile, groesse), status, groesse)
+        self.assertEqual(len(self.eintraege()), stand + 1)
+        # Die Schnittstelle kennt den Eintrag nicht, der an ihr vorbei kam: erst 503, dann nach neuem Stand ein Doppel.
+        self.assertEqual(self.poste("schwimmt", fisch), (503, {"grund": "ablage nicht erreichbar"}))
+        self.assertEqual(self.poste("schwimmt", fisch), (409, {"grund": "schwimmt schon"}))
+        self.assertEqual(len(self.eintraege()), stand + 1)
 
     def test_ein_zeuge_aus_es_geht_weiter(self):
         self.addCleanup(self.alle_zeugen_zurueck)
