@@ -71,14 +71,48 @@ class RegelnTests(unittest.TestCase):
         self.assertEqual(e, {"art": "vertrauen_entzogen", "fisch": H(1), "tag": TAG})
         z.anwenden(e)
         self.assertEqual(z.fisch(H(1), T)["gesperrt_bis"], "2027-12-12")
+        for heute in (date(2027, 11, 30), date(2027, 12, 11)):
+            with self.assertRaises(Abgelehnt) as c:
+                pruefe(z, "schwimmt", {"fisch": H(1), "tag": heute.isoformat()}, club="c", heute=heute)
+            self.assertEqual(c.exception.grund, "gesperrt")
+        # am Tag 2027-12-12 endet die Sperre
+        self.assertEqual(z.fisch(H(1), date(2027, 12, 11))["gesperrt_bis"], "2027-12-12")
+        self.assertIsNone(z.fisch(H(1), date(2027, 12, 12))["gesperrt_bis"])
+
+    def test_zweite_sperre_mit_frueherem_tag_verkuerzt_nicht(self):
+        z = self.zustand(geboren(H(1), tag="2026-06-01"))
+        z.anwenden(entzogen(H(1), "2026-12-12"))
+        z.anwenden(entzogen(H(1), "2026-07-01"))
+        self.assertEqual(z.fisch(H(1), T)["gesperrt_bis"], "2027-12-12")
+
+    def test_rueckdatiert_online_abgewiesen(self):
+        z = self.zustand(geboren(H(1), tag="2026-01-01"))
+        heute = date(2027, 6, 1)
+        for art in ("schwimmt", "an_land", "vertrauen_entzogen"):
+            with self.assertRaises(Abgelehnt, msg=art):
+                pruefe(z, art, {"fisch": H(1), "tag": "2026-06-01"}, club="c", heute=heute)
+
+    def test_nachgereicht_rueckdatiert_innerhalb_lebensdauer_angenommen(self):
+        z = self.zustand(geboren(H(1), tag="2026-01-01"))
+        e = pruefe(z, "schwimmt", {"fisch": H(1), "tag": "2026-06-01"}, club="c",
+                   heute=date(2027, 6, 1), nachgereicht=True)
+        self.assertEqual(e["tag"], "2026-06-01")
+        with self.assertRaises(Abgelehnt):  # nach eigenem Tag abgelaufen
+            pruefe(z, "schwimmt", {"fisch": H(1), "tag": "2027-02-01"}, club="c",
+                   heute=date(2027, 6, 1), nachgereicht=True)
+
+    def test_tag_vor_geburt_abgewiesen(self):
+        z = self.zustand(geboren(H(1), tag="2026-06-01"), geboren(H(2), tag="2026-06-01"),
+                         schwimmt(H(1), "2026-06-02"), schwimmt(H(2), "2026-06-02"))
         with self.assertRaises(Abgelehnt):
-            pruefe(z, "schwimmt", {"fisch": H(1), "tag": "2027-11-30"}, club="c", heute=date(2027, 11, 30))
+            pruefe(z, "schwimmt", {"fisch": H(1), "tag": "2026-05-31"}, club="c", heute=T, nachgereicht=True)
         with self.assertRaises(Abgelehnt):
-            pruefe(z, "schwimmt", {"fisch": H(1), "tag": "2027-12-11"}, club="c", heute=date(2027, 12, 11))
-        # 2027-12-12 liegt nach einem Jahr Sperre, aber der Fisch ist da schon über ein Jahr alt
-        z2 = self.zustand(geboren(H(2), tag="2027-06-01"))
-        z2.anwenden(entzogen(H(2), "2026-12-12"))  # Sperre aus anderem Zeitraum, nur Sperrgrenze prüfen
-        pruefe(z2, "schwimmt", {"fisch": H(2), "tag": "2027-12-12"}, club="c", heute=date(2027, 12, 12))
+            pruefe(z, "geboren", {"fisch": H(3), "eltern": [H(1), H(2)], "land": "DE", "tag": "2026-05-31"},
+                   club="c", heute=T, nachgereicht=True)
+
+    def test_konfig_ohne_laender_klare_fehlermeldung(self):
+        with self.assertRaises(ValueError):
+            Konfig(gesamtgrenze=10, laender=())
 
     def test_lebensdauer_ein_jahr(self):
         z = self.zustand(geboren(H(1), tag="2026-01-01"))

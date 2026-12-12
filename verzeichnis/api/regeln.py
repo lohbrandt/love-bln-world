@@ -30,6 +30,10 @@ class Konfig:
     gesamtgrenze: int
     laender: tuple
 
+    def __post_init__(self):
+        if not self.laender:
+            raise ValueError("Konfiguration ohne Länder")
+
 
 def ein_jahr_spaeter(tag: date) -> date:
     """Gleicher Tag im Folgejahr (29.02. wird 28.02.)."""
@@ -77,7 +81,9 @@ class Zustand:
             daten["schwimmt"] = False
         elif art == "vertrauen_entzogen":
             daten["schwimmt"] = False
-            daten["gesperrt_bis"] = ein_jahr_spaeter(tag)
+            neu = ein_jahr_spaeter(tag)
+            alt = daten["gesperrt_bis"]
+            daten["gesperrt_bis"] = neu if alt is None else max(alt, neu)
 
     def kontingent(self, land: str) -> dict:
         grenze = self.konfig.gesamtgrenze // len(self.konfig.laender)
@@ -113,6 +119,11 @@ def _tag(wert, heute: date) -> date:
     return tag
 
 
+def _nicht_vor_geburt(daten: dict, tag: date) -> None:
+    if tag < daten["geboren_am"]:
+        raise Abgelehnt("tag vor der Geburt")
+
+
 def _bekannt(zustand: Zustand, fisch: str) -> dict:
     daten = zustand.fische.get(fisch)
     if daten is None:
@@ -136,6 +147,8 @@ def pruefe(zustand: Zustand, art: str, daten: dict, club: str, heute: date, nach
         raise Abgelehnt("felder")
     fisch = _hash(daten["fisch"])
     tag = _tag(daten["tag"], heute)
+    if tag != heute and not nachgereicht:
+        raise Abgelehnt("tag nicht heute")
     eintrag = {"art": art, "fisch": fisch, "tag": tag.isoformat()}
 
     if art == "geboren":
@@ -154,6 +167,7 @@ def pruefe(zustand: Zustand, art: str, daten: dict, club: str, heute: date, nach
             raise Abgelehnt("fisch schon da")
         for e in eltern:
             d = _bekannt(zustand, e)
+            _nicht_vor_geburt(d, tag)
             if not d["schwimmt"]:
                 raise Abgelehnt("eltern schwimmen nicht")
             _darf_einchecken(d, tag)
@@ -163,6 +177,7 @@ def pruefe(zustand: Zustand, art: str, daten: dict, club: str, heute: date, nach
         eintrag.update({"eltern": eltern, "club": club, "land": land})
     else:
         d = _bekannt(zustand, fisch)
+        _nicht_vor_geburt(d, tag)
         if art == "schwimmt":
             _darf_einchecken(d, tag)
             if d["schwimmt"] and not nachgereicht:
