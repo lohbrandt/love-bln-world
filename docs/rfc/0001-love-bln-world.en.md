@@ -43,7 +43,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be interpreted a
 
 ### 3.2 Reproduction, blockchain and distribution
 
-- Reproduction MUST be recorded on a blockchain. For Berlin, it is managed by the Clubcommission Berlin with the support of the Chaos Computer Club.
+- Reproduction MUST be recorded in a shared, signed directory, such as a blockchain; the Chaos Computer Club decides its form. For Berlin, it is managed by the Clubcommission Berlin with the support of the Chaos Computer Club.
 - Only participating clubs MAY reproduce fish, and only fish of this framework.
 - The total number of fish MUST be limited. The limit is set by the Chaos Computer Club.
 - Fish MUST be distributed evenly across all countries of the world, with equal rights for all.
@@ -77,8 +77,11 @@ Rule 10 SHOULD make visible in advance what defines an event, for example a part
 Today the people at a club's door act on what they believe the event, the club, the club commission and the city want. love-bln-world aims to build a general advance of trust: for clownfish who commit to rules 1–3. It is meant to give people who do not fit the expected picture a measure of objectivity.
 
 - The door MUST NOT be bypassed. It keeps the final say.
-- Trust MAY be lost. The clownfish MUST then earn it back, ask for it and request it again themselves.
-- Still open: how the advance of trust becomes visible at the door, who determines that it has been lost, and how it is regained. This has not been decided yet.
+- Trust is granted by the club, its door staff and its staff.
+- Fish are trust capital, not money. They MUST NOT be bought, sold or redeemed.
+- Trust MAY be lost. The club then marks the fish the person is currently carrying as "trust withdrawn" in the directory for 1 year. After that, the person MAY take part again and MUST earn the trust back, ask for it and request it again themselves.
+- The lock applies to the fish, not to the person. The directory MUST NOT know any persons. The lock can therefore be circumvented; this is accepted for the sake of anonymity.
+- Still open: how the advance of trust becomes visible at the door.
 
 ## 5. Partners and Roles
 

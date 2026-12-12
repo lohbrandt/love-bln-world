@@ -25,7 +25,7 @@ Set up the reef for a pilot night: a panorama of light signs in which fish dance
 ## Trust
 
 The reef shows the rulebook of love-bln-world: a **general advance of trust** for clownfish, meaning guests who commit to rules 1–3.
-The door keeps the final say. Trust can be lost and must then be earned back.
+The door keeps the final say. Whoever loses trust has their fish locked for one year. The phone is only a reader, not a carrier.
 
 ## What does not change
 

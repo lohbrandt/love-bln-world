@@ -22,7 +22,7 @@ Vérifiez nos hypothèses et construisez avec nous : sécurité, anonymisation,
 ## Confiance
 
 Le cœur est une **confiance accordée d'avance, générale** pour les poissons-clowns, c'est-à-dire les invités qui adhèrent aux règles 1 à 3.
-La porte garde le dernier mot. La confiance peut être perdue et doit alors être regagnée par le poisson-clown.
+La porte garde le dernier mot. Qui perd la confiance voit ses poissons bloqués pendant un an. Le blocage est attaché au poisson, pas à la personne, et peut donc être contourné. L'anonymat passe avant.
 Ouvert et expressément recherché : comment la rendre visible à la porte sans enregistrer les personnes.
 
 ## Ce que nous disons honnêtement

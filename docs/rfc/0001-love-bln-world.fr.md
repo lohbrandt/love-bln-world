@@ -43,7 +43,7 @@ Les mots-clés DOIT, NE DOIT PAS, DEVRAIT, NE DEVRAIT PAS et PEUT sont à interp
 
 ### 3.2 Reproduction, blockchain et répartition
 
-- La reproduction DOIT être consignée sur une blockchain. Pour Berlin, elle est gérée par la Clubcommission Berlin avec le soutien du Chaos Computer Club.
+- La reproduction DOIT être consignée dans un répertoire commun et signé, par exemple une blockchain ; la forme est décidée par le Chaos Computer Club. Pour Berlin, ce répertoire est géré par la Clubcommission Berlin avec le soutien du Chaos Computer Club.
 - Seuls les clubs participants PEUVENT faire se reproduire des poissons, et uniquement des poissons de ce cadre de référence.
 - Le nombre total de poissons DOIT être limité. La limite est fixée par le Chaos Computer Club.
 - Les poissons DOIVENT être répartis de manière égale entre tous les pays du monde, avec les mêmes droits pour tous.
@@ -77,8 +77,11 @@ La règle 10 DEVRAIT rendre visible à l'avance ce qui caractérise un événeme
 Aujourd'hui, les videurs à la porte d'un club appliquent ce qu'elles pensent être la position de l'événement, du club, de la commission des clubs et de la ville. love-bln-world veut construire une confiance accordée d'avance, générale : pour les poissons-clowns qui adhèrent aux règles 1 à 3. Elle doit apporter une part d'objectivité aux personnes qui ne correspondent pas à l'image attendue.
 
 - La porte NE DOIT PAS être contournée. Elle garde le dernier mot.
-- La confiance PEUT être perdue. Le poisson-clown DOIT alors la regagner, la solliciter et la redemander lui-même.
-- Reste ouvert : comment la confiance accordée d'avance devient visible à la porte, qui constate qu'elle est perdue et comment elle se regagne. Cela n'est pas encore défini.
+- La confiance est accordée par le club, les videurs et le personnel du club.
+- Les poissons sont un capital de confiance, pas de l'argent. Ils NE DOIVENT PAS être achetés, vendus ni encaissés.
+- La confiance PEUT être perdue. Le club marque alors les poissons que la personne porte à ce moment-là comme « confiance retirée » dans le répertoire, pour 1 an. Ensuite, elle PEUT de nouveau participer et DOIT regagner, solliciter et redemander elle-même la confiance.
+- Le blocage vise le poisson, pas la personne. Le répertoire NE DOIT PAS connaître les personnes. Le blocage peut donc être contourné ; cela est accepté au profit de l'anonymat.
+- Reste ouvert : comment la confiance accordée d'avance devient visible à la porte.
 
 ## 5. Partenaires et rôles
 

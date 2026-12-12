@@ -25,7 +25,7 @@ Como club, aceptad el breve reglamento de love-bln-world. Hoy valen las reglas 1
 Hoy, en la puerta, aplicáis lo que creéis que piensan el evento, el club, la Clubcommission y la ciudad.
 love-bln-world quiere construir una **confianza anticipada general**. Vale para los peces payaso. Así se llama a todas las personas invitadas que se comprometen con las reglas 1–3.
 Esta confianza da una oportunidad justa a las personas que no encajan en la imagen esperada.
-La confianza puede perderse. Entonces el pez payaso debe volver a ganarla por sí mismo.
+La confianza la otorgáis vosotros: el club, la puerta y el personal. Quien la pierde tiene sus peces bloqueados durante un año. El bloqueo afecta al pez, no a la persona.
 
 Todavía está abierto cómo se hace visible la confianza anticipada en la puerta. Para eso necesitamos vuestra experiencia en la puerta.
 

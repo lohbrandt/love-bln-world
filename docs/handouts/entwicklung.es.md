@@ -22,7 +22,7 @@ Revisad nuestras suposiciones y construid con nosotros: seguridad, anonimizació
 ## Confianza
 
 El núcleo es una **confianza anticipada general** para los peces payaso, es decir, las personas invitadas que se comprometen con las reglas 1–3.
-La puerta conserva la última palabra. La confianza puede perderse y entonces el pez payaso debe volver a ganarla.
+La puerta conserva la última palabra. Quien pierde la confianza tiene sus peces bloqueados durante un año. El bloqueo va ligado al pez, no a la persona, y por eso puede eludirse. El anonimato tiene prioridad.
 Abierto y buscado expresamente: cómo se hace visible esto en la puerta sin registrar a las personas.
 
 ## Lo que decimos con honestidad

@@ -43,7 +43,7 @@ Las palabras clave DEBE, NO DEBE, DEBERÍA, NO DEBERÍA y PUEDE (en plural, DEBE
 
 ### 3.2 Reproducción, cadena de bloques y distribución
 
-- La reproducción DEBE quedar registrada en una cadena de bloques (blockchain). Para Berlín la administra la Clubcommission Berlin con el apoyo del Chaos Computer Club.
+- La reproducción DEBE quedar anotada en un registro común y firmado, por ejemplo una cadena de bloques (blockchain); la forma la decide el Chaos Computer Club. Para Berlín lo administra la Clubcommission Berlin con el apoyo del Chaos Computer Club.
 - Solo los clubes participantes PUEDEN reproducir peces, y solo peces de este conjunto de reglas.
 - El número total de peces DEBE estar limitado. El límite lo fija el Chaos Computer Club.
 - Los peces DEBEN distribuirse equitativamente entre todos los países de la Tierra, con los mismos derechos para todos.
@@ -77,8 +77,11 @@ La regla 10 DEBERÍA hacer visible de antemano lo que caracteriza a un evento, p
 Hoy, los porteros de un club aplican lo que creen que piensan el evento, el club, la comisión de clubes y la ciudad. love-bln-world quiere construir una confianza anticipada general: para los peces payaso que se comprometen con las reglas 1–3. Debe dar un poco de objetividad a las personas que no encajan en la imagen esperada.
 
 - La puerta NO DEBE ser ignorada. Conserva la última palabra.
-- La confianza PUEDE perderse. Entonces el pez payaso DEBE volver a ganarla, pedirla y solicitarla por sí mismo.
-- Queda abierto cómo se hace visible la confianza anticipada en la puerta, quién determina que se ha perdido y cómo se recupera. Todavía no está definido.
+- La confianza la otorgan el club, los porteros y el personal del club.
+- Los peces son capital de confianza, no dinero. NO DEBEN comprarse, venderse ni canjearse.
+- La confianza PUEDE perderse. Entonces el club marca en el registro los peces que la persona lleva en ese momento como «confianza retirada» durante 1 año. Después PUEDE volver a participar y DEBE volver a ganarse la confianza, pedirla y solicitarla por sí misma.
+- El bloqueo afecta al pez, no a la persona. El registro NO DEBE conocer a las personas. Por eso el bloqueo puede eludirse; se acepta en favor del anonimato.
+- Queda abierto cómo se hace visible la confianza anticipada en la puerta.
 
 ## 5. Socios y funciones
 

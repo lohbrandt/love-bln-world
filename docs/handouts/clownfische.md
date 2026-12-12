@@ -24,7 +24,7 @@ Sei ein Clownfisch. Das heißt: Du lässt dich auf drei Regeln ein. 1. Es gibt W
 Heute entscheidet an der Tür oft der erste Eindruck.
 love-bln-world will einen **allgemeinen Vertrauensvorschuss** für alle Clownfische erarbeiten.
 Die Tür behält trotzdem das letzte Wort.
-Vertrauen kann verspielt werden. Dann musst du es selbst wieder erarbeiten, erbitten und anfragen.
+Vertrauen sprechen Club, Tür und Personal aus. Verspielst du es, sind deine Fische ein Jahr gesperrt. Danach kannst du wieder teilnehmen und es neu erarbeiten, erbitten und anfragen.
 
 Noch offen ist, wie das an der Tür sichtbar wird.
 

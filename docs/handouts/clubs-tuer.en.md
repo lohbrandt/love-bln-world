@@ -25,7 +25,7 @@ As a club, agree to the short rulebook of love-bln-world. Today rules 1–3 appl
 Today you act at the door on what you believe the event, the club, the Clubcommission and the city want.
 love-bln-world aims to build a **general advance of trust**. It applies to clownfish. That is what we call all guests who commit to rules 1–3.
 It gives people who do not fit the expected picture a fair chance.
-Trust can be lost. Then the clownfish must earn it back themselves.
+Trust is granted by you: club, door and staff. Whoever loses it has their fish locked for one year. The lock hits the fish, not the person.
 
 Still open: how the advance of trust becomes visible at the door. For that we need your experience at the door.
 

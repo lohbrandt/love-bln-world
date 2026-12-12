@@ -25,7 +25,7 @@ Installez le récif pour une soirée pilote : un panorama de signes lumineux o�
 ## Confiance
 
 Le récif montre le règlement de love-bln-world : une **confiance accordée d'avance, générale** pour les poissons-clowns, c'est-à-dire les invités qui adhèrent aux règles 1 à 3.
-La porte garde le dernier mot. La confiance peut être perdue et doit alors être regagnée.
+La porte garde le dernier mot. Qui perd la confiance voit ses poissons bloqués pendant un an. Le téléphone n'est qu'un lecteur, pas un support.
 
 ## Ce qui ne change pas
 

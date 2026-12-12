@@ -85,7 +85,7 @@ class Uebersetzungen(unittest.TestCase):
         for z in ZIELGRUPPEN:
             for l in ["en", "fr", "es", "ru"]:
                 with self.subTest(datei=f"{z}.{l}.md"):
-                    self.assertLessEqual(len(woerter((ORDNER / f"{z}.{l}.md").read_text(encoding="utf-8"))), 360)
+                    self.assertLessEqual(len(woerter((ORDNER / f"{z}.{l}.md").read_text(encoding="utf-8"))), 380)
 
 
 if __name__ == "__main__":

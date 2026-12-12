@@ -22,7 +22,7 @@ Prüft unsere Annahmen und baut mit: Sicherheit, Anonymisierung, Signaturen der 
 ## Vertrauen
 
 Kern ist ein **allgemeiner Vertrauensvorschuss** für Clownfische, also Gäste, die sich auf die Regeln 1–3 einlassen.
-Die Tür behält das letzte Wort. Vertrauen kann verspielt werden und muss dann vom Clownfisch wieder erarbeitet werden.
+Die Tür behält das letzte Wort. Wer Vertrauen verspielt, dessen Fische sind ein Jahr gesperrt. Die Sperre hängt am Fisch, nicht an der Person, und ist darum umgehbar. Anonymität geht vor.
 Offen und ausdrücklich gesucht: wie das an der Tür sichtbar wird, ohne Menschen zu erfassen.
 
 ## Was wir ehrlich sagen

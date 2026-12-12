@@ -22,7 +22,7 @@ Test our assumptions and build with us: security, anonymisation, signatures of t
 ## Trust
 
 At the core is a **general advance of trust** for clownfish, meaning guests who commit to rules 1–3.
-The door keeps the final say. Trust can be lost and must then be earned back by the clownfish.
+The door keeps the final say. Whoever loses trust has their fish locked for one year. The lock is tied to the fish, not to the person, and can therefore be circumvented. Anonymity comes first.
 Open and explicitly wanted: how this becomes visible at the door without recording people.
 
 ## What we say honestly

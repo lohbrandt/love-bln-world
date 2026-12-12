@@ -39,7 +39,7 @@ Non-goals:
 1. **One data format for both carriers.** Each fish gets a short form of 48 bytes (identifier, name, genome, age) and the signature of the club that issued it (64 bytes). Two fish thus fit on each of the proposed chips. On the stick it lies next to today's JSON file, on the chip in an NDEF record. Details: [Carrier and Data Format](0002/traeger.en.md).
 2. **The fish itself is on the carrier, not just a reference.** This way Zuhause works offline, and nobody has to ask a server who is looking at which fish.
 3. **Chip for the pilot: NTAG 424 DNA**, with MIFARE DESFire EV3 as an alternative. Both support AES keys and a random identifier (Random ID). Simple chips such as NTAG 215/216 are sufficient for tests.
-4. **Reading at home:** an Android phone directly in the Zuhause page (Web NFC in the Chrome browser); a computer with a USB reader via a small helper program that maps the chip to a folder, so that the app stays unchanged. iPhone needs its own app (Core NFC) and comes later.
+4. **Reading at home:** an Android phone directly in the Zuhause page (Web NFC in the Chrome browser); a computer with a USB reader via a small helper program that maps the chip to a folder, so that the app stays unchanged. iPhone needs its own app (Core NFC) and comes later. The phone is only a reader, not a carrier: fish are never stored on the phone and never in a wallet.
 5. **Handover in the club:** a reader at the Kescher. Place the chip on it, the fish moves into the aquarium and the slot on the chip is cleared; on leaving, the reverse. The club releases a fish only once the write is verified to have succeeded.
 6. **Forgery protection by signature, copy protection by the club.** Details and limits: [Security and Privacy](0002/sicherheit.en.md).
 

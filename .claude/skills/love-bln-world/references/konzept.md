@@ -21,7 +21,7 @@ In jedem Text so:
 2. **Die Tür behält das letzte Wort.** Bouncer werden nicht übergangen und nicht kontrolliert.
 3. Vertrauen **kann verspielt werden**; dann muss der Clownfisch es selbst wieder erarbeiten, erbitten, anfragen.
 
-**Entschieden (Steffen, 12.12.2026), noch nicht im RFC und nicht in den Handouts:**
+**Entschieden (Steffen, 12.12.2026):**
 
 - **Vertrauenskapital:** Fische stehen für Vertrauen, nicht für Geld. Kein Preis, kein Kauf, kein Verkauf, keine
   Einlösung. Sagen: „Vertrauenskapital“. Nicht sagen: „Währung“, „Bank“, „Token“, „Coin“.
@@ -34,11 +34,14 @@ In jedem Text so:
 **Vorschlag, entscheidet der CCC (sofern er zustimmt):** statt einer Blockchain mit „Bank in jedem Club“ ein
 signiertes, nur fortschreibbares Verzeichnis mit wenigen Dauerbetreibern; Clubs bezeugen es nur und müssen nichts
 betreiben. Öffentlich nur Geburten, Zähler und Sperren, keine Spur eines Fischs über Clubs und Tage. Ist das
-Verzeichnis nicht erreichbar, darf der Club einchecken; Doppelte fallen nachträglich auf. RFC 0001, 3.2 sagt noch
-„Blockchain“.
+Verzeichnis nicht erreichbar, darf der Club einchecken; Doppelte fallen nachträglich auf. RFC 0001, 3.2 nennt seitdem
+„signiertes Verzeichnis, etwa eine Blockchain; die Form entscheidet der CCC“.
 
-**Offen, darum nie erfinden:** wie der Vorschuss an der Tür sichtbar wird; ob ein Fisch auch im Handy liegen darf
-(Wallet) oder das Handy nur liest. Schreiben: „noch offen“. Ebenso offen: die Regeln 4–9 und ob Stadt und
+- **Handy nur Lesegerät** (Steffen, 12.12.2026): Fische liegen nie im Handy und nie in einer Wallet.
+
+Seit 12.12.2026 stehen diese Entscheidungen in RFC 0001 (3.2, 4.1), RFC 0002 (3) und den Handouts.
+
+**Offen, darum nie erfinden:** wie der Vorschuss an der Tür sichtbar wird. Schreiben: „noch offen“. Ebenso offen: die Regeln 4–9 und ob Stadt und
 Clubcommission mitmachen (Status: `partner.md`); nie als beteiligt darstellen.
 
 ## Regelwerk

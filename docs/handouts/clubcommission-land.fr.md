@@ -25,8 +25,8 @@ Participez à l'élaboration des règles de votre niveau et soutenez le règleme
 Aujourd'hui, la porte applique ce qu'elle pense être la position de l'événement, du club, de la Commission des clubs et de la ville.
 love-bln-world veut construire une **confiance accordée d'avance, générale** pour les poissons-clowns. C'est ainsi que l'on appelle les invités qui adhèrent aux règles 1 à 3.
 Elle apporte une part d'objectivité aux personnes qui ne correspondent pas à l'image attendue.
-La porte garde le dernier mot. La confiance peut être perdue et doit alors être regagnée.
-La manière dont cela se passe en détail reste encore ouverte. Votre niveau peut contribuer à la définir.
+La porte garde le dernier mot. La confiance est accordée par le club, la porte et le personnel. Qui la perd voit ses poissons bloqués pendant un an.
+La manière dont la confiance accordée d'avance devient visible à la porte reste encore ouverte. Votre niveau peut contribuer à la définir.
 
 ## Ce qui ne change pas
 

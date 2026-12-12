@@ -24,7 +24,7 @@ Sé un pez payaso. Eso significa: te comprometes con tres reglas. 1. Hay agua. 2
 Hoy, en la puerta, a menudo decide la primera impresión.
 love-bln-world quiere construir una **confianza anticipada general** para todos los peces payaso.
 Aun así, la puerta conserva la última palabra.
-La confianza puede perderse. Entonces debes volver a ganarla, pedirla y solicitarla por ti mismo.
+La confianza la otorgan el club, la puerta y el personal. Si la pierdes, tus peces quedan bloqueados durante un año. Después puedes volver a participar y ganarla, pedirla y solicitarla de nuevo.
 
 Todavía está abierto cómo se hace visible esto en la puerta.
 

@@ -25,8 +25,8 @@ Gestalten Sie die Regeln Ihrer Ebene mit und tragen Sie das Regelwerk mit: das L
 Heute setzt die Tür um, was sie für die Haltung von Veranstaltung, Club, Clubcommission und Stadt hält.
 love-bln-world will einen **allgemeinen Vertrauensvorschuss** für Clownfische erarbeiten. So heißen Gäste, die sich auf die Regeln 1–3 einlassen.
 Er gibt Menschen, die nicht ins erwartete Bild passen, ein Stück Objektivität.
-Die Tür behält das letzte Wort. Vertrauen kann verspielt werden und muss dann wieder erarbeitet werden.
-Wie das im Einzelnen geschieht, ist noch offen. Ihre Ebene kann es mitgestalten.
+Die Tür behält das letzte Wort. Vertrauen sprechen Club, Tür und Personal aus. Wer es verspielt, dessen Fische sind ein Jahr gesperrt.
+Wie der Vorschuss an der Tür sichtbar wird, ist noch offen. Ihre Ebene kann es mitgestalten.
 
 ## Was sich nicht ändert
 

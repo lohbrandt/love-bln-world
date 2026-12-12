@@ -25,8 +25,8 @@ Please help shape the rules of your level and support the rulebook: the City of 
 Today the door acts on what it believes the event, the club, the Clubcommission and the city want.
 love-bln-world aims to build a **general advance of trust** for clownfish. That is what we call guests who commit to rules 1–3.
 It gives people who do not fit the expected picture a measure of objectivity.
-The door keeps the final say. Trust can be lost and must then be earned back.
-How this works in detail is still open. Your level can help shape it.
+The door keeps the final say. Trust is granted by the club, the door and the staff. Whoever loses it has their fish locked for one year.
+How the advance of trust becomes visible at the door is still open. Your level can help shape it.
 
 ## What does not change
 

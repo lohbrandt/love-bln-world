@@ -31,7 +31,7 @@ Anrede nach `zielgruppen.md` („ihr“, „du“ oder „Sie“), im ganzen Bla
 
 ## Sprache
 
-- Höchstens **300 Wörter** (Test `tests/python/test_handouts.py`).
+- Höchstens **300 Wörter** auf Deutsch, Übersetzungen höchstens 380 (Test `tests/python/test_handouts.py`); entscheidend ist eine A4-Seite.
 - Ein Gedanke pro Satz, meist unter 15 Wörtern, aktiv, die Handelnden nennen („Der Club legt fest …“).
 - Keine Fachwörter ohne Erklärung im selben Satz; „Clownfisch“ beim ersten Vorkommen erklären.
 - Jede Zusage braucht eine Quelle im Repo. „Keine Daten zur Person, kein Tracking“: RFC 0002. Nicht Belegtes

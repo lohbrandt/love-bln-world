@@ -24,7 +24,7 @@ Sois un poisson-clown. Cela veut dire : tu adhères à trois règles. 1. Il y a
 Aujourd'hui, à la porte, c'est souvent la première impression qui décide.
 love-bln-world veut construire une **confiance accordée d'avance, générale** pour tous les poissons-clowns.
 La porte garde malgré tout le dernier mot.
-La confiance peut être perdue. Tu dois alors la regagner, la solliciter et la redemander toi-même.
+La confiance est accordée par le club, la porte et le personnel. Si tu la perds, tes poissons sont bloqués pendant un an. Ensuite, tu peux de nouveau participer et la regagner, la solliciter et la redemander.
 
 Encore ouvert : comment cela devient visible à la porte.
 

@@ -25,7 +25,7 @@ Montad el arrecife para una noche piloto: un panorama de señales de luz en el q
 ## Confianza
 
 El arrecife muestra el reglamento de love-bln-world: una **confianza anticipada general** para los peces payaso, es decir, las personas invitadas que se comprometen con las reglas 1–3.
-La puerta conserva la última palabra. La confianza puede perderse y entonces hay que volver a ganarla.
+La puerta conserva la última palabra. Quien pierde la confianza tiene sus peces bloqueados durante un año. El teléfono es solo un lector, no un portador.
 
 ## Lo que no cambia
 

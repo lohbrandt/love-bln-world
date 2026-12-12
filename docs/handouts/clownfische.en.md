@@ -24,7 +24,7 @@ Be a clownfish. That means: you commit to three rules. 1. There is water. 2. We 
 Today the first impression often decides at the door.
 love-bln-world aims to build a **general advance of trust** for all clownfish.
 The door still keeps the final say.
-Trust can be lost. Then you must earn it back, ask for it and request it again yourself.
+Trust is granted by the club, the door and the staff. If you lose it, your fish are locked for one year. After that you can take part again and earn it back, ask for it and request it anew.
 
 Still open: how this becomes visible at the door.
 

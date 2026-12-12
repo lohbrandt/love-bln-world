@@ -41,7 +41,7 @@ Die Schlüsselwörter MUSS, DARF NICHT, SOLL, SOLL NICHT und KANN sind im Sinne 
 
 ### 3.2 Vermehrung, Blockchain und Verteilung
 
-- Vermehrung MUSS auf einer Blockchain festgehalten werden. Für Berlin verwaltet sie die Clubcommission Berlin mit Unterstützung des Chaos Computer Clubs.
+- Vermehrung MUSS in einem gemeinsamen, signierten Verzeichnis festgehalten werden, etwa einer Blockchain; die Form entscheidet der Chaos Computer Club. Für Berlin verwaltet sie die Clubcommission Berlin mit Unterstützung des Chaos Computer Clubs.
 - Nur teilnehmende Clubs DÜRFEN Fische vermehren, und nur Fische dieses Regelwerks.
 - Die Gesamtzahl der Fische MUSS begrenzt sein. Die Grenze legt der Chaos Computer Club fest.
 - Fische MÜSSEN gleichmäßig auf alle Länder der Erde verteilt werden, mit gleichen Rechten für alle.
@@ -75,8 +75,11 @@ Regel 10 SOLL vorab sichtbar machen, was eine Veranstaltung ausmacht, zum Beispi
 Heute setzen die Menschen an der Tür eines Clubs um, was sie für die Haltung von Veranstaltung, Club, Clubkommission und Stadt halten. love-bln-world will einen allgemeinen Vertrauensvorschuss erarbeiten: für Clownfische, die sich auf die Regeln 1–3 einlassen. Er soll Menschen, die nicht ins erwartete Bild passen, ein Stück Objektivität geben.
 
 - Die Tür DARF NICHT übergangen werden. Sie behält das letzte Wort.
-- Vertrauen KANN verspielt werden. Dann MUSS der Clownfisch es selbst wieder erarbeiten, erbitten und anfragen.
-- Offen ist noch, wie der Vertrauensvorschuss an der Tür sichtbar wird, wer feststellt, dass er verspielt ist, und wie er zurückgewonnen wird. Das ist noch nicht festgelegt.
+- Vertrauen sprechen der Club, die Bouncer und das Personal im Club aus.
+- Fische sind Vertrauenskapital, kein Geld. Sie DÜRFEN NICHT gekauft, verkauft oder eingelöst werden.
+- Vertrauen KANN verspielt werden. Dann setzt der Club die Fische, die die Person gerade trägt, im Verzeichnis für 1 Jahr auf „Vertrauen entzogen“. Danach KANN sie wieder teilnehmen und MUSS das Vertrauen selbst wieder erarbeiten, erbitten und anfragen.
+- Die Sperre gilt dem Fisch, nicht der Person. Das Verzeichnis DARF NICHT Personen kennen. Die Sperre lässt sich darum umgehen; das wird zugunsten der Anonymität in Kauf genommen.
+- Offen ist noch, wie der Vertrauensvorschuss an der Tür sichtbar wird.
 
 ## 5. Partner und Rollen
 

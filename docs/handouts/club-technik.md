@@ -25,7 +25,7 @@ Baut für einen Pilotabend das Riff auf: ein Panorama aus Lichtzeichen, in dem F
 ## Vertrauen
 
 Das Riff zeigt das Regelwerk von love-bln-world: einen **allgemeinen Vertrauensvorschuss** für Clownfische, also Gäste, die sich auf die Regeln 1–3 einlassen.
-Die Tür behält das letzte Wort. Vertrauen kann verspielt werden und muss dann wieder erarbeitet werden.
+Die Tür behält das letzte Wort. Wer Vertrauen verspielt, dessen Fische sind ein Jahr gesperrt. Das Handy ist nur Lesegerät, kein Träger.
 
 ## Was sich nicht ändert
 

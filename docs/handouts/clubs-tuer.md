@@ -25,7 +25,7 @@ Stimmt als Club dem kurzen Regelwerk von love-bln-world zu. Heute gelten die Reg
 Heute setzt ihr an der Tür um, was ihr für die Haltung von Veranstaltung, Club, Clubcommission und Stadt haltet.
 love-bln-world will einen **allgemeinen Vertrauensvorschuss** erarbeiten. Er gilt Clownfischen. So heißen alle Gäste, die sich auf die Regeln 1–3 einlassen.
 Er gibt Menschen eine faire Chance, die nicht ins erwartete Bild passen.
-Vertrauen kann verspielt werden. Dann muss der Clownfisch es selbst wieder erarbeiten.
+Vertrauen sprecht ihr aus: Club, Tür und Personal. Wer es verspielt, dessen Fische sind ein Jahr gesperrt. Die Sperre trifft den Fisch, nicht die Person.
 
 Noch offen ist, wie der Vorschuss an der Tür sichtbar wird. Eure Erfahrung an der Tür brauchen wir dafür.
 

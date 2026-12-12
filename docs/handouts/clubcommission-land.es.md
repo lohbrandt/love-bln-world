@@ -25,8 +25,8 @@ Ayude a dar forma a las reglas de su nivel y respalde el reglamento: la Ciudad d
 Hoy, la puerta aplica lo que cree que piensan el evento, el club, la Clubcommission y la ciudad.
 love-bln-world quiere construir una **confianza anticipada general** para los peces payaso. Así se llama a las personas invitadas que se comprometen con las reglas 1–3.
 Esta confianza da un poco de objetividad a las personas que no encajan en la imagen esperada.
-La puerta conserva la última palabra. La confianza puede perderse y entonces hay que volver a ganarla.
-Cómo se hace esto en detalle todavía está abierto. Su nivel puede ayudar a darle forma.
+La puerta conserva la última palabra. La confianza la otorgan el club, la puerta y el personal. Quien la pierde tiene sus peces bloqueados durante un año.
+Cómo se hace visible la confianza anticipada en la puerta todavía está abierto. Su nivel puede ayudar a darle forma.
 
 ## Lo que no cambia
 
