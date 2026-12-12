@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Tests für den Verzeichnis-Server: echter Server auf 127.0.0.1:0 mit SpeicherAblage."""
+import http.client
+import json
+import os
+import sys
+import threading
+import unittest
+from datetime import date
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "verzeichnis", "api"))
+import ablage  # noqa: E402
+import clubs  # noqa: E402
+import regeln  # noqa: E402
+import server  # noqa: E402
+
+HEUTE = date(2026, 12, 12)
+GEHEIMNIS = b"geheimnis-club-a-0123456789"
+A, B, C, D = ("a" * 64, "b" * 64, "c" * 64, "d" * 64)
+
+
+class KaputteAblage:
+    def anhaengen(self, zeile):
+        raise OSError("Platte voll")
+
+    def alle(self):
+        return [regeln.serialisiere({"art": "geboren", "fisch": A, "tag": "2026-12-01",
+                                     "eltern": [C, D], "club": "club-a", "land": "DE"})]
+
+
+class ServerTests(unittest.TestCase):
+    def setUp(self):
+        self.ablage = ablage.SpeicherAblage()
+        self.starte(self.ablage)
+
+    def starte(self, abl, konfig=None):
+        konfig = konfig or regeln.Konfig(gesamtgrenze=1000, laender=("DE",))
+        self.httpd = server.baue_server(abl, {"club-a": GEHEIMNIS}, konfig, lambda: HEUTE, ("127.0.0.1", 0))
+        self.port = self.httpd.server_address[1]
+        threading.Thread(target=self.httpd.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True).start()
+        self.addCleanup(self.stoppe)
+
+    def stoppe(self):
+        self.httpd.shutdown()
+        self.httpd.server_close()
+
+    def anfrage(self, methode, pfad, koerper=None, kopf=None):
+        verbindung = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
+        try:
+            verbindung.request(methode, pfad, body=koerper, headers=kopf or {})
+            antwort = verbindung.getresponse()
+            roh = antwort.read()
+            return antwort.status, (json.loads(roh) if roh else None)
+        finally:
+            verbindung.close()
+
+    def poste(self, art, daten, club="club-a", signatur=None, nachgereicht=False, roh=None):
+        koerper = roh if roh is not None else json.dumps(daten).encode()
+        kopf = {"X-Club": club, "X-Signatur": signatur or clubs.signiere(GEHEIMNIS, koerper)}
+        if nachgereicht:
+            kopf["X-Nachgereicht"] = "1"
+        return self.anfrage("POST", "/eintrag/" + art, koerper, kopf)
+
+    def geburt(self, fisch, eltern, tag="2026-12-12"):
+        return self.poste("geboren", {"fisch": fisch, "eltern": eltern, "land": "DE", "tag": tag})
+
+    def vorbereiten(self):
+        """Zwei Eltern per Ablage-Zeilen (Urgeburt braucht Eltern, die es schon gibt)."""
+        for f in (A, B):
+            self.ablage.anhaengen(regeln.serialisiere({"art": "geboren", "fisch": f, "tag": "2026-12-01",
+                                                       "eltern": [C, D], "club": "club-a", "land": "DE"}))
+        self.httpd.shutdown()
+        self.httpd.server_close()
+        self.starte(self.ablage)
+
+    def test_geburt_und_checkin(self):
+        self.vorbereiten()
+        self.assertEqual(self.poste("schwimmt", {"fisch": A, "tag": "2026-12-12"}), (201, {"index": 2}))
+        self.assertEqual(self.poste("schwimmt", {"fisch": B, "tag": "2026-12-12"}), (201, {"index": 3}))
+        self.assertEqual(self.geburt("e" * 64, [A, B]), (201, {"index": 4}))
+        status, fisch = self.anfrage("GET", "/fisch/" + A)
+        self.assertEqual(status, 200)
+        self.assertTrue(fisch["schwimmt"])
+        self.assertEqual(self.anfrage("GET", "/kontingent/DE")[1], {"land": "DE", "grenze": 1000, "geboren": 3})
+        self.assertEqual(self.anfrage("GET", "/gesund")[0], 200)
+
+    def test_ohne_signatur_401(self):
+        koerper = json.dumps({"fisch": A, "tag": "2026-12-12"}).encode()
+        self.assertEqual(self.anfrage("POST", "/eintrag/schwimmt", koerper, {"X-Club": "club-a"})[0], 401)
+        self.assertEqual(self.poste("schwimmt", {"fisch": A, "tag": "2026-12-12"}, club="fremd")[0], 401)
+        self.assertEqual(self.poste("schwimmt", {"fisch": A, "tag": "2026-12-12"}, signatur="00" * 32)[0], 401)
+        self.assertEqual(self.ablage.alle(), [])
+
+    def test_signatur_grossbuchstaben_ok(self):
+        self.vorbereiten()
+        koerper = json.dumps({"fisch": A, "tag": "2026-12-12"}).encode()
+        sig = clubs.signiere(GEHEIMNIS, koerper).upper()
+        kopf = {"X-Club": "club-a", "X-Signatur": sig}
+        self.assertEqual(self.anfrage("POST", "/eintrag/schwimmt", koerper, kopf)[0], 201)
+
+    def test_vertauschter_koerper_401(self):
+        signatur = clubs.signiere(GEHEIMNIS, json.dumps({"fisch": A, "tag": "2026-12-12"}).encode())
+        self.assertEqual(self.poste("schwimmt", {"fisch": B, "tag": "2026-12-12"}, signatur=signatur)[0], 401)
+
+    def test_doppel_409(self):
+        self.vorbereiten()
+        self.assertEqual(self.poste("schwimmt", {"fisch": A, "tag": "2026-12-12"})[0], 201)
+        status, antwort = self.poste("schwimmt", {"fisch": A, "tag": "2026-12-12"})
+        self.assertEqual((status, antwort), (409, {"grund": "schwimmt schon"}))
+        self.assertEqual(len(self.ablage.alle()), 3)
+
+    def test_fehlerhafte_eingabe_400(self):
+        self.vorbereiten()
+        self.assertEqual(self.poste("schwimmt", {"fisch": A, "tag": "2026-12-12", "club": "x"})[0], 400)
+        self.assertEqual(self.poste("schwimmt", {"fisch": A, "tag": "2026-12-12T23:00"})[0], 400)
+        self.assertEqual(self.poste("schwimmt", {"fisch": A, "tag": "2027-01-01"})[0], 400)
+        self.assertEqual(self.poste("schwimmt", {"fisch": "zz", "tag": "2026-12-12"})[0], 400)
+        self.assertEqual(self.poste("unsinn", {"fisch": A, "tag": "2026-12-12"})[0], 400)
+        self.assertEqual(self.poste("schwimmt", None, roh=b"{kein json")[0], 400)
+        self.assertEqual(self.poste("schwimmt", [1])[0], 400)
+        self.assertEqual(self.poste("schwimmt", {"fisch": A, "tag": "2026-12-11"})[0], 400)  # online nur heute
+
+    def test_nachgereicht(self):
+        self.vorbereiten()
+        status, _ = self.poste("schwimmt", {"fisch": A, "tag": "2026-12-05"}, nachgereicht=True)
+        self.assertEqual(status, 201)
+        zeile = json.loads(self.ablage.alle()[-1])
+        self.assertTrue(zeile["nachgereicht"])
+
+    def test_koerper_zu_gross_413(self):
+        koerper = b"x" * 5000
+        kopf = {"X-Club": "club-a", "X-Signatur": clubs.signiere(GEHEIMNIS, koerper)}
+        self.assertEqual(self.anfrage("POST", "/eintrag/schwimmt", koerper, kopf)[0], 413)
+
+    def test_ablage_enthaelt_keinen_club_bei_schwimmt(self):
+        self.vorbereiten()
+        self.poste("schwimmt", {"fisch": A, "tag": "2026-12-12"})
+        self.poste("schwimmt", {"fisch": B, "tag": "2026-12-12"})
+        self.geburt("e" * 64, [A, B])
+        zeilen = [json.loads(z) for z in self.ablage.alle()]
+        self.assertNotIn("club", zeilen[2])
+        self.assertNotIn("club", zeilen[3])
+        self.assertEqual(zeilen[4]["club"], "club-a")
+
+    def test_neustart_liest_zustand_aus_ablage(self):
+        self.vorbereiten()
+        self.poste("schwimmt", {"fisch": A, "tag": "2026-12-12"})
+        self.httpd.shutdown()
+        self.httpd.server_close()
+        self.starte(self.ablage)
+        self.assertTrue(self.anfrage("GET", "/fisch/" + A)[1]["schwimmt"])
+        self.assertEqual(self.poste("schwimmt", {"fisch": A, "tag": "2026-12-12"})[0], 409)
+
+    def test_fisch_und_pfade(self):
+        self.assertEqual(self.anfrage("GET", "/fisch/" + A)[0], 404)
+        self.assertEqual(self.anfrage("GET", "/fisch/zz")[0], 404)
+        self.assertEqual(self.anfrage("GET", "/gibtsnicht")[0], 404)
+        self.assertEqual(self.anfrage("GET", "/kontingent/XX")[0], 404)
+        self.assertEqual(self.anfrage("POST", "/gibtsnicht", b"{}", {"X-Club": "club-a"})[0], 404)
+
+    def test_ablage_fehler_503_zustand_unveraendert(self):
+        self.httpd.shutdown()
+        self.httpd.server_close()
+        self.starte(KaputteAblage())
+        status, antwort = self.poste("schwimmt", {"fisch": A, "tag": "2026-12-12"})
+        self.assertEqual(status, 503)
+        self.assertIn("grund", antwort)
+        self.assertFalse(self.anfrage("GET", "/fisch/" + A)[1]["schwimmt"])
+
+    def test_ohne_geheimnisse_kein_start(self):
+        with self.assertRaises(SystemExit):
+            server.main({"GEHEIMNIS_ORDNER": "/gibt/es/nicht"})
+
+
+if __name__ == "__main__":
+    unittest.main()
