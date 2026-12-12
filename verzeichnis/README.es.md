@@ -22,7 +22,7 @@ flowchart TB
         L1["solo se puede ampliar, puntos de control firmados"]
     end
     subgraph S4["Tres testigos (propuesta: clubes, de forma voluntaria)"]
-        W1["contrafirman si la bitácora solo ha crecido; bastan 2 de 3"]
+        W1["contrafirman si la bitácora solo ha crecido, bastan 2 de 3"]
     end
     subgraph S5["Verificador"]
         P1["lee la bitácora, comprueba contrafirmas, avisa de duplicados"]

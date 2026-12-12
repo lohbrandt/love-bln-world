@@ -21,7 +21,7 @@ flowchart TB
         L1["nur fortschreibbar, signierte Prüfpunkte"]
     end
     subgraph S4["Drei Zeugen (Vorschlag: Clubs, freiwillig)"]
-        W1["zeichnen gegen, wenn das Log nur gewachsen ist; 2 von 3 genügen"]
+        W1["zeichnen gegen, wenn das Log nur gewachsen ist, 2 von 3 genügen"]
     end
     subgraph S5["Prüfer"]
         P1["liest das Log, prüft Gegenzeichnungen, meldet Doppel"]

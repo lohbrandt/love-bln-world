@@ -23,7 +23,7 @@ flowchart TB
         L1["ajout uniquement, points de contrôle signés"]
     end
     subgraph S4["Trois témoins (proposition : des clubs, à titre volontaire)"]
-        W1["contresignent si le journal n'a fait que grandir ; 2 sur 3 suffisent"]
+        W1["contresignent si le journal n'a fait que grandir, 2 sur 3 suffisent"]
     end
     subgraph S5["Vérificateur"]
         P1["lit le journal, vérifie les contresignatures, signale les doublons"]

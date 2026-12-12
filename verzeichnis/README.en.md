@@ -22,7 +22,7 @@ flowchart TB
         L1["append-only, signed checkpoints"]
     end
     subgraph S4["Three witnesses (proposal: clubs, voluntary)"]
-        W1["cosign if the log has only grown; 2 of 3 are enough"]
+        W1["cosign if the log has only grown, 2 of 3 are enough"]
     end
     subgraph S5["Checker"]
         P1["reads the log, checks cosignatures, reports duplicates"]
