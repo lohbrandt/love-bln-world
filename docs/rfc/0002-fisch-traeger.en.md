@@ -32,7 +32,7 @@ Non-goals:
 
 - No payment, no admission, no access control via the chip.
 - No location tracking, no tracking of any kind, no link to a ticket or an ID document.
-- The blockchain itself is not specified here. Under RFC 0001, Section 7, it is the responsibility of the Chaos Computer Club, provided it agrees.
+- The form of the shared, signed registry (for example a blockchain) is not specified here. Under RFC 0001, 3.2, the Chaos Computer Club decides it, provided it agrees.
 
 ## 3. Proposal in Brief
 
@@ -62,7 +62,7 @@ flowchart TB
         H4["In the club: a reader at the Kescher, the fish moves into the aquarium, on leaving the reverse"]
         H5["Open: whether a club can check in offline without putting the master key into every reader"]
     end
-    subgraph L4["Shared registry: the task of the later blockchain, not specified here"]
+    subgraph L4["Shared, signed registry: the CCC decides its form, not specified here"]
         K1["The reference is not stored but computed: SHA-256 over the short form and signature (32 bytes)"]
         K2["Only births, quotas and the status “swimming / ashore”"]
         K3["No persons and no visit times"]
@@ -78,9 +78,9 @@ flowchart TB
 - The decisive moment is when a fish enters a club. There it MUST be checked whether this fish is already swimming somewhere else. Within one club a local list is sufficient for this. Across clubs a shared registry is needed, and that is exactly the task of the later blockchain.
 - Chips with a secret key (NTAG 424 DNA, DESFire) can prove that they are the original. This helps only if key management is solved properly. Proposal, subject to the approval of both: the Clubcommission holds the master key; the CCC administers the system and the registry. A single key in all clubs would be a single point of attack and is ruled out. The key only proves that the chip is genuine, not that the fish is unique. Whether a club can check in offline without putting the master key into every reader is open (online derivation or secure module, see Security).
 
-## 5. Later Blockchain Integration
+## 5. Later Connection to the Registry
 
-The reference to the later registry is not stored but computed: SHA-256 over the short form and signature (32 bytes). The carrier thus needs neither a network nor additional storage, and a club can later check the fish against the registry. The registry should contain only births, quotas and the status "swimming / ashore", no persons and no visit times. What exactly goes in is for the Clubcommission and the CCC to decide. Proposals: [Security and Privacy](0002/sicherheit.en.md), Section 5.
+The reference to the later registry is not stored but computed: SHA-256 over the short form and signature (32 bytes). The carrier thus needs neither a network nor additional storage, and a club can later check the fish against the registry. The registry should contain only births, quotas and the status "swimming / ashore", no persons and no visit times. The CCC decides the form (RFC 0001, 3.2); what exactly goes in is for the Clubcommission and the CCC to decide. Proposals: [Security and Privacy](0002/sicherheit.en.md), Section 5.
 
 ## 6. Hardware
 

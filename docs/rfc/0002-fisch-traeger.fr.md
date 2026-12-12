@@ -32,7 +32,7 @@ Non-objectifs :
 
 - Pas de paiement, pas d'entrée, pas de contrôle d'accès par la puce.
 - Pas de localisation, pas de suivi, pas de lien avec un billet ou une pièce d'identité.
-- La blockchain elle-même n'est pas fixée ici. Elle relève, selon la RFC 0001, section 7, du Chaos Computer Club, pour autant qu'il y consente.
+- La forme du répertoire commun et signé (par exemple une blockchain) n'est pas fixée ici. Selon la RFC 0001, 3.2, c'est le Chaos Computer Club qui en décide, pour autant qu'il y consente.
 
 ## 3. Proposition en bref
 
@@ -62,11 +62,11 @@ flowchart TB
         H4["Au club : lecteur à l'épuisette, le poisson passe dans l'aquarium, en partant c'est l'inverse"]
         H5["Question ouverte : un club peut-il s'enregistrer hors ligne sans mettre la clé maîtresse dans chaque lecteur"]
     end
-    subgraph L4["Répertoire commun : tâche de la future blockchain, non fixée ici"]
+    subgraph L4["Répertoire commun et signé : le CCC décide de sa forme, non fixée ici"]
         K1["La référence n'est pas stockée, mais calculée : SHA-256 sur la forme abrégée et la signature (32 octets)"]
         K2["Uniquement les naissances, les contingents et le statut « nage / à terre »"]
         K3["Ni personnes ni heures de visite"]
-        K4["Ouvert : la Clubcommission et le CCC décident de ce qu'il contient exactement, pour autant qu'ils y consentent"]
+        K4["Ouvert : la Clubcommission et le CCC décident de ce qui doit y figurer exactement, pour autant qu'ils y consentent"]
     end
     L1 --> L2 --> L3 --> L4
 ```
@@ -78,9 +78,9 @@ flowchart TB
 - Le moment décisif est celui où un poisson entre dans un club. À ce moment, il FAUT vérifier si ce poisson nage déjà ailleurs. À l'intérieur d'un club, une liste locale suffit. D'un club à l'autre, il faut un répertoire commun, et c'est précisément la tâche de la future blockchain.
 - Les puces à clé secrète (NTAG 424 DNA, DESFire) peuvent prouver qu'elles sont l'original. Cela n'aide toutefois que si la gestion des clés est proprement résolue. Proposition, sous réserve de l'accord des deux parties : la Clubcommission détient la clé maîtresse, le CCC administre le système et le répertoire. Une clé unique dans tous les clubs constituerait un point d'attaque unique et est exclue. La clé prouve seulement l'authenticité de la puce, pas l'unicité du poisson. Qu'un club puisse s'enregistrer hors ligne sans mettre la clé maîtresse dans chaque lecteur est une question ouverte (dérivation en ligne ou module de sécurité, voir Sécurité).
 
-## 5. Raccordement ultérieur à la blockchain
+## 5. Raccordement ultérieur au répertoire
 
-La référence au futur répertoire n'est pas stockée, mais calculée : SHA-256 sur la forme abrégée et la signature (32 octets). Le support se passe ainsi de réseau et de mémoire supplémentaire, et un club peut ensuite vérifier le poisson par rapport au répertoire. Le répertoire ne doit contenir que les naissances, les contingents et le statut « nage / à terre », ni personnes ni heures de visite. La Clubcommission et le CCC décident de ce qu'il contient exactement. Propositions : [Sécurité et protection des données](0002/sicherheit.fr.md), section 5.
+La référence au futur répertoire n'est pas stockée, mais calculée : SHA-256 sur la forme abrégée et la signature (32 octets). Le support se passe ainsi de réseau et de mémoire supplémentaire, et un club peut ensuite vérifier le poisson par rapport au répertoire. Le répertoire ne doit contenir que les naissances, les contingents et le statut « nage / à terre », ni personnes ni heures de visite. Le CCC décide de sa forme (RFC 0001, 3.2) ; ce qui doit y figurer exactement, la Clubcommission et le CCC. Propositions : [Sécurité et protection des données](0002/sicherheit.fr.md), section 5.
 
 ## 6. Matériel
 

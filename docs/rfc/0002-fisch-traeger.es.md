@@ -32,7 +32,7 @@ No objetivos:
 
 - Ni pago, ni entrada, ni control de acceso mediante el chip.
 - Ni localización, ni rastreo, ni vinculación con entrada o documento de identidad.
-- La cadena de bloques en sí no se fija aquí. Según el RFC 0001, sección 7, corresponde al Chaos Computer Club, siempre que este dé su consentimiento.
+- La forma del registro común y firmado (por ejemplo, una cadena de bloques) no se fija aquí. Según el RFC 0001, 3.2, la decide el Chaos Computer Club, siempre que este dé su consentimiento.
 
 ## 3. Propuesta en breve
 
@@ -62,11 +62,11 @@ flowchart TB
         H4["En el club: lector en el salabre, el pez pasa al acuario, al marcharse a la inversa"]
         H5["Abierto: si un club puede registrar la entrada sin conexión sin poner la clave maestra en cada lector"]
     end
-    subgraph L4["Registro común: tarea de la futura cadena de bloques, no se fija aquí"]
+    subgraph L4["Registro común y firmado: la forma la decide el CCC, no se fija aquí"]
         K1["La referencia no se almacena, sino que se calcula: SHA-256 sobre la forma abreviada y la firma (32 bytes)"]
         K2["Solo nacimientos, contingentes y el estado «nada / en tierra»"]
         K3["Ni personas ni horas de visita"]
-        K4["Abierto: qué exactamente, lo deciden la Clubcommission y el CCC, siempre que den su consentimiento"]
+        K4["Abierto: qué debe figurar exactamente, lo deciden la Clubcommission y el CCC, siempre que den su consentimiento"]
     end
     L1 --> L2 --> L3 --> L4
 ```
@@ -78,9 +78,9 @@ flowchart TB
 - Lo decisivo es el momento en que un pez entra en un club. Allí SE DEBE comprobar si ese pez ya está nadando en otro lugar. Dentro de un club basta para ello una lista local. Entre clubes hace falta un registro común, y esa es precisamente la tarea de la futura cadena de bloques.
 - Los chips con clave secreta (NTAG 424 DNA, DESFire) pueden demostrar que son el original. Pero eso solo ayuda si la gestión de claves está bien resuelta. Propuesta, sujeta a la aprobación de ambos: la Clubcommission guarda la clave maestra; el CCC administra el sistema y el registro. Una única clave en todos los clubes sería un único punto de ataque y queda excluida. La clave solo demuestra que el chip es auténtico, no que el pez sea único. Si un club puede registrar la entrada sin conexión sin poner la clave maestra en cada lector es algo abierto (derivación en línea o módulo de seguridad, véase Seguridad).
 
-## 5. Conexión posterior con la cadena de bloques
+## 5. Conexión posterior con el registro
 
-La referencia al futuro registro no se almacena, sino que se calcula: SHA-256 sobre la forma abreviada y la firma (32 bytes). Así el soporte no necesita red ni memoria adicional, y un club puede comprobar después el pez contra el registro. En el registro solo deben figurar nacimientos, contingentes y el estado "nada / en tierra", ni personas ni horas de visita. Qué exactamente, lo deciden la Clubcommission y el CCC. Propuestas: [Seguridad y protección de datos](0002/sicherheit.es.md), sección 5.
+La referencia al futuro registro no se almacena, sino que se calcula: SHA-256 sobre la forma abreviada y la firma (32 bytes). Así el soporte no necesita red ni memoria adicional, y un club puede comprobar después el pez contra el registro. En el registro solo deben figurar nacimientos, contingentes y el estado "nada / en tierra", ni personas ni horas de visita. La forma la decide el CCC (RFC 0001, 3.2); qué debe figurar exactamente, la Clubcommission y el CCC. Propuestas: [Seguridad y protección de datos](0002/sicherheit.es.md), sección 5.
 
 ## 6. Hardware
 

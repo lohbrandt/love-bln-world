@@ -43,12 +43,13 @@ Conclusiones:
 - Los ordenadores del salabre no almacenan las horas de entregas individuales, solo contadores por noche.
 - El chip no tiene batería y solo se lee a pocos centímetros. Una lectura "al pasar" desde mayor distancia no se excluye con técnica especial; Henry Dankert debería evaluar el alcance.
 
-## 5. Propuesta para el futuro registro (cadena de bloques)
+## 5. Propuesta para el futuro registro
 
 Solo como base de discusión para la Clubcommission y el CCC. El CCC administra el registro, la clave maestra de los chips la guarda la Clubcommission (sujeta a su aprobación); la implementación corresponde al CCC (RFC 0001, 7).
 
 - Entrada "nacido": hash del pez (SHA-256 sobre la forma abreviada y la firma), hashes de los progenitores, club, día. Ninguna persona.
 - Entrada "en tierra" / "en el arrecife": solo hash y estado, sin hora más precisa que el día.
 - Contingente: cuántos peces como máximo pueden vivir por país, verificable públicamente.
-- Si para ello es necesaria una cadena de bloques o basta un registro firmado conjuntamente por la comisión de clubes, debe comprobarse expresamente también.
+- Entrada "confianza retirada": solo hash y día, válida durante 1 año, ninguna persona (RFC 0001, 4.1). El bloqueo se puede eludir; se acepta en favor del anonimato.
+- La forma la decide el CCC (RFC 0001, 3.2). Propuesta: en lugar de una cadena de bloques con un nodo por club, un registro firmado en el que solo se puede añadir, con pocos operadores permanentes, que los clubes refrendan como testigos. Así un club no tiene que operar nada.
 - Riesgo: un registro público de hashes puede, aun así, revelar patrones de movimiento si los identificadores permanecen estables. De ahí el cambio de identificador en cada emisión.
