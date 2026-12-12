@@ -43,6 +43,34 @@ Non-goals:
 5. **Handover in the club:** a reader at the Kescher. Place the chip on it, the fish moves into the aquarium and the slot on the chip is cleared; on leaving, the reverse. The club releases a fish only once the write is verified to have succeeded.
 6. **Forgery protection by signature, copy protection by the club.** Details and limits: [Security and Privacy](0002/sicherheit.en.md).
 
+The following layer model summarises the proposal: from the fish via carrier and reader to the later registry.
+
+```mermaid
+flowchart TB
+    subgraph L1["Fish (data)"]
+        F1["Short form, 48 bytes: identifier, name, genome, age"]
+        F2["Signature of the club that issued it, 64 bytes"]
+    end
+    subgraph L2["Carrier: at most 2 fish, a fish never on both carriers at the same time"]
+        G1["USB stick: short form next to today's JSON file"]
+        G2["NFC chip: short form in an NDEF record. For the pilot NTAG 424 DNA, with MIFARE DESFire EV3 as an alternative"]
+    end
+    subgraph L3["Reader"]
+        H1["At home: Android phone (Web NFC in the Chrome browser) or computer with a USB reader and a helper program"]
+        H2["The phone is only a reader, not a carrier: fish are never stored on the phone and never in a wallet"]
+        H3["Later: iPhone with its own app (Core NFC)"]
+        H4["In the club: a reader at the Kescher, the fish moves into the aquarium, on leaving the reverse"]
+        H5["Open: whether a club can check in offline without putting the master key into every reader"]
+    end
+    subgraph L4["Shared registry: the task of the later blockchain, not specified here"]
+        K1["The reference is not stored but computed: SHA-256 over the short form and signature (32 bytes)"]
+        K2["Only births, quotas and the status “swimming / ashore”"]
+        K3["No persons and no visit times"]
+        K4["Open: what exactly goes in is for the Clubcommission and the CCC to decide, provided they agree"]
+    end
+    L1 --> L2 --> L3 --> L4
+```
+
 ## 4. What This Honestly Achieves and What It Does Not
 
 - A signature prevents anyone from inventing new fish. It does NOT prevent anyone from copying the bytes of a genuine fish, neither on the stick nor on a chip, not even a secure one, because the fish is freely readable.

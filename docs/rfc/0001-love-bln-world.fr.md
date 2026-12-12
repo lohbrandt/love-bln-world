@@ -48,6 +48,27 @@ Les mots-clés DOIT, NE DOIT PAS, DEVRAIT, NE DEVRAIT PAS et PEUT sont à interp
 - Le nombre total de poissons DOIT être limité. La limite est fixée par le Chaos Computer Club.
 - Les poissons DOIVENT être répartis de manière égale entre tous les pays du monde, avec les mêmes droits pour tous.
 
+Le schéma suivant montre le répertoire, entre ceux qui en décident et le gèrent et les clubs participants (voir aussi la section 4.1).
+
+```mermaid
+flowchart TB
+    subgraph V1["Décision et gestion"]
+        A1["Chaos Computer Club : décide de la forme du répertoire et fixe la limite du nombre total de poissons"]
+        A2["Clubcommission Berlin : gère le répertoire pour Berlin, avec le soutien du Chaos Computer Club"]
+        A3["Ouvert tant que le Chaos Computer Club n'a pas donné son accord (section 7)"]
+    end
+    subgraph V2["Répertoire : commun et signé, par exemple une blockchain"]
+        B1["Consigne la reproduction"]
+        B2["« confiance retirée » pour 1 an : vise le poisson, pas la personne"]
+        B3["Ne connaît pas les personnes"]
+    end
+    subgraph V3["Club participant"]
+        D1["Seuls les clubs participants peuvent faire se reproduire des poissons, et uniquement des poissons de ce cadre de référence"]
+        D2["Si la confiance est perdue, le club marque les poissons que la personne porte à ce moment-là comme « confiance retirée » (section 4.1)"]
+    end
+    V1 --- V2 --- V3
+```
+
 ### 3.3 Conception du récif
 
 | Niveau                                                                | Conçoit                                  |
@@ -71,6 +92,34 @@ Chaque club participant DOIT avoir au moins 9 règles et PEUT fixer une 10e règ
 | 10 (optionnelle) | Club                          | Chaque club lui-même  | Protège les invités d'un événement qui ne leur convient pas                                                                  |
 
 La règle 10 DEVRAIT rendre visible à l'avance ce qui caractérise un événement, par exemple une orientation de genre particulière ou certaines pratiques proposées que tous les poissons-clowns n'approuvent pas pour eux-mêmes. Elle DOIT être publiée avant l'achat des billets. Elle sert une décision éclairée, non l'exclusion.
+
+Le modèle en couches suivant montre les niveaux des règles de haut en bas, puis la porte et le poisson-clown (section 4.1).
+
+```mermaid
+flowchart TB
+    subgraph S1["Mondialement, identiques pour tous"]
+        R1["Règles 1 à 3 : Il y a de l'eau. Tous les poissons-clowns s'entraident. Tous les poissons-clowns se respectent mutuellement."]
+    end
+    subgraph S2["Région (géographique et culturelle), à Berlin : Ville de Berlin"]
+        R2["Règles 4 à 6 : ouvert, à fixer par la Ville de Berlin"]
+    end
+    subgraph S3["Commission des clubs, à Berlin : Clubcommission Berlin"]
+        R3["Règles 7 à 9 : ouvert, à fixer par la Clubcommission Berlin"]
+    end
+    subgraph S4["Club"]
+        R4["Règle 10 (optionnelle) : protège les invités d'un événement qui ne leur convient pas"]
+    end
+    subgraph S5["Porte"]
+        T1["La porte ne doit pas être contournée. Elle garde le dernier mot."]
+        T2["La confiance est accordée par le club, les videurs et le personnel du club."]
+        T3["Reste ouvert : comment la confiance accordée d'avance devient visible à la porte"]
+    end
+    subgraph S6["Poisson-clown"]
+        C1["Confiance accordée d'avance, générale, pour les poissons-clowns qui adhèrent aux règles 1 à 3"]
+        C2["Au plus 2 poissons. Les poissons sont un capital de confiance, pas de l'argent."]
+    end
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+```
 
 ### 4.1 Confiance
 

@@ -43,6 +43,34 @@ No objetivos:
 5. **Entrega en el club:** lector en el salabre. Al apoyar el chip, el pez pasa al acuario y se vacía su lugar en el chip; al marcharse, a la inversa. El club solo libera un pez cuando la escritura se ha comprobado con éxito.
 6. **Protección contra falsificación mediante firma, protección contra copia a cargo del club.** Detalles y límites: [Seguridad y protección de datos](0002/sicherheit.es.md).
 
+El siguiente modelo de capas resume la propuesta: del pez, pasando por el soporte y el lector, hasta el futuro registro.
+
+```mermaid
+flowchart TB
+    subgraph L1["Pez (datos)"]
+        F1["Forma abreviada, 48 bytes: identificador, nombre, genoma, edad"]
+        F2["Firma del club que lo emitió, 64 bytes"]
+    end
+    subgraph L2["Soporte: como máximo 2 peces, un pez nunca en ambos soportes a la vez"]
+        G1["Memoria USB: forma abreviada junto al archivo JSON actual"]
+        G2["Chip NFC: forma abreviada en un registro NDEF. Para el piloto NTAG 424 DNA, como alternativa MIFARE DESFire EV3"]
+    end
+    subgraph L3["Lector"]
+        H1["En casa: teléfono Android (Web NFC en el navegador Chrome) u ordenador con lector USB y programa auxiliar"]
+        H2["El teléfono es solo un lector, no un portador: los peces nunca están en el teléfono ni en una cartera digital (wallet)"]
+        H3["Más tarde: iPhone con una aplicación propia (Core NFC)"]
+        H4["En el club: lector en el salabre, el pez pasa al acuario, al marcharse a la inversa"]
+        H5["Abierto: si un club puede registrar la entrada sin conexión sin poner la clave maestra en cada lector"]
+    end
+    subgraph L4["Registro común: tarea de la futura cadena de bloques, no se fija aquí"]
+        K1["La referencia no se almacena, sino que se calcula: SHA-256 sobre la forma abreviada y la firma (32 bytes)"]
+        K2["Solo nacimientos, contingentes y el estado «nada / en tierra»"]
+        K3["Ni personas ni horas de visita"]
+        K4["Abierto: qué exactamente, lo deciden la Clubcommission y el CCC, siempre que den su consentimiento"]
+    end
+    L1 --> L2 --> L3 --> L4
+```
+
 ## 4. Qué consigue esto con honestidad y qué no
 
 - Una firma impide que alguien invente peces nuevos. NO impide que alguien copie los bytes de un pez auténtico, ni en la memoria USB ni en un chip, tampoco en uno seguro, porque el pez es legible libremente.

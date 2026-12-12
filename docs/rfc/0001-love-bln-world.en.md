@@ -48,6 +48,27 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be interpreted a
 - The total number of fish MUST be limited. The limit is set by the Chaos Computer Club.
 - Fish MUST be distributed evenly across all countries of the world, with equal rights for all.
 
+The following diagram shows the directory between those who decide on and manage it and the participating clubs (see also Section 4.1).
+
+```mermaid
+flowchart TB
+    subgraph V1["Decision and management"]
+        A1["Chaos Computer Club: decides the form of the directory and sets the limit on the total number of fish"]
+        A2["Clubcommission Berlin: manages it for Berlin, with the support of the Chaos Computer Club"]
+        A3["Open until the Chaos Computer Club agrees (Section 7)"]
+    end
+    subgraph V2["Directory: shared, signed, such as a blockchain"]
+        B1["Records reproduction"]
+        B2["“trust withdrawn” for 1 year: applies to the fish, not to the person"]
+        B3["Knows no persons"]
+    end
+    subgraph V3["Participating club"]
+        D1["Only participating clubs may reproduce fish, and only fish of this framework"]
+        D2["If trust is lost, the club marks the fish the person is currently carrying as “trust withdrawn” (Section 4.1)"]
+    end
+    V1 --- V2 --- V3
+```
+
 ### 3.3 Design of the reef
 
 | Level                                                           | Designs                           |
@@ -71,6 +92,34 @@ Every participating club MUST have at least 9 rules and MAY set a 10th rule. Eac
 | 10 (optional) | Club                        | Each club itself      | Protects guests from an event that is wrong for them                                                                     |
 
 Rule 10 SHOULD make visible in advance what defines an event, for example a particular gender orientation or particular practices on offer that not every clownfish endorses for themselves. It MUST be published before tickets are purchased. It serves informed decision-making, not exclusion.
+
+The following layer model shows the levels of the rules from top to bottom, and below them the door and the clownfish (Section 4.1).
+
+```mermaid
+flowchart TB
+    subgraph S1["Worldwide, the same for all"]
+        R1["Rules 1–3: There is water. All clownfish help one another. All clownfish respect one another."]
+    end
+    subgraph S2["Region (geographic-cultural), in Berlin: City of Berlin"]
+        R2["Rules 4–6: open, to be set by the City of Berlin"]
+    end
+    subgraph S3["Club commission, in Berlin: Clubcommission Berlin"]
+        R3["Rules 7–9: open, to be set by the Clubcommission Berlin"]
+    end
+    subgraph S4["Club"]
+        R4["Rule 10 (optional): protects guests from an event that is wrong for them"]
+    end
+    subgraph S5["Door"]
+        T1["The door must not be bypassed. It keeps the final say."]
+        T2["Trust is granted by the club, its door staff and its staff."]
+        T3["Still open: how the advance of trust becomes visible at the door"]
+    end
+    subgraph S6["Clownfish"]
+        C1["General advance of trust for clownfish who commit to rules 1–3"]
+        C2["At most 2 fish. Fish are trust capital, not money."]
+    end
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+```
 
 ### 4.1 Trust
 

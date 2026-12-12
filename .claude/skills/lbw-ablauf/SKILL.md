@@ -27,6 +27,7 @@ Checkliste zum Kopieren (in den Pull Request):
 Vor dem ersten Commit aufschreiben, was die Änderung berührt:
 
 - **RFC** 0001/0002 und ihre fünf Übersetzungen
+- **Diagramme** im RFC (Mermaid, Schichtenmodell `flowchart TB` mit `subgraph` je Schicht): ändert sich der Text, zieht das Diagramm in allen sechs Sprachen nach; nur was im Text steht, Offenes als „offen“ (Test `tests/python/test_diagramme.py`)
 - **Handouts** `docs/handouts/` (Zielgruppen: `love-bln-world/references/zielgruppen.md`), **README**, **CHANGELOG**
 - **Installationsanleitung** `docs/installation/` (sechs Sprachen), **iPad** `ipad/` (README, `VERSION`, `ANLEITUNG.md`)
 - **Skills**: Regel oder Begriff neu? Dann Skill und `evals/evals.json` nachziehen

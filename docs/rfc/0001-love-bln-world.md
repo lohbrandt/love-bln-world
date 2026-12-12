@@ -46,6 +46,27 @@ Die Schlüsselwörter MUSS, DARF NICHT, SOLL, SOLL NICHT und KANN sind im Sinne 
 - Die Gesamtzahl der Fische MUSS begrenzt sein. Die Grenze legt der Chaos Computer Club fest.
 - Fische MÜSSEN gleichmäßig auf alle Länder der Erde verteilt werden, mit gleichen Rechten für alle.
 
+Das folgende Diagramm zeigt das Verzeichnis zwischen denen, die über es entscheiden und es verwalten, und den teilnehmenden Clubs (siehe auch Abschnitt 4.1).
+
+```mermaid
+flowchart TB
+    subgraph V1["Entscheidung und Verwaltung"]
+        A1["Chaos Computer Club: entscheidet die Form des Verzeichnisses und legt die Grenze der Gesamtzahl der Fische fest"]
+        A2["Clubcommission Berlin: verwaltet es für Berlin, mit Unterstützung des Chaos Computer Clubs"]
+        A3["Offen, bis der Chaos Computer Club zustimmt (Abschnitt 7)"]
+    end
+    subgraph V2["Verzeichnis: gemeinsam, signiert, etwa eine Blockchain"]
+        B1["Hält die Vermehrung fest"]
+        B2["„Vertrauen entzogen“ für 1 Jahr: gilt dem Fisch, nicht der Person"]
+        B3["Kennt keine Personen"]
+    end
+    subgraph V3["Teilnehmender Club"]
+        D1["Nur teilnehmende Clubs dürfen Fische vermehren, und nur Fische dieses Regelwerks"]
+        D2["Ist Vertrauen verspielt, setzt der Club die Fische, die die Person gerade trägt, auf „Vertrauen entzogen“ (Abschnitt 4.1)"]
+    end
+    V1 --- V2 --- V3
+```
+
 ### 3.3 Gestaltung des Riffs
 
 | Ebene                                                      | Gestaltet                       |
@@ -69,6 +90,34 @@ Jeder teilnehmende Club MUSS mindestens 9 Regeln haben und KANN eine 10. Regel f
 | 10 (optional) | Club                      | Jeder Club selbst     | Schützt Gäste vor einer für sie falschen Veranstaltung                                                                  |
 
 Regel 10 SOLL vorab sichtbar machen, was eine Veranstaltung ausmacht, zum Beispiel eine bestimmte geschlechtliche Ausrichtung oder bestimmte angebotene Praktiken, die nicht jeder Clownfisch für sich gutheißt. Sie MUSS vor dem Ticketkauf veröffentlicht sein. Sie dient der informierten Entscheidung, nicht dem Ausschluss.
+
+Das folgende Schichtenmodell zeigt die Ebenen des Regelwerks von oben nach unten, darunter die Tür und den Clownfisch (Abschnitt 4.1).
+
+```mermaid
+flowchart TB
+    subgraph S1["Weltweit, für alle gleich"]
+        R1["Regeln 1–3: Es gibt Wasser. Alle Clownfische helfen sich untereinander. Alle Clownfische respektieren sich untereinander."]
+    end
+    subgraph S2["Region (geografisch-kulturell), in Berlin: Stadt Berlin"]
+        R2["Regeln 4–6: offen, von der Stadt Berlin festzulegen"]
+    end
+    subgraph S3["Clubkommission, in Berlin: Clubcommission Berlin"]
+        R3["Regeln 7–9: offen, von der Clubcommission Berlin festzulegen"]
+    end
+    subgraph S4["Club"]
+        R4["Regel 10 (optional): schützt Gäste vor einer für sie falschen Veranstaltung"]
+    end
+    subgraph S5["Tür"]
+        T1["Die Tür darf nicht übergangen werden. Sie behält das letzte Wort."]
+        T2["Vertrauen sprechen der Club, die Bouncer und das Personal im Club aus."]
+        T3["Offen: wie der Vertrauensvorschuss an der Tür sichtbar wird"]
+    end
+    subgraph S6["Clownfisch"]
+        C1["Allgemeiner Vertrauensvorschuss für Clownfische, die sich auf die Regeln 1–3 einlassen"]
+        C2["Höchstens 2 Fische. Fische sind Vertrauenskapital, kein Geld."]
+    end
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+```
 
 ### 4.1 Vertrauen
 

@@ -43,6 +43,34 @@ Non-objectifs :
 5. **Remise au club :** lecteur à l'épuisette. On pose la puce, le poisson passe dans l'aquarium et l'emplacement sur la puce est vidé ; en partant, c'est l'inverse. Le club ne libère un poisson qu'une fois l'écriture avérée.
 6. **Protection contre la falsification par signature, protection contre la copie par le club.** Détails et limites : [Sécurité et protection des données](0002/sicherheit.fr.md).
 
+Le modèle en couches suivant résume la proposition : du poisson au futur répertoire, en passant par le support et le lecteur.
+
+```mermaid
+flowchart TB
+    subgraph L1["Poisson (données)"]
+        F1["Forme abrégée, 48 octets : identifiant, nom, patrimoine génétique, âge"]
+        F2["Signature du club qui l'a émis, 64 octets"]
+    end
+    subgraph L2["Support : au plus 2 poissons, un poisson jamais sur les deux supports à la fois"]
+        G1["Clé USB : forme abrégée à côté du fichier JSON actuel"]
+        G2["Puce NFC : forme abrégée dans une entrée NDEF. Pour le pilote NTAG 424 DNA, en alternative MIFARE DESFire EV3"]
+    end
+    subgraph L3["Lecteur"]
+        H1["À la maison : téléphone Android (Web NFC dans le navigateur Chrome) ou ordinateur avec lecteur USB et programme auxiliaire"]
+        H2["Le téléphone n'est qu'un lecteur, pas un support : les poissons ne se trouvent jamais dans le téléphone ni dans un portefeuille numérique (wallet)"]
+        H3["Plus tard : iPhone avec une application propre (Core NFC)"]
+        H4["Au club : lecteur à l'épuisette, le poisson passe dans l'aquarium, en partant c'est l'inverse"]
+        H5["Question ouverte : un club peut-il s'enregistrer hors ligne sans mettre la clé maîtresse dans chaque lecteur"]
+    end
+    subgraph L4["Répertoire commun : tâche de la future blockchain, non fixée ici"]
+        K1["La référence n'est pas stockée, mais calculée : SHA-256 sur la forme abrégée et la signature (32 octets)"]
+        K2["Uniquement les naissances, les contingents et le statut « nage / à terre »"]
+        K3["Ni personnes ni heures de visite"]
+        K4["Ouvert : la Clubcommission et le CCC décident de ce qu'il contient exactement, pour autant qu'ils y consentent"]
+    end
+    L1 --> L2 --> L3 --> L4
+```
+
 ## 4. Ce que cela apporte honnêtement, et ce que cela n'apporte pas
 
 - Une signature empêche d'inventer de nouveaux poissons. Elle N'empêche PAS de copier les octets d'un poisson authentique, ni sur la clé ni sur une puce, même sûre, car le poisson est librement lisible.

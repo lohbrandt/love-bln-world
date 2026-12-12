@@ -43,6 +43,34 @@ Nicht-Ziele:
 5. **Übergabe im Club:** Lesegerät am Kescher. Auflegen, der Fisch wechselt ins Aquarium und der Platz auf dem Chip wird geleert, beim Gehen umgekehrt. Der Club gibt einen Fisch erst frei, wenn das Schreiben nachweislich geklappt hat.
 6. **Fälschungsschutz durch Signatur, Kopierschutz durch den Club.** Details und Grenzen: [Sicherheit und Datenschutz](0002/sicherheit.md).
 
+Das folgende Schichtenmodell fasst den Vorschlag zusammen: vom Fisch über Träger und Lesegerät bis zum späteren Verzeichnis.
+
+```mermaid
+flowchart TB
+    subgraph L1["Fisch (Daten)"]
+        F1["Kurzform, 48 Byte: Kennung, Name, Erbgut, Alter"]
+        F2["Signatur des Clubs, der ihn ausgegeben hat, 64 Byte"]
+    end
+    subgraph L2["Träger: höchstens 2 Fische, ein Fisch nie auf beiden Trägern zugleich"]
+        G1["USB-Stick: Kurzform neben der heutigen JSON-Datei"]
+        G2["NFC-Chip: Kurzform in einem NDEF-Eintrag. Für den Pilot NTAG 424 DNA, als Alternative MIFARE DESFire EV3"]
+    end
+    subgraph L3["Lesegerät"]
+        H1["Zuhause: Android-Handy (Web NFC im Chrome-Browser) oder Rechner mit USB-Lesegerät und Hilfsprogramm"]
+        H2["Das Handy ist nur Lesegerät, kein Träger: Fische liegen nie im Handy und nie in einer Wallet"]
+        H3["Später: iPhone mit eigener App (Core NFC)"]
+        H4["Im Club: Lesegerät am Kescher, der Fisch wechselt ins Aquarium, beim Gehen umgekehrt"]
+        H5["Offen: ob ein Club offline einchecken kann, ohne den Hauptschlüssel in jedes Lesegerät zu legen"]
+    end
+    subgraph L4["Gemeinsames Verzeichnis: Aufgabe der späteren Blockchain, hier nicht festgelegt"]
+        K1["Verweis wird nicht gespeichert, sondern berechnet: SHA-256 über Kurzform und Signatur (32 Byte)"]
+        K2["Nur Geburten, Kontingente und der Status „schwimmt / an Land“"]
+        K3["Keine Personen, keine Besuchszeiten"]
+        K4["Offen: was genau, entscheiden Clubcommission und CCC, sofern sie zustimmen"]
+    end
+    L1 --> L2 --> L3 --> L4
+```
+
 ## 4. Was das ehrlich leistet und was nicht
 
 - Eine Signatur verhindert, dass jemand neue Fische erfindet. Sie verhindert NICHT, dass jemand die Bytes eines echten Fischs kopiert, weder auf dem Stick noch auf einem Chip, auch nicht auf einem sicheren, denn der Fisch liegt frei lesbar.
