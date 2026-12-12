@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Tests für den Prüfer ohne Docker; das Go-Werkzeug und das Log sind nachgebaut. Der echte Ablauf steht in
 test_verzeichnis_ablauf.py."""
+import base64
 import contextlib
 import io
 import json
@@ -46,14 +47,36 @@ class FindeDoppelTests(unittest.TestCase):
         self.assertEqual(pruefer.finde_doppel(eintraege), [{"fisch": A, "tag": TAG, "index": 3}])
 
 
+class WurzelTests(unittest.TestCase):
+    """Bekannte Werte aus den Testdaten von Certificate Transparency (RFC 6962)."""
+    BLAETTER = [bytes.fromhex(b) for b in ("", "00", "10", "2021", "3031", "40414243", "5051525354555657",
+                                           "606162636465666768696a6b6c6d6e6f")]
+    WURZELN = {
+        0: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        1: "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        2: "fac54203e7cc696cf0dfcb42c92a1d9dbaf70ad9e621f4bd8d98662f00e3c125",
+        3: "aeb6bcfe274b70a14fb067a5e5578264db0fa9b51af5e0ba159158f329e06e77",
+        7: "ddb89be403809e325750d3d263cd78929c2942b7942a34b77e122c9594a74c8c",
+        8: "5dc9da79a70659a9ad559cb701ded9a2ab9d823aad2f4960cfe370eff4604328",
+    }
+
+    def test_bekannte_werte(self):
+        for anzahl, wurzel in self.WURZELN.items():
+            with self.subTest(anzahl):
+                self.assertEqual(pruefer.wurzel(self.BLAETTER[:anzahl]).hex(), wurzel)
+
+
 class LaufTests(unittest.TestCase):
-    def lauf(self, zeilen, gegengezeichnet=True, groesse=None):
-        """Endstand und Meldungen; `zeilen` sind Einträge oder rohe Bytes."""
+    def lauf(self, zeilen, gegengezeichnet=True, groesse=None, signiert=None):
+        """Endstand und Meldungen; `zeilen` sind Einträge oder rohe Bytes. `signiert`: was die Zeugen gesehen haben."""
         ablage = SpeicherAblage()
         for zeile in zeilen:
             ablage.anhaengen(zeile if isinstance(zeile, bytes) else regeln.serialisiere(zeile))
         groesse = len(zeilen) if groesse is None else groesse
-        return self.starte(ablage, lambda: (gegengezeichnet, groesse))
+        if not gegengezeichnet:
+            return self.starte(ablage, lambda: None)
+        gesehen = ablage.alle() if signiert is None else [regeln.serialisiere(e) for e in signiert]
+        return self.starte(ablage, lambda: (groesse, pruefer.wurzel(gesehen[:groesse])))
 
     def starte(self, ablage, pruefpunkt):
         aus = io.StringIO()
@@ -65,18 +88,33 @@ class LaufTests(unittest.TestCase):
     def test_alles_in_ordnung(self):
         self.assertEqual(self.lauf([geboren(), eintrag("schwimmt")]),
                          (0, [{"geprueft": 2, "doppel": 0, "gegengezeichnet": True, "pruefpunkt_groesse": 2,
-                               "nach_pruefpunkt": 0}]))
+                               "nach_pruefpunkt": 0, "eintraege_echt": True}]))
 
     def test_doppel_auch_nach_dem_pruefpunkt(self):
         endstand, meldungen = self.lauf([geboren(), eintrag("schwimmt"), eintrag("schwimmt")], groesse=1)
         self.assertEqual(endstand, 1)
         self.assertEqual(meldungen, [{"fisch": A, "tag": TAG, "index": 2},
                                      {"geprueft": 3, "doppel": 1, "gegengezeichnet": True, "pruefpunkt_groesse": 1,
-                                      "nach_pruefpunkt": 2}])
+                                      "nach_pruefpunkt": 2, "eintraege_echt": True}])
 
     def test_nicht_gegengezeichnet(self):
-        endstand, meldungen = self.lauf([geboren()], gegengezeichnet=False)
-        self.assertEqual((endstand, meldungen[-1]["gegengezeichnet"]), (1, False))
+        # Ohne Gegenzeichnung ist nichts belegt: kein Eintrag abgedeckt, keiner als echt bestätigt.
+        self.assertEqual(self.lauf([geboren()], gegengezeichnet=False),
+                         (1, [{"geprueft": 1, "doppel": 0, "gegengezeichnet": False, "pruefpunkt_groesse": 0,
+                               "nach_pruefpunkt": 1, "eintraege_echt": False}]))
+
+    def test_veraenderter_eintrag(self):
+        signiert = [geboren(), geboren(B), eintrag("schwimmt")]
+        fehler = {"fehler": "Einträge passen nicht zum gegengezeichneten Prüfpunkt"}
+        for ersatz in (eintrag("schwimmt", B), b"kaputt"):
+            with self.subTest(ersatz):
+                endstand, meldungen = self.lauf([*signiert[:2], ersatz], signiert=signiert)
+                self.assertEqual(endstand, 1)
+                self.assertIn(fehler, meldungen)
+                self.assertEqual((meldungen[-1]["gegengezeichnet"], meldungen[-1]["eintraege_echt"]), (True, False))
+        # Hinter dem Prüfpunkt ist noch nichts belegt, also auch nichts falsch.
+        endstand, meldungen = self.lauf([*signiert[:2], eintrag("schwimmt", B)], signiert=signiert, groesse=2)
+        self.assertEqual((endstand, meldungen[-1]["eintraege_echt"]), (0, True))
 
     def test_ausgabe_ohne_club(self):
         self.lauf([geboren(), eintrag("schwimmt", club="club-a"), eintrag("schwimmt", club="club-a"),
@@ -108,7 +146,7 @@ class LaufTests(unittest.TestCase):
 
         fehler = (2, [{"fehler": "log nicht lesbar"}])
         self.assertEqual(self.starte(SpeicherAblage(), wirft(OSError("weg"))), fehler)
-        self.assertEqual(self.starte(Weg, lambda: (True, 0)), fehler)
+        self.assertEqual(self.starte(Weg, lambda: (0, pruefer.wurzel([]))), fehler)
         # Weniger Einträge, als gegengezeichnet sind: Es fehlt etwas.
         self.assertEqual(self.lauf([geboren()], groesse=2), fehler)
 
@@ -120,9 +158,12 @@ class WerkzeugTests(unittest.TestCase):
         return pruefer.frage_werkzeug([sys.executable, "-c", skript])
 
     def test_endstand(self):
-        self.assertEqual(self.frage("print(7)"), (True, 7))
-        self.assertEqual(self.frage("print(7); raise SystemExit(1)"), (False, 7))
-        for skript in ("raise SystemExit(2)", "print(7); raise SystemExit(2)", "pass", "print('viele')", "print(-1)"):
+        wurzel = bytes(range(32))
+        zeile = "7 " + base64.b64encode(wurzel).decode()
+        self.assertEqual(self.frage(f"print({zeile!r})"), (7, wurzel))
+        self.assertIsNone(self.frage("raise SystemExit(1)"))
+        for skript in ("raise SystemExit(2)", f"print({zeile!r}); raise SystemExit(2)", "pass", "print(7)",
+                       "print('7 kurz')", "print('7 AAAA')", f"print('-' + {zeile!r})"):
             with self.subTest(skript), self.assertRaises((OSError, ValueError)):
                 self.frage(skript)
 

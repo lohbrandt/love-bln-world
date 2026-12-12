@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
-"""Prüfer: liest das Log, meldet Doppel und prüft, ob 2 von 3 Zeugen den Prüfpunkt gegengezeichnet haben.
+"""Prüfer: liest das Log, meldet Doppel und prüft, ob 2 von 3 Zeugen genau diese Einträge gegengezeichnet haben.
 
     docker compose run --rm pruefer
 
 Ausgabe: JSON-Zeilen auf stdout, zuletzt die Summe; nie ein Club.
     {"fisch": ..., "tag": ..., "index": ...}    Check-in eines Fischs, der schon schwimmt
     {"unlesbar": index}                         Eintrag, der nicht ins Format passt
-    {"geprueft": n, "doppel": m, "gegengezeichnet": true|false, "pruefpunkt_groesse": k, "nach_pruefpunkt": x}
+    {"fehler": ...}                             was nicht stimmt; bei Endstand 2 ohne Summe danach
+    {"geprueft": n, "doppel": m, "gegengezeichnet": true|false, "pruefpunkt_groesse": k, "nach_pruefpunkt": x,
+     "eintraege_echt": true|false}
 `nach_pruefpunkt` zählt gelesene Einträge, die der Prüfpunkt noch nicht abdeckt; auch sie werden auf Doppel geprüft.
-Ohne Gegenzeichnung ist `pruefpunkt_groesse` nur die unbestätigte Angabe des Logs.
+`eintraege_echt`: Die ersten k Einträge ergeben den Wurzelwert des gegengezeichneten Prüfpunkts (RFC 6962).
+Ohne Gegenzeichnung ist nichts belegt, dann ist k = 0 und `eintraege_echt` false.
 
-Endstand: 0 in Ordnung, 1 Doppel oder nicht gegengezeichnet, 2 Log nicht oder nicht ganz lesbar.
-
-Grenze: Geprüft werden die Unterschriften unter dem Prüfpunkt, nicht, ob die gelesenen Einträge seinen Wurzelwert
-ergeben.
+Endstand: 0 in Ordnung; 1 Doppel, nicht gegengezeichnet oder Einträge verändert; 2 Log nicht oder nicht ganz lesbar.
 """
+import base64
+import hashlib
 import json
 import os
 import subprocess
@@ -59,28 +61,45 @@ def lies_eintrag(zeile: bytes) -> dict:
     return {}
 
 
-def frage_werkzeug(befehl: list) -> tuple:
-    """(gegengezeichnet, Größe laut Prüfpunkt) vom Go-Werkzeug (main.go)."""
+def wurzel(zeilen: list) -> bytes:
+    """Wurzelwert nach RFC 6962: Blatt = SHA-256(0x00, Eintrag), Knoten = SHA-256(0x01, links, rechts)."""
+    if not zeilen:
+        return hashlib.sha256().digest()
+    ebene = [hashlib.sha256(b"\x00" + z).digest() for z in zeilen]
+    while len(ebene) > 1:
+        # Ein Rest ohne Partner steigt unverändert auf.
+        rest = ebene[-1:] if len(ebene) % 2 else []
+        ebene = [hashlib.sha256(b"\x01" + a + b).digest() for a, b in zip(ebene[::2], ebene[1::2])] + rest
+    return ebene[0]
+
+
+def frage_werkzeug(befehl: list):
+    """(Größe, Wurzelwert) des gegengezeichneten Prüfpunkts vom Go-Werkzeug (main.go), sonst None."""
     fertig = subprocess.run(befehl, stdout=subprocess.PIPE, text=True, timeout=30, check=False)
-    if fertig.returncode not in (0, 1):
+    if fertig.returncode == 1:
+        return None
+    if fertig.returncode != 0:
         raise OSError(f"Prüfpunkt nicht lesbar (Endstand {fertig.returncode})")
-    groesse = int(fertig.stdout)
-    if groesse < 0:
-        raise ValueError("Prüfpunkt mit negativer Größe")
-    return fertig.returncode == 0, groesse
+    groesse, wert = fertig.stdout.split()
+    groesse, wert = int(groesse), base64.b64decode(wert, validate=True)
+    if groesse < 0 or len(wert) != hashlib.sha256().digest_size:
+        raise ValueError("Prüfpunkt mit ungültiger Größe oder Wurzel")
+    return groesse, wert
 
 
 def melde(**meldung) -> None:
-    print(json.dumps(meldung), flush=True)
+    print(json.dumps(meldung, ensure_ascii=False), flush=True)
 
 
 def lauf(ablage, pruefpunkt) -> int:
-    """Ein Durchgang; `pruefpunkt` liefert (gegengezeichnet, Größe). Gibt den Endstand zurück."""
+    """Ein Durchgang; `pruefpunkt` liefert (Größe, Wurzelwert) oder None. Gibt den Endstand zurück."""
     try:
         # Erst der Prüfpunkt, dann die Einträge: So kann das Log dazwischen nur wachsen.
-        gegengezeichnet, groesse = pruefpunkt()
+        belegt = pruefpunkt()
+        gegengezeichnet = belegt is not None
+        groesse, soll = belegt if gegengezeichnet else (0, None)
         zeilen = ablage.alle()
-        if gegengezeichnet and len(zeilen) < groesse:
+        if len(zeilen) < groesse:
             raise ValueError(f"nur {len(zeilen)} von {groesse} gegengezeichneten Einträgen im Log")
     except Exception as fehler:  # Jeder Fehler heißt: keine Aussage, nie „in Ordnung“ und nie „Doppel“.
         print(f"Log nicht lesbar: {fehler}", file=sys.stderr)
@@ -93,8 +112,13 @@ def lauf(ablage, pruefpunkt) -> int:
         melde(**fund)
     for index in unlesbar:
         melde(unlesbar=index)
+    echt = gegengezeichnet and wurzel(zeilen[:groesse]) == soll
+    if gegengezeichnet and not echt:
+        melde(fehler="Einträge passen nicht zum gegengezeichneten Prüfpunkt")
     melde(geprueft=len(zeilen), doppel=len(doppel), gegengezeichnet=gegengezeichnet, pruefpunkt_groesse=groesse,
-          nach_pruefpunkt=max(0, len(zeilen) - groesse))
+          nach_pruefpunkt=len(zeilen) - groesse, eintraege_echt=echt)
+    if gegengezeichnet and not echt:
+        return 1  # auch wenn der veränderte Eintrag zugleich unlesbar ist
     if unlesbar:
         return 2
     return 1 if doppel or not gegengezeichnet else 0

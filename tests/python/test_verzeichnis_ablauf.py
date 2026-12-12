@@ -341,7 +341,8 @@ class AblaufTests(Aufbau):
         stand = len(self.eintraege())
         self.warte_auf_pruefpunkt(stand)
         self.assertEqual(self.pruefer(), (0, [{"geprueft": stand, "doppel": 0, "gegengezeichnet": True,
-                                               "pruefpunkt_groesse": stand, "nach_pruefpunkt": 0}]))
+                                               "pruefpunkt_groesse": stand, "nach_pruefpunkt": 0,
+                                               "eintraege_echt": True}]))
 
         # Ein Zeuge fehlt: Das Doppel wird trotzdem gemeldet, 2 von 3 reichen.
         self.addCleanup(self.alle_zeugen_zurueck)
@@ -350,7 +351,7 @@ class AblaufTests(Aufbau):
         self.warte_auf_pruefpunkt(stand + 1)
         doppel = {"fisch": fisch, "tag": self.heute(), "index": stand}
         summe = {"geprueft": stand + 1, "doppel": 1, "gegengezeichnet": True, "pruefpunkt_groesse": stand + 1,
-                 "nach_pruefpunkt": 0}
+                 "nach_pruefpunkt": 0, "eintraege_echt": True}
         self.assertEqual(self.pruefer(), (1, [doppel, summe]))
         self.assertNotIn("zeuge-c", self.compose("ps", "--services", "--status", "running").split())
 
@@ -360,7 +361,8 @@ class AblaufTests(Aufbau):
         streng = self.ordner / "strenge-regel"
         streng.write_text(regel.replace("group zeugen 2 ", "group zeugen 3 "), encoding="utf-8")
         self.assertEqual(self.pruefer("-v", f"{streng}:/tmp/regel:ro", "-e", "ZEUGEN_REGEL=/tmp/regel"),
-                         (1, [doppel, {**summe, "gegengezeichnet": False}]))
+                         (1, [doppel, {**summe, "gegengezeichnet": False, "pruefpunkt_groesse": 0,
+                                       "nach_pruefpunkt": stand + 1, "eintraege_echt": False}]))
 
         # Ohne Log keine Aussage.
         self.addCleanup(self.compose, "start", "--wait", "log")
@@ -436,6 +438,22 @@ class UmgeschriebenesLogTests(Aufbau):
         # Es lag an den Zeugen, nicht an einem Ausfall: Alle drei laufen.
         self.assertEqual(set(self.compose("ps", "--services", "--status", "running").split()),
                          {"log", "zeuge-a", "zeuge-b", "zeuge-c", "verzeichnis-api"})
+
+        # Der alte Prüfpunkt ist echt und deckt die ersten zwei Einträge ab.
+        self.compose("build", "pruefer")
+        summe = {"geprueft": 4, "doppel": 0, "gegengezeichnet": True, "pruefpunkt_groesse": 2, "nach_pruefpunkt": 2,
+                 "eintraege_echt": True}
+        self.assertEqual(self.pruefer(), (0, [summe]))
+        # Der Betreiber lässt ihn stehen und liefert dazu einen veränderten Eintrag aus.
+        self.im_log_ordner("""python3 -c '
+from pathlib import Path
+datei = Path("/daten/tile/entries/000.p/4")
+roh = datei.read_bytes()
+assert roh.count(b"a" * 64) == 1
+datei.write_bytes(roh.replace(b"a" * 64, b"e" * 64))'""")
+        self.assertEqual(self.pruefpunkt(), alt)
+        self.assertEqual(self.pruefer(), (1, [{"fehler": "Einträge passen nicht zum gegengezeichneten Prüfpunkt"},
+                                              {**summe, "eintraege_echt": False}]))
 
 
 if __name__ == "__main__":

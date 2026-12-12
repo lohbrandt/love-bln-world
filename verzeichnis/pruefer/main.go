@@ -1,17 +1,16 @@
 // gegenzeichnung holt den Prüfpunkt des Logs und prüft ihn gegen die Zeugen-Regel (Werkzeug für pruefer.py).
 //
-// Ausgabe: Größe laut Prüfpunkt. Endstand 0 = vom Log signiert und nach der Regel gegengezeichnet, 1 = nicht (die Größe
-// ist dann unbestätigt), 2 = Regel oder Prüfpunkt nicht lesbar.
+// Endstand 0 = vom Log signiert und nach der Regel gegengezeichnet; nur dann Ausgabe "<Größe> <Wurzelwert in Base64>".
+// Endstand 1 = nicht gegengezeichnet, 2 = Regel oder Prüfpunkt nicht lesbar.
 package main
 
 import (
+	"encoding/base64"
 	"flag"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
-	"strconv"
-	"strings"
 	"time"
 
 	"github.com/transparency-dev/formats/policy"
@@ -38,10 +37,9 @@ func main() {
 	geprueft, err := zeugen.Verify(punkt)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "nicht gegengezeichnet:", err)
-		fmt.Println(behaupteteGroesse(punkt))
 		os.Exit(1)
 	}
-	fmt.Println(geprueft.Size)
+	fmt.Println(geprueft.Size, base64.StdEncoding.EncodeToString(geprueft.Hash))
 }
 
 func hole(url string) ([]byte, error) {
@@ -55,19 +53,6 @@ func hole(url string) ([]byte, error) {
 		return nil, fmt.Errorf("%s antwortet mit %s", url, antwort.Status)
 	}
 	return io.ReadAll(io.LimitReader(antwort.Body, 1<<20))
-}
-
-// behaupteteGroesse liest die zweite Zeile eines ungeprüften Prüfpunkts; 0, wenn dort keine Zahl steht.
-func behaupteteGroesse(punkt []byte) uint64 {
-	zeilen := strings.SplitN(string(punkt), "\n", 3)
-	if len(zeilen) < 2 {
-		return 0
-	}
-	groesse, err := strconv.ParseUint(zeilen[1], 10, 64)
-	if err != nil {
-		return 0
-	}
-	return groesse
 }
 
 func beiFehler(err error) {
