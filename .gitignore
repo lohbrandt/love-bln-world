@@ -6,3 +6,4 @@ boerse-demo/
 __pycache__/
 test-results/
 playwright-report/
+docs/handouts/druck/
