@@ -151,6 +151,12 @@ def waehle_ablage(umgebung) -> Ablage:
     sys.exit(f"ABLAGE muss tessera oder speicher sein, nicht {art!r}.")
 
 
+def lies_konfig(umgebung) -> Konfig:
+    """Gesamtgrenze und Länder aus der Umgebung; wirft ValueError, wenn sie nicht passen."""
+    laender = tuple(l.strip() for l in umgebung.get("LAENDER", "DE").split(",") if l.strip())
+    return Konfig(gesamtgrenze=int(umgebung.get("GESAMTGRENZE", "1000")), laender=laender)
+
+
 def main(umgebung=None) -> None:
     umgebung = os.environ if umgebung is None else umgebung
     ordner = umgebung.get("GEHEIMNIS_ORDNER", "/run/secrets/clubs")
@@ -158,9 +164,7 @@ def main(umgebung=None) -> None:
     if not geheimnisse:
         sys.exit(f"Keine Club-Geheimnisse in {ordner} gefunden: Der Server startet nicht.")
     try:
-        grenze = int(umgebung.get("GESAMTGRENZE", "1000"))
-        laender = tuple(l.strip() for l in umgebung.get("LAENDER", "DE").split(",") if l.strip())
-        konfig = Konfig(gesamtgrenze=grenze, laender=laender)
+        konfig = lies_konfig(umgebung)
     except ValueError as fehler:
         sys.exit(f"Ungültige Konfiguration (GESAMTGRENZE, LAENDER): {fehler}")
     ablage = waehle_ablage(umgebung)

@@ -63,7 +63,10 @@ class Zustand:
         return zustand
 
     def anwenden(self, eintrag: dict) -> None:
-        """Übernimmt einen schon geprüften Eintrag (Log oder Ergebnis von pruefe)."""
+        """Übernimmt einen schon geprüften Eintrag (Log oder Ergebnis von pruefe).
+
+        Im Log dürfen die ersten Fische ohne Eltern stehen (startbestand.py); pruefe verlangt immer zwei.
+        """
         art = eintrag["art"]
         fisch = eintrag["fisch"].lower()
         tag = date.fromisoformat(eintrag["tag"])

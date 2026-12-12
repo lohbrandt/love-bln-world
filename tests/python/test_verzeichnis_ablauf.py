@@ -261,7 +261,11 @@ class Aufbau(unittest.TestCase):
 
     @classmethod
     def poste(cls, art, fisch, **kopf):
-        koerper = json.dumps({"fisch": fisch, "tag": cls.heute()}).encode()
+        return cls.poste_koerper(art, {"fisch": fisch, "tag": cls.heute()}, **kopf)
+
+    @classmethod
+    def poste_koerper(cls, art, daten, **kopf):
+        koerper = json.dumps(daten).encode()
         return cls.anfrage("POST", "/eintrag/" + art, koerper,
                            {"X-Club": "club-a", "X-Signatur": clubs.signiere(cls.geheimnis, koerper), **kopf})
 
@@ -386,6 +390,46 @@ class AblaufTests(Aufbau):
         # Gegenprobe: Mit zwei Zeugen erscheint der Prüfpunkt in derselben Frist.
         self.compose("start", "--wait", "zeuge-b")
         self.warte_auf_pruefpunkt(antwort["index"] + 1)
+
+
+@unittest.skipIf(KEIN_ABLAUF, KEIN_ABLAUF)
+class StartbestandTests(Aufbau):
+    """Der Weg aus der Anleitung; eigene Klasse, weil er ein leeres Log braucht."""
+
+    def startbestand(self, *schalter):
+        """Startet startbestand.py wie in der Anleitung: über stdin in einem Container der Schnittstelle."""
+        with open(ORDNER / "startbestand.py", "rb") as skript:
+            return subprocess.run(
+                ["docker", "compose", "-p", PROJEKT, "-f", str(ORDNER / "compose.yaml"), "run", "--rm", "-T",
+                 "verzeichnis-api", "python3", "-B", "-", *schalter],
+                env=self.umgebung, stdin=skript, capture_output=True, text=True, timeout=120)
+
+    def test_startbestand_dann_geburt_ueber_die_schnittstelle(self):
+        fertig = self.startbestand("--anzahl", "2")
+        self.assertEqual(fertig.returncode, 0, fertig.stderr)
+        eltern = fertig.stdout.splitlines()
+        self.assertEqual([(e["fisch"], e["eltern"]) for e in self.eintraege()], [(f, []) for f in eltern])
+        self.starte_schnittstelle_neu()  # sie lief hier schon und kennt die Fische sonst nicht
+
+        # Ohne Eltern geht es über die Schnittstelle nicht.
+        kind = {"fisch": "e" * 64, "land": "DE", "tag": self.heute()}
+        self.assertEqual(self.poste_koerper("geboren", {**kind, "eltern": []}), (400, {"grund": "eltern"}))
+        for fisch in eltern:
+            self.assertEqual(self.poste("schwimmt", fisch)[0], 201)
+        self.assertEqual(self.poste_koerper("geboren", {**kind, "eltern": eltern}), (201, {"index": 4}))
+        self.assertEqual(self.anfrage("GET", "/kontingent/DE")[1]["geboren"], 3)
+
+        # Ein zweiter Startbestand wird abgelehnt und ändert nichts.
+        nochmal = self.startbestand()
+        self.assertEqual((nochmal.returncode, nochmal.stdout), (1, ""))
+        self.assertIn("nicht leer", nochmal.stderr)
+        self.assertEqual(len(self.eintraege()), 5)
+
+        self.warte_auf_pruefpunkt(5)
+        self.compose("build", "pruefer")
+        self.assertEqual(self.pruefer(), (0, [{"geprueft": 5, "doppel": 0, "gegengezeichnet": True,
+                                               "pruefpunkt_groesse": 5, "nach_pruefpunkt": 0,
+                                               "eintraege_echt": True}]))
 
 
 @unittest.skipIf(KEIN_ABLAUF, KEIN_ABLAUF)
