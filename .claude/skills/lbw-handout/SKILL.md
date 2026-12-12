@@ -36,6 +36,7 @@ Anrede nach `zielgruppen.md` („ihr“, „du“ oder „Sie“), im ganzen Bla
 - Keine Fachwörter ohne Erklärung im selben Satz; „Clownfisch“ beim ersten Vorkommen erklären.
 - Jede Zusage braucht eine Quelle im Repo. „Keine Daten zur Person, kein Tracking“: RFC 0002. Nicht Belegtes
   heißt „noch offen“. Nichts versprechen, was erst erarbeitet wird (der Vorschuss ist ein Ziel, kein Zustand).
+- Vertrauen ist **Vertrauenskapital**, kein Geld: nie „Währung“, „Bank“, „Token“, „Coin“, kein Preis, kein Kauf.
 - Nie erfinden: Vertrauens-Mechanismus, Termine, Geld, Zusagen von Partnern. Partner nur mit Status
   („angefragt“), nie als Unterstützer, solange sie nicht zugesagt haben.
 

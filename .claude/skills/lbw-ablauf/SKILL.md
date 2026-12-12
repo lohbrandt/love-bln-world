@@ -59,6 +59,18 @@ Lokale Modelle prüfen nur, sie schreiben keine Texte. Ist Ollama nicht erreichb
 - Push und Pull Request erst nach Steffens „ja“. Der PR nennt: Zusammenhänge, Testergebnis, Review, Übersetzungen
   mit Rückübersetzung, offene Punkte.
 
+## Entscheidungen sofort nachziehen
+
+Entscheidet Steffen etwas, auch mitten im Gespräch oder Brainstorming, wird es sofort in den Skills festgehalten,
+nicht erst im RFC: nach `superpowers:writing-skills` (Baseline, Änderung, `tests/python/test_skills.py`, Evals).
+Was noch nicht im RFC steht, heißt im Skill „entschieden (Steffen, Datum), noch nicht im RFC“. Danach sagen, welche
+Dokumente (RFC, Übersetzungen, Handouts) dadurch veraltet sind, und fragen, ob sie jetzt nachgezogen werden.
+
+## Gegenprüfen
+
+Vor dem Vorlegen jeder Lösung: Wie würde der CCC das lösen? Wie würde Anthropic das lösen? (Skill `love-bln-world`,
+Arbeitsweise.)
+
 ## Welcher Skill gilt
 
 | Thema | Skill |

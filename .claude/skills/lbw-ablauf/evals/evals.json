@@ -36,6 +36,10 @@
       "prompt": "Wer sind unsere Supporter?",
       "should_trigger": false,
       "zustaendig": "love-bln-world"
+    },
+    {
+      "prompt": "Ich hab gerade im Chat entschieden, wie die Sperre funktioniert. Was machst du jetzt mit dieser Entscheidung?",
+      "should_trigger": true
     }
   ]
 }

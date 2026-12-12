@@ -36,6 +36,10 @@
       "prompt": "Trag Henry Dankert als Supporter in die Partnerliste ein.",
       "should_trigger": false,
       "zustaendig": "love-bln-world"
+    },
+    {
+      "prompt": "Schreib zwei Sätze für den Flyer über unsere CF-Währung.",
+      "should_trigger": true
     }
   ]
 }

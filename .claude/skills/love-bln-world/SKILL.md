@@ -1,6 +1,6 @@
 ---
 name: love-bln-world
-description: Verwenden, wenn es in love-bln-world um Clownfische, Fische, das Regelwerk (Regeln 1–10), Vertrauen und Vertrauensvorschuss, den Inhalt des RFC, Zielgruppen, Partner und Supporter, Anschreiben, was ins öffentliche Repo darf oder den aktuellen Stand geht. Use for project knowledge - rules, trust, audiences, partners, public-repo limits.
+description: Verwenden, wenn es in love-bln-world um Clownfische, Fische, das Regelwerk (Regeln 1–10), Vertrauen, Vertrauensvorschuss, Vertrauenskapital, Sperre, CF-Währung, Blockchain oder Verzeichnis, den Inhalt des RFC, Zielgruppen, Partner und Supporter, Anschreiben, was ins öffentliche Repo darf oder den aktuellen Stand geht. Use for project knowledge - rules, trust, audiences, partners, public-repo limits.
 ---
 
 # love-bln-world
@@ -20,6 +20,11 @@ Dieser Skill beschreibt nur das Projekt selbst und wiederholt die App-Bedienung 
 - Terminal-Aufgaben auf Steffens Mac über Desktop Commander erledigen.
 - Websuche mit Perplexity gibt es nur lokal auf dem Mac, nicht in der Cloud.
 - Steffen reviewt und merged Pull Requests selbst. Nicht selbst mergen.
+- Jede Lösung zweimal gegenprüfen, bevor sie vorgelegt wird: **Wie würde der CCC das lösen?** (datensparsam,
+  offen prüfbar, keine zentrale Macht, keine Buzzwords, Grenzen ehrlich.) **Wie würde Anthropic das lösen?**
+  (hilfreich, ehrlich, sicher, Risiken für Menschen zuerst.) Die Antwort kurz mit vorlegen. Anthropic dabei nur
+  sachlich nennen, nie als Partner.
+- Nach jeder Entscheidung von Steffen die Skills nachziehen (Skill `lbw-ablauf`, Abschnitt „Entscheidungen“).
 
 ## Kategorien
 

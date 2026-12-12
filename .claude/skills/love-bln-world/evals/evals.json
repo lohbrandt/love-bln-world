@@ -32,6 +32,14 @@
       "prompt": "Tests sind grün, mach den Pull Request nach develop auf.",
       "should_trigger": false,
       "zustaendig": "lbw-ablauf"
+    },
+    {
+      "prompt": "Wie verliert ein Clownfisch sein Vertrauen, und was passiert dann?",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Wie funktioniert unsere CF-Währung mit einer Bank in jedem Club?",
+      "should_trigger": true
     }
   ]
 }
