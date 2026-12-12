@@ -1,0 +1,37 @@
+{
+  "skill": "riff-app",
+  "version": "1",
+  "trigger_evals": [
+    {
+      "prompt": "Zeig mir das Riff auf drei Monitoren im Club.",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Mein Fisch soll zu Hause tanzen, der Stick heißt FISCH.",
+      "should_trigger": true
+    },
+    {
+      "prompt": "riff.py sagt, der Port 8010 ist belegt.",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Wie installiere ich das Riff unter Windows?",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Schreib ein Handout für Bouncer.",
+      "should_trigger": false,
+      "zustaendig": "lbw-handout"
+    },
+    {
+      "prompt": "Was heißt Vertrauensvorschuss im Regelwerk?",
+      "should_trigger": false,
+      "zustaendig": "love-bln-world"
+    },
+    {
+      "prompt": "Was kommt nach dem Review bis zum Merge?",
+      "should_trigger": false,
+      "zustaendig": "lbw-ablauf"
+    }
+  ]
+}

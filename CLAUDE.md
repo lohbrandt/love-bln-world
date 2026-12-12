@@ -1,7 +1,8 @@
 # love-bln-world – Hinweise für Claude Code
 
 Kommunikation mit Steffen auf Deutsch. Projektwissen (Regelwerk, Partner, Dokumente): Skill `love-bln-world`.
-Riff starten und anbieten: Skill `riff-app`.
+Riff starten und anbieten: Skill `riff-app`. Ablauf je Paket bis zum PR: Skill `lbw-ablauf`. Handouts für Zielgruppen:
+Skill `lbw-handout`.
 
 ## Aufbau
 
@@ -10,7 +11,10 @@ Riff starten und anbieten: Skill `riff-app`.
   JS-Unit-Tests `*.test.js` direkt daneben), `panorama` (zsh-Start für den Mac)
 - `ipad/` – nur die iPad-Fassung: README (sechs Sprachen), `VERSION`, `ANLEITUNG.md`; nutzt `src/web/`
 - `tests/python/` – Unit-Tests des Servers, `tests/e2e/` – Browser-Tests (Playwright, Test-Stick in `tests/e2e/stick/`)
-- `docs/` – RFC (`docs/rfc/`), Installationsanleitung (`docs/installation/`), Entwürfe (`docs/superpowers/`)
+- `docs/` – RFC (`docs/rfc/`), Installationsanleitung (`docs/installation/`), Handouts je Zielgruppe (`docs/handouts/`,
+  Druck mit `python3 src/handout.py`), Entwürfe (`docs/superpowers/`)
+- `verzeichnis/` – Prototyp des Verzeichnisses (signiertes Log, drei Zeugen, Schnittstelle, Prüfer; nur lokal mit
+  Docker Compose), ein Vorschlag an den CCC; Anleitung `verzeichnis/README.md` (sechs Sprachen)
 
 ## Befehle
 
@@ -18,6 +22,7 @@ Riff starten und anbieten: Skill `riff-app`.
 npm ci                  # einmal: Playwright für die Browser-Tests
 npm run test:unit       # node --test "src/web/*.test.js" und python3 -m unittest discover -s tests/python -t .
 npm run test:e2e        # npx playwright test
+VERZEICHNIS_ABLAUF=1 python3 -m unittest tests.python.test_verzeichnis_ablauf   # Verzeichnis-Prototyp, braucht Docker, rund 3 Minuten
 python3 src/riff.py zuhause --stick ORDNER
 python3 src/riff.py panorama
 ```

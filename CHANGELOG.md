@@ -6,6 +6,10 @@ Im Zweifel gilt die deutsche Fassung. / In case of doubt, the German version app
 
 ## Deutsch
 
+### Unveröffentlicht
+
+- **Verzeichnis-Prototyp** (`verzeichnis/`): signiertes Log mit drei Zeugen, Schnittstelle und Prüfer, nur lokal mit Docker Compose. Ein Vorschlag an den CCC, sofern er zustimmt; Anleitung in sechs Sprachen.
+
 ### v0.1.0 – 2026-12-08 (erste Veröffentlichung)
 
 - **RFC 0001** in sechs Sprachen: Regelwerk, Partner unter Vorbehalt, Supporter (Statements in `docs/supporters/`).
@@ -16,6 +20,10 @@ Im Zweifel gilt die deutsche Fassung. / In case of doubt, the German version app
 - **Mitwirken:** Ordner `mitwirken/`, Vorlagen für Issues und Pull Requests, Projekt-Skill.
 
 ## English
+
+### Unreleased
+
+- **Directory prototype** (`verzeichnis/`): signed log with three witnesses, interface and checker, local only with Docker Compose. A proposal to the CCC, subject to its consent; guide in six languages.
 
 ### v0.1.0 – 2026-12-08 (first release)
 
@@ -28,6 +36,10 @@ Im Zweifel gilt die deutsche Fassung. / In case of doubt, the German version app
 
 ## Français
 
+### Non publié
+
+- **Prototype de répertoire** (`verzeichnis/`) : journal signé avec trois témoins, interface et vérificateur, uniquement en local avec Docker Compose. Une proposition au CCC, sous réserve de son accord ; mode d'emploi en six langues.
+
 ### v0.1.0 – 2026-12-08 (première version)
 
 - **RFC 0001** en six langues : règles, partenaires sous réserve d'accord, soutiens (déclarations dans `docs/supporters/`).
@@ -38,6 +50,10 @@ Im Zweifel gilt die deutsche Fassung. / In case of doubt, the German version app
 - **Contribuer :** dossier `mitwirken/`, modèles d'issues et de pull requests, skill du projet.
 
 ## Español
+
+### Sin publicar
+
+- **Prototipo del registro** (`verzeichnis/`): bitácora firmada con tres testigos, interfaz y verificador, solo en local con Docker Compose. Una propuesta al CCC, sujeta a su aprobación; guía en seis idiomas.
 
 ### v0.1.0 – 2026-12-08 (primera versión)
 
@@ -50,6 +66,10 @@ Im Zweifel gilt die deutsche Fassung. / In case of doubt, the German version app
 
 ## 中文
 
+### 未发布
+
+- **目录原型**（`verzeichnis/`）：带三个见证方的签名日志、接口和检查程序，仅在本机用 Docker Compose 运行。这是向 CCC 提出的建议，以其同意为前提；说明有六种语言。
+
 ### v0.1.0 – 2026-12-08（首次发布）
 
 - **RFC 0001** 六种语言：规则、待同意的合作伙伴、支持者（声明见 `docs/supporters/`）。
@@ -60,6 +80,10 @@ Im Zweifel gilt die deutsche Fassung. / In case of doubt, the German version app
 - **参与：** `mitwirken/` 文件夹、issue 与 pull request 模板、项目 skill。
 
 ## Русский
+
+### Не выпущено
+
+- **Прототип реестра** (`verzeichnis/`): подписанный журнал с тремя свидетелями, интерфейс и проверяющий, только локально с Docker Compose. Предложение для CCC при условии его согласия; руководство на шести языках.
 
 ### v0.1.0 – 2026-12-08 (первый выпуск)
 

@@ -25,7 +25,7 @@ def frontmatter(text):
     return felder, text[m.end():]
 
 
-REFERENZEN = ["konzept.md", "dokumente.md", "partner.md", "stand.md"]
+REFERENZEN = ["konzept.md", "zielgruppen.md", "dokumente.md", "partner.md", "stand.md"]
 
 
 def alle_texte():

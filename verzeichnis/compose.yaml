@@ -1,0 +1,197 @@
+# Verzeichnis-Prototyp, Variante A: signiertes Log mit drei Zeugen. Nur lokal, ein Vorschlag an den CCC.
+#
+#   cd verzeichnis && bash schluessel.sh && docker compose up -d --build
+#
+# - Nach außen nur 127.0.0.1:8470. Log und Zeugen liegen im Netz `intern` ohne Weg nach draußen und ohne Port auf dem
+#   Rechner. OrbStack macht Container dem Mac trotzdem direkt erreichbar (*.orb.local): siehe README.md, Grenzen.
+# - Nutzer: Compose reicht Secrets aus Dateien mit den Rechten des Rechners durch (0600). Darum laufen alle Dienste
+#   mit der Nutzer-Kennung, der die Dateien gehören; schluessel.sh schreibt sie nach .env (keine Geheimnisse darin).
+# - VERZEICHNIS_PORT und VERZEICHNIS_SECRETS stellen Port und Schlüssel-Ordner um; die Ablauftests nutzen das, damit sie
+#   neben einem laufenden Prototyp stehen können. Nach außen bleibt es immer bei 127.0.0.1.
+# - Unter `configs` stehen nur öffentliche Schlüssel und Regeln.
+name: verzeichnis-prototyp
+
+x-absicherung: &absicherung
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: on-failure
+
+x-zeuge: &zeuge
+  <<: *absicherung
+  image: verzeichnis-prototyp/zeuge
+  build:
+    context: zeuge
+    args:
+      NUTZER: "${VERZEICHNIS_UID:?zuerst bash schluessel.sh ausführen}:${VERZEICHNIS_GID:?zuerst bash schluessel.sh ausführen}"
+  command:
+    - --listen=:8100
+    - --metrics_listen=
+    - --db_file=/daten/zeuge.sqlite
+    - --private_key_path=/run/secrets/zeuge
+    - --additional_logs=/etc/verzeichnis/logs.yaml
+  configs:
+    - source: logs
+      target: /etc/verzeichnis/logs.yaml
+
+services:
+  log:
+    <<: *absicherung
+    image: verzeichnis-prototyp/log
+    build:
+      context: log
+      target: log
+      args:
+        NUTZER: "${VERZEICHNIS_UID}:${VERZEICHNIS_GID}"
+    user: "${VERZEICHNIS_UID}:${VERZEICHNIS_GID}"
+    read_only: true
+    networks: [intern]
+    volumes:
+      - log-daten:/daten
+    secrets:
+      - source: log
+        target: /run/secrets/log
+    configs:
+      - source: zeugen-regel
+        target: /etc/verzeichnis/zeugen-regel
+    depends_on:
+      zeuge-a:
+        condition: service_healthy
+      zeuge-b:
+        condition: service_healthy
+      zeuge-c:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/verzeichnis-log", "--pruefe=http://127.0.0.1:2024/gesund"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  zeuge-a:
+    <<: *zeuge
+    user: "${VERZEICHNIS_UID}:${VERZEICHNIS_GID}"
+    read_only: true
+    networks: [intern]
+    volumes:
+      - zeuge-a-daten:/daten
+    secrets:
+      - source: zeuge-a
+        target: /run/secrets/zeuge
+    healthcheck: &zeuge-gesund
+      test: ["CMD", "/sonde"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  zeuge-b:
+    <<: *zeuge
+    user: "${VERZEICHNIS_UID}:${VERZEICHNIS_GID}"
+    read_only: true
+    networks: [intern]
+    volumes:
+      - zeuge-b-daten:/daten
+    secrets:
+      - source: zeuge-b
+        target: /run/secrets/zeuge
+    healthcheck: *zeuge-gesund
+
+  zeuge-c:
+    <<: *zeuge
+    user: "${VERZEICHNIS_UID}:${VERZEICHNIS_GID}"
+    read_only: true
+    networks: [intern]
+    volumes:
+      - zeuge-c-daten:/daten
+    secrets:
+      - source: zeuge-c
+        target: /run/secrets/zeuge
+    healthcheck: *zeuge-gesund
+
+  verzeichnis-api:
+    <<: *absicherung
+    image: verzeichnis-prototyp/api
+    build:
+      context: api
+      args:
+        NUTZER: "${VERZEICHNIS_UID}:${VERZEICHNIS_GID}"
+    init: true
+    user: "${VERZEICHNIS_UID}:${VERZEICHNIS_GID}"
+    read_only: true
+    networks: [intern, vorn]
+    ports:
+      - "127.0.0.1:${VERZEICHNIS_PORT:-8470}:8470"
+    environment:
+      ABLAGE: "tessera"
+      LOG_ADRESSE: "http://log:2024"
+      # Platzhalter; die echte Grenze und die Länder legt der CCC fest.
+      GESAMTGRENZE: "1000"
+      LAENDER: "DE"
+    secrets:
+      - source: club-a
+        target: /run/secrets/clubs/club-a
+      - source: club-b
+        target: /run/secrets/clubs/club-b
+    depends_on:
+      log:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8470/gesund', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  # Läuft nur auf Abruf, meldet und endet: docker compose run --rm --build pruefer
+  # Wartet absichtlich auf keinen anderen Dienst: `run` würde ausgefallene Zeugen sonst neu starten.
+  pruefer:
+    <<: *absicherung
+    image: verzeichnis-prototyp/pruefer
+    build:
+      context: pruefer
+      additional_contexts:
+        api: api
+      args:
+        NUTZER: "${VERZEICHNIS_UID}:${VERZEICHNIS_GID}"
+    profiles: [pruefer]
+    restart: "no"
+    init: true
+    user: "${VERZEICHNIS_UID}:${VERZEICHNIS_GID}"
+    read_only: true
+    networks: [intern]
+    environment:
+      LOG_ADRESSE: "http://log:2024"
+    configs:
+      - source: zeugen-regel
+        target: /etc/verzeichnis/zeugen-regel
+
+networks:
+  intern:
+    internal: true
+  vorn: {}
+
+volumes:
+  log-daten: {}
+  zeuge-a-daten: {}
+  zeuge-b-daten: {}
+  zeuge-c-daten: {}
+
+secrets:
+  log:
+    file: ${VERZEICHNIS_SECRETS:-./secrets}/log
+  zeuge-a:
+    file: ${VERZEICHNIS_SECRETS:-./secrets}/zeuge-a
+  zeuge-b:
+    file: ${VERZEICHNIS_SECRETS:-./secrets}/zeuge-b
+  zeuge-c:
+    file: ${VERZEICHNIS_SECRETS:-./secrets}/zeuge-c
+  club-a:
+    file: ${VERZEICHNIS_SECRETS:-./secrets}/club-a
+  club-b:
+    file: ${VERZEICHNIS_SECRETS:-./secrets}/club-b
+
+configs:
+  zeugen-regel:
+    file: ${VERZEICHNIS_SECRETS:-./secrets}/oeffentlich/zeugen-regel
+  logs:
+    file: ${VERZEICHNIS_SECRETS:-./secrets}/oeffentlich/logs.yaml

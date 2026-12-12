@@ -14,7 +14,7 @@ _Traduction de l'original allemand. En cas de doute, la version allemande fait f
 
 ## Abstract
 
-Ce document décrit love-bln-world, un cadre de référence ouvert, à plusieurs niveaux, pour la sensibilisation, la diversité et l'amour dans les clubs. Il établit trois règles fondamentales valables dans le monde entier et décrit la manière dont les régions, les commissions des clubs et les clubs y ajoutent leurs propres règles. Le cadre démarre à Berlin et s'adresse aux ravers du monde entier.
+Ce document décrit love-bln-world, un cadre de référence ouvert, à plusieurs niveaux, pour la sensibilisation, la diversité et l'amour dans les clubs. Il établit trois règles fondamentales valables dans le monde entier et décrit la manière dont les régions géographiques et culturelles, les commissions des clubs et les clubs y ajoutent leurs propres règles. Le cadre démarre à Berlin et s'adresse aux ravers du monde entier.
 
 ## 1. Introduction
 
@@ -30,7 +30,7 @@ Les mots-clés DOIT, NE DOIT PAS, DEVRAIT, NE DEVRAIT PAS et PEUT sont à interp
 
 - **Poisson-clown :** Toute personne peut être un poisson-clown.
 - **Poisson :** Une créature numérique qui appartient à un poisson-clown. Chaque poisson-clown PEUT posséder au plus 2 poissons. Ces deux poissons ne sont pas féconds entre eux.
-- **Club participant :** Un club, où que ce soit dans le monde, qui a adhéré à ce cadre de référence et qui y est intégré par l'intermédiaire d'une commission des clubs et d'une région.
+- **Club participant :** Un club, où que ce soit dans le monde, qui a adhéré à ce cadre de référence et qui y est intégré par l'intermédiaire d'une commission des clubs et d'une région géographique et culturelle.
 - **Récif :** L'intérieur d'un club, où les poissons se rencontrent.
 - **Figures d'accompagnement :** Des créatures non reproductrices du récif, par exemple des poissons-videurs, des poissons nettoyeurs, des poissons-vestiaire et des étoiles de mer.
 
@@ -43,10 +43,31 @@ Les mots-clés DOIT, NE DOIT PAS, DEVRAIT, NE DEVRAIT PAS et PEUT sont à interp
 
 ### 3.2 Reproduction, blockchain et répartition
 
-- La reproduction DOIT être consignée sur une blockchain. Pour Berlin, elle est gérée par la Clubcommission Berlin avec le soutien du Chaos Computer Club.
+- La reproduction DOIT être consignée dans un répertoire commun et signé, par exemple une blockchain ; la forme est décidée par le Chaos Computer Club. Pour Berlin, ce répertoire est géré par la Clubcommission Berlin avec le soutien du Chaos Computer Club.
 - Seuls les clubs participants PEUVENT faire se reproduire des poissons, et uniquement des poissons de ce cadre de référence.
 - Le nombre total de poissons DOIT être limité. La limite est fixée par le Chaos Computer Club.
 - Les poissons DOIVENT être répartis de manière égale entre tous les pays du monde, avec les mêmes droits pour tous.
+
+Le schéma suivant montre le répertoire, entre ceux qui en décident et le gèrent et les clubs participants (voir aussi la section 4.1).
+
+```mermaid
+flowchart TB
+    subgraph V1["Décision et gestion"]
+        A1["Chaos Computer Club : décide de la forme du répertoire et fixe la limite du nombre total de poissons"]
+        A2["Clubcommission Berlin : gère le répertoire pour Berlin, avec le soutien du Chaos Computer Club"]
+        A3["Ouvert tant que le Chaos Computer Club n'a pas donné son accord (section 7)"]
+    end
+    subgraph V2["Répertoire : commun et signé, par exemple une blockchain"]
+        B1["Consigne la reproduction"]
+        B2["« confiance retirée » pour 1 an : vise le poisson, pas la personne"]
+        B3["Ne connaît pas les personnes"]
+    end
+    subgraph V3["Club participant"]
+        D1["Seuls les clubs participants peuvent faire se reproduire des poissons, et uniquement des poissons de ce cadre de référence"]
+        D2["Si la confiance est perdue, le club marque les poissons que la personne porte à ce moment-là comme « confiance retirée » (section 4.1)"]
+    end
+    V1 --- V2 --- V3
+```
 
 ### 3.3 Conception du récif
 
@@ -66,11 +87,50 @@ Chaque club participant DOIT avoir au moins 9 règles et PEUT fixer une 10e règ
 | Règles        | Fixées par                       | À Berlin              | Contenu                                                                                                                      |
 |---------------|----------------------------------|-----------------------|------------------------------------------------------------------------------------------------------------------------------|
 | 1–3           | Mondialement, identiques pour tous | –                   | 1\. Il y a de l'eau. 2. Tous les poissons-clowns s'entraident. 3. Tous les poissons-clowns se respectent mutuellement.       |
-| 4–6           | Région                           | Ville de Berlin       | Ouvert, à fixer par la Ville de Berlin                                                                                       |
+| 4–6           | Région (géographique et culturelle) | Ville de Berlin       | Ouvert, à fixer par la Ville de Berlin                                                                                       |
 | 7–9           | Commission des clubs             | Clubcommission Berlin | Ouvert, à fixer par la Clubcommission Berlin                                                                                 |
 | 10 (optionnelle) | Club                          | Chaque club lui-même  | Protège les invités d'un événement qui ne leur convient pas                                                                  |
 
 La règle 10 DEVRAIT rendre visible à l'avance ce qui caractérise un événement, par exemple une orientation de genre particulière ou certaines pratiques proposées que tous les poissons-clowns n'approuvent pas pour eux-mêmes. Elle DOIT être publiée avant l'achat des billets. Elle sert une décision éclairée, non l'exclusion.
+
+Le modèle en couches suivant montre les niveaux des règles de haut en bas, puis la porte et le poisson-clown (section 4.1).
+
+```mermaid
+flowchart TB
+    subgraph S1["Mondialement, identiques pour tous"]
+        R1["Règles 1 à 3 : Il y a de l'eau. Tous les poissons-clowns s'entraident. Tous les poissons-clowns se respectent mutuellement."]
+    end
+    subgraph S2["Région (géographique et culturelle), à Berlin : Ville de Berlin"]
+        R2["Règles 4 à 6 : ouvert, à fixer par la Ville de Berlin"]
+    end
+    subgraph S3["Commission des clubs, à Berlin : Clubcommission Berlin"]
+        R3["Règles 7 à 9 : ouvert, à fixer par la Clubcommission Berlin"]
+    end
+    subgraph S4["Club"]
+        R4["Règle 10 (optionnelle) : protège les invités d'un événement qui ne leur convient pas"]
+    end
+    subgraph S5["Porte"]
+        T1["La porte ne doit pas être contournée. Elle garde le dernier mot."]
+        T2["La confiance est accordée par le club, les videurs et le personnel du club."]
+        T3["Reste ouvert : comment la confiance accordée d'avance devient visible à la porte"]
+    end
+    subgraph S6["Poisson-clown"]
+        C1["Confiance accordée d'avance, générale, pour les poissons-clowns qui adhèrent aux règles 1 à 3"]
+        C2["Au plus 2 poissons. Les poissons sont un capital de confiance, pas de l'argent."]
+    end
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+```
+
+### 4.1 Confiance
+
+Aujourd'hui, les videurs à la porte d'un club appliquent ce qu'elles pensent être la position de l'événement, du club, de la commission des clubs et de la ville. love-bln-world veut construire une confiance accordée d'avance, générale : pour les poissons-clowns qui adhèrent aux règles 1 à 3. Elle doit apporter une part d'objectivité aux personnes qui ne correspondent pas à l'image attendue.
+
+- La porte NE DOIT PAS être contournée. Elle garde le dernier mot.
+- La confiance est accordée par le club, les videurs et le personnel du club.
+- Les poissons sont un capital de confiance, pas de l'argent. Ils NE DOIVENT PAS être achetés, vendus ni encaissés.
+- La confiance PEUT être perdue. Le club marque alors les poissons que la personne porte à ce moment-là comme « confiance retirée » dans le répertoire, pour 1 an. Ensuite, elle PEUT de nouveau participer et DOIT regagner, solliciter et redemander elle-même la confiance.
+- Le blocage vise le poisson, pas la personne. Le répertoire NE DOIT PAS connaître les personnes. Le blocage peut donc être contourné ; cela est accepté au profit de l'anonymat.
+- Reste ouvert : comment la confiance accordée d'avance devient visible à la porte.
 
 ## 5. Partenaires et rôles
 
@@ -78,7 +138,7 @@ La règle 10 DEVRAIT rendre visible à l'avance ce qui caractérise un événeme
 |-----------------------|-----------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
 | Chaos Computer Club   | Logiciel et sécurité              | Mise en œuvre technique exclusive de la blockchain et de la sécurité, limitation du nombre de poissons, protection des poissons-clowns contre le traçage |
 | Anthropic             | Mise en œuvre de l'IA             | Partenariat demandé, aucun accord. Aucun parrainage, aucune approbation, aucune affiliation.                                                       |
-| Ville de Berlin       | Région, règles 4–6                | Soutien aux clubs berlinois, fixation des règles régionales                                                                                        |
+| Ville de Berlin       | Région (géographique et culturelle), règles 4–6 | Soutien aux clubs berlinois, fixation des règles régionales                                                                                        |
 | Clubcommission Berlin | Commission des clubs, règles 7–9  | Ancrage dans la culture club berlinoise et dans ses usages, fixation des règles 7–9                                                                |
 | Clubs berlinois       | Lieux du projet, règle 10         | Participation, règle 10 propre et optionnelle                                                                                                      |
 | Ravers du monde entier | Poissons-clowns                  | Participer, faire connaître, donner son avis                                                                                                       |
@@ -115,4 +175,4 @@ La mise en œuvre technique de la blockchain et de la sécurité incombe exclusi
 2.  Premier échange commun, volontiers sous la forme d'un rendez-vous ouvert dans un club berlinois.
 3.  La Ville de Berlin et la Clubcommission Berlin fixent les règles 4–9.
 4.  Élaborer avec le CCC un concept de sécurité et de protection des données.
-5.  Projet pilote avec quelques clubs berlinois, puis ouverture à d'autres régions dans le monde entier.
+5.  Projet pilote avec quelques clubs berlinois, puis ouverture à d'autres régions géographiques et culturelles dans le monde entier.
