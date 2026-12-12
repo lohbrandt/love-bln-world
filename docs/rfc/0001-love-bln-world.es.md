@@ -14,7 +14,7 @@
 
 ## Abstract
 
-Este documento describe love-bln-world, un conjunto de reglas abierto y de varios niveles para la concienciación, la diversidad y el amor en los clubes. Establece tres reglas básicas de validez mundial y describe cómo las regiones, las comisiones de clubes y los clubes complementan con reglas propias. El conjunto de reglas parte de Berlín y está pensado para ravers de todo el mundo.
+Este documento describe love-bln-world, un conjunto de reglas abierto y de varios niveles para la concienciación, la diversidad y el amor en los clubes. Establece tres reglas básicas de validez mundial y describe cómo las regiones geográfico-culturales, las comisiones de clubes y los clubes complementan con reglas propias. El conjunto de reglas parte de Berlín y está pensado para ravers de todo el mundo.
 
 ## 1. Introducción
 
@@ -30,7 +30,7 @@ Las palabras clave DEBE, NO DEBE, DEBERÍA, NO DEBERÍA y PUEDE (en plural, DEBE
 
 - **Pez payaso:** Cualquier persona puede ser un pez payaso.
 - **Pez:** Un ser digital que pertenece a un pez payaso. Cada pez payaso PUEDE poseer como máximo 2 peces. Estos dos no son fértiles entre sí.
-- **Club participante:** Un club de cualquier lugar del mundo que ha aceptado este conjunto de reglas y está integrado a través de la comisión de clubes y la región.
+- **Club participante:** Un club de cualquier lugar del mundo que ha aceptado este conjunto de reglas y está integrado a través de la comisión de clubes y la región geográfico-cultural.
 - **Arrecife:** El interior de un club, en el que los peces se encuentran.
 - **Figuras acompañantes:** Seres no reproductores del arrecife, como peces porteros, peces limpiadores, peces guardarropa y estrellas de mar.
 
@@ -123,4 +123,4 @@ La implementación técnica de la cadena de bloques y la seguridad corresponde e
 2.  Primera conversación conjunta, de buen grado como cita abierta en un club berlinés.
 3.  La Ciudad de Berlín y la Clubcommission Berlin fijan las reglas 4–9.
 4.  Elaborar con el CCC un concepto de seguridad y protección de datos.
-5.  Piloto con algunos clubes berlineses y, después, apertura a otras regiones de todo el mundo.
+5.  Piloto con algunos clubes berlineses y, después, apertura a otras regiones geográfico-culturales de todo el mundo.

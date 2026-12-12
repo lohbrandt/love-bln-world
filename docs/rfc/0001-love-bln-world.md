@@ -12,7 +12,7 @@
 
 ## Abstract
 
-Dieses Dokument beschreibt love-bln-world, ein offenes, mehrstufiges Regelwerk für Awareness, Vielfalt und Liebe in Clubs. Es legt drei weltweit gültige Grundregeln fest und beschreibt, wie Regionen, Clubkommissionen und Clubs eigene Regeln ergänzen. Das Regelwerk startet in Berlin und ist für Raver weltweit gedacht.
+Dieses Dokument beschreibt love-bln-world, ein offenes, mehrstufiges Regelwerk für Awareness, Vielfalt und Liebe in Clubs. Es legt drei weltweit gültige Grundregeln fest und beschreibt, wie geografisch-kulturelle Regionen, Clubkommissionen und Clubs eigene Regeln ergänzen. Das Regelwerk startet in Berlin und ist für Raver weltweit gedacht.
 
 ## 1. Einleitung
 
@@ -28,7 +28,7 @@ Die Schlüsselwörter MUSS, DARF NICHT, SOLL, SOLL NICHT und KANN sind im Sinne 
 
 - **Clownfisch:** Jede Person darf ein Clownfisch sein.
 - **Fisch:** Ein digitales Wesen, das einem Clownfisch gehört. Jeder Clownfisch KANN höchstens 2 Fische besitzen. Diese beiden sind untereinander nicht fruchtbar.
-- **Teilnehmender Club:** Ein Club weltweit, der diesem Regelwerk zugestimmt hat und über Clubkommission und Region eingebunden ist.
+- **Teilnehmender Club:** Ein Club weltweit, der diesem Regelwerk zugestimmt hat und über Clubkommission und geografisch-kulturelle Region eingebunden ist.
 - **Riff:** Das Interieur eines Clubs, in dem Fische sich begegnen.
 - **Begleitfiguren:** Nicht fortpflanzungsfähige Wesen im Riff, etwa Türsteherfische, Putzfische, Garderobenfische und Seesterne.
 
@@ -121,4 +121,4 @@ Die technische Umsetzung von Blockchain und Sicherheit obliegt ausschließlich d
 2.  Erstes gemeinsames Gespräch, gern als offener Termin in einem Berliner Club.
 3.  Stadt Berlin und Clubcommission Berlin legen die Regeln 4–9 fest.
 4.  Mit dem CCC ein Sicherheits- und Datenschutzkonzept erarbeiten.
-5.  Pilot mit einigen Berliner Clubs, danach Öffnung für weitere Regionen weltweit.
+5.  Pilot mit einigen Berliner Clubs, danach Öffnung für weitere geografisch-kulturelle Regionen weltweit.

@@ -14,7 +14,7 @@ _Traduction de l'original allemand. En cas de doute, la version allemande fait f
 
 ## Abstract
 
-Ce document décrit love-bln-world, un cadre de référence ouvert, à plusieurs niveaux, pour la sensibilisation, la diversité et l'amour dans les clubs. Il établit trois règles fondamentales valables dans le monde entier et décrit la manière dont les régions, les commissions des clubs et les clubs y ajoutent leurs propres règles. Le cadre démarre à Berlin et s'adresse aux ravers du monde entier.
+Ce document décrit love-bln-world, un cadre de référence ouvert, à plusieurs niveaux, pour la sensibilisation, la diversité et l'amour dans les clubs. Il établit trois règles fondamentales valables dans le monde entier et décrit la manière dont les régions géographiques et culturelles, les commissions des clubs et les clubs y ajoutent leurs propres règles. Le cadre démarre à Berlin et s'adresse aux ravers du monde entier.
 
 ## 1. Introduction
 
@@ -30,7 +30,7 @@ Les mots-clés DOIT, NE DOIT PAS, DEVRAIT, NE DEVRAIT PAS et PEUT sont à interp
 
 - **Poisson-clown :** Toute personne peut être un poisson-clown.
 - **Poisson :** Une créature numérique qui appartient à un poisson-clown. Chaque poisson-clown PEUT posséder au plus 2 poissons. Ces deux poissons ne sont pas féconds entre eux.
-- **Club participant :** Un club, où que ce soit dans le monde, qui a adhéré à ce cadre de référence et qui y est intégré par l'intermédiaire d'une commission des clubs et d'une région.
+- **Club participant :** Un club, où que ce soit dans le monde, qui a adhéré à ce cadre de référence et qui y est intégré par l'intermédiaire d'une commission des clubs et d'une région géographique et culturelle.
 - **Récif :** L'intérieur d'un club, où les poissons se rencontrent.
 - **Figures d'accompagnement :** Des créatures non reproductrices du récif, par exemple des poissons-videurs, des poissons nettoyeurs, des poissons-vestiaire et des étoiles de mer.
 
@@ -123,4 +123,4 @@ La mise en œuvre technique de la blockchain et de la sécurité incombe exclusi
 2.  Premier échange commun, volontiers sous la forme d'un rendez-vous ouvert dans un club berlinois.
 3.  La Ville de Berlin et la Clubcommission Berlin fixent les règles 4–9.
 4.  Élaborer avec le CCC un concept de sécurité et de protection des données.
-5.  Projet pilote avec quelques clubs berlinois, puis ouverture à d'autres régions dans le monde entier.
+5.  Projet pilote avec quelques clubs berlinois, puis ouverture à d'autres régions géographiques et culturelles dans le monde entier.

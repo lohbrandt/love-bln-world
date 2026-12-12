@@ -14,7 +14,7 @@ _Translation of the German original. In case of doubt, the German version applie
 
 ## Abstract
 
-This document describes love-bln-world, an open, multi-level framework for awareness, diversity and love in clubs. It establishes three basic rules that apply worldwide and describes how regions, club commissions and clubs add rules of their own. The framework starts in Berlin and is intended for ravers worldwide.
+This document describes love-bln-world, an open, multi-level framework for awareness, diversity and love in clubs. It establishes three basic rules that apply worldwide and describes how geographic-cultural regions, club commissions and clubs add rules of their own. The framework starts in Berlin and is intended for ravers worldwide.
 
 ## 1. Introduction
 
@@ -30,7 +30,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be interpreted a
 
 - **Clownfish:** Any person may be a clownfish.
 - **Fish:** A digital creature that belongs to a clownfish. Each clownfish MAY own at most 2 fish. These two are not fertile with each other.
-- **Participating club:** A club anywhere in the world that has agreed to this framework and is integrated through a club commission and a region.
+- **Participating club:** A club anywhere in the world that has agreed to this framework and is integrated through a club commission and a geographic-cultural region.
 - **Reef:** The interior of a club, in which fish meet.
 - **Companion figures:** Non-reproducing creatures in the reef, such as bouncer fish, cleaner fish, coat-check fish and starfish.
 
@@ -123,4 +123,4 @@ The technical implementation of blockchain and security rests exclusively with t
 2.  First joint conversation, preferably as an open meeting in a Berlin club.
 3.  The City of Berlin and the Clubcommission Berlin set Rules 4–9.
 4.  Develop a security and privacy concept with the CCC.
-5.  Pilot with a few Berlin clubs, then opening to further regions worldwide.
+5.  Pilot with a few Berlin clubs, then opening to further geographic-cultural regions worldwide.
