@@ -37,6 +37,10 @@ betreiben. Öffentlich nur Geburten, Zähler und Sperren, keine Spur eines Fisch
 Verzeichnis nicht erreichbar, darf der Club einchecken; Doppelte fallen nachträglich auf. RFC 0001, 3.2 nennt seitdem
 „signiertes Verzeichnis, etwa eine Blockchain; die Form entscheidet der CCC“.
 
+- **Verzeichnis ohne Club** (Steffen, 12.12.2026, „Anonymität geht vor“): Check-in, Check-out und „Vertrauen
+  entzogen“ speichern nur Fisch-Hash, Zustand und Tag, keinen Club. Nur die Geburt trägt Club und Land (für
+  Kontingent und „nur teilnehmende Clubs vermehren“). Folge, offen nennen: ein Club, der missbräuchlich sperrt,
+  fällt im Verzeichnis nicht auf. Zeugen zeichnen nur Prüfpunkte gegen, nicht einzelne Einträge.
 - **Handy nur Lesegerät** (Steffen, 12.12.2026): Fische liegen nie im Handy und nie in einer Wallet.
 
 Seit 12.12.2026 stehen diese Entscheidungen in RFC 0001 (3.2, 4.1), RFC 0002 (3) und den Handouts.
