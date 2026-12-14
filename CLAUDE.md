@@ -29,3 +29,8 @@ python3 src/riff.py panorama
 - Docs und RFC in sechs Sprachen (DE maßgeblich, EN, FR, ES, ZH, RU).
 - Python nur mit der Standardbibliothek (einzige Ausnahme: eine quelloffene Ed25519-Bibliothek zum Prüfen der Fisch-Signaturen, RFC 0002); im Browser keine Abhängigkeiten aus dem Netz, nichts geht ins Internet.
 - Daten vom Stick sind Eingabe von außen: prüfen, klemmen, nur als Text anzeigen.
+- Barrierefreiheit nach W3C: Kontraste mindestens WCAG 2.2 AA, in der App, in Dokumenten und auf Gedrucktem
+  (Aufkleber): Text 4,5:1, große Schrift und Grafik 3:1. Der Aufkleber-Generator prüft das selbst.
+- Stilregeln für Namen und Form: `docs/stil/STIL-JAVASCRIPT.de.md` und `docs/stil/STIL-PYTHON.de.md`.
+- Immer die Skills des Projekts nutzen; dafür sind sie gebaut.
+- Ideen, Wünsche und Anmerkungen von Claude kommen in den Kummerkasten (`docs/kummerkasten.md`) und gehen an Steffen.
