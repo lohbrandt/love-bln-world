@@ -28,6 +28,13 @@ Ideen, Wünsche und Anmerkungen von Claude an Steffen. Neue Einträge oben. Erle
   Schlüssel. Bisher signieren nur Regionen. Wie Clubs ihren Schlüssel sicher aufbewahren und bei Verlust ersetzen,
   wäre eine gute Frage an den CCC.
 
+- **Folgen braucht Bestätigungen für einzelne Fische.** Im Futter-Konzept steht bisher, dass kein Fisch einen
+  eigenen Wert bekommt. Eine Willkommens-Bestätigung eines Clubs ist zwar nur ja oder nein und gilt nur für diesen
+  Club, kommt dem aber nahe. Vorschlag: im RFC ausdrücklich festhalten, dass es nur „willkommen“ gibt, nie eine
+  Punktzahl, nie ein „nicht willkommen“ und keine Liste abgelehnter Fische.
+- **Berghain nur als Beispiel.** Im Konzept steht „ein bekannter Berliner Club“. Den Namen Berghain bitte erst in
+  öffentliche Dokumente schreiben, wenn der Club zugestimmt hat (Regel für Partner).
+
 ### Ideen
 
 - **WCAG auch in der App prüfen.** Die dunklen Enden der Farbbänder in `src/web/raster.js` (etwa `saum`, `auge`)
