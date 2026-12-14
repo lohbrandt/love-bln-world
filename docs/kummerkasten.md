@@ -32,7 +32,7 @@ Ideen, Wünsche und Anmerkungen von Claude an Steffen. Neue Einträge oben. Erle
   eigenen Wert bekommt. Eine Willkommens-Bestätigung eines Clubs ist zwar nur ja oder nein und gilt nur für diesen
   Club, kommt dem aber nahe. Vorschlag: im RFC ausdrücklich festhalten, dass es nur „willkommen“ gibt, nie eine
   Punktzahl, nie ein „nicht willkommen“ und keine Liste abgelehnter Fische.
-- **Berghain nur als Beispiel.** Im Konzept steht „ein bekannter Berliner Club“. Den Namen Berghain bitte erst in
+- **Berghain nur als Platzhalter.** So hast du es festgelegt; im Konzept steht „ein bekannter Berliner Club“. Den Namen Berghain bitte erst in
   öffentliche Dokumente schreiben, wenn der Club zugestimmt hat (Regel für Partner).
 
 ### Ideen
@@ -45,6 +45,10 @@ Ideen, Wünsche und Anmerkungen von Claude an Steffen. Neue Einträge oben. Erle
   jedem Aufkleber zugleich.
 - **QR-Code ohne fremde Bibliothek.** Für die QR-Ebene der Aufkleber könnte ein kleiner QR-Kodierer mit der
   Standardbibliothek entstehen. Dafür brauche ich die Adresse, auf die er zeigen soll.
+- **„Approved“-Vorlage im Generator.** Ein Vorbild-Club legt eine eigene Vorlage an (Name, Farben, Text
+  „… Approved“). Nur aus dieser Vorlage entstehen Aufkleber und Schilder mit seinem Namen. Technisch reicht dafür die
+  bestehende Vorlage; zu klären ist nur, wie eine Vorlage als „vom Club freigegeben“ erkennbar wird (etwa mit der
+  Signatur des Clubs).
 - **Aufkleber je Club.** Jeder Club bekommt eine eigene Vorlage (Farbe, Regel 10 als Text unten). So wird der
   Aufkleber zum sichtbaren Zeichen, dass ein Riff „satt“ ist.
 
