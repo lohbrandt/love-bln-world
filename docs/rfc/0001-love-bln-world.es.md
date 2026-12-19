@@ -107,6 +107,8 @@ Los logotipos o marcas de las partes implicadas solo se utilizan con su consenti
 - El código fuente DEBERÍA ser abierto y ser auditado por un tercero independiente antes de su uso, preferiblemente con el Chaos Computer Club.
 - Las funciones de IA NO DEBERÍAN crear perfiles de las personas invitadas y SOLO PUEDEN tratar datos personales con consentimiento expreso.
 
+Modelo de amenazas, catálogo de datos, identificadores, lista de comprobación y preguntas abiertas sobre el anonimato: [Anonimato](0001/anonymitaet.es.md).
+
 La implementación técnica de la cadena de bloques y la seguridad corresponde exclusivamente al Chaos Computer Club, siempre que este dé su consentimiento. Hasta entonces, esta parte queda abierta.
 
 ## 8. Próximos pasos

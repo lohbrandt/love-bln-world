@@ -107,6 +107,8 @@ Les logos ou marques des participants ne sont utilisés qu'avec leur accord écr
 - Le code source DEVRAIT être ouvert et DEVRAIT être audité par un tiers indépendant avant son déploiement, de préférence avec le Chaos Computer Club.
 - Les fonctions d'IA NE DEVRAIENT PAS établir de profils des invités et PEUVENT traiter des données personnelles uniquement avec un consentement explicite.
 
+Modèle de menace, inventaire des données, identifiants, liste de contrôle et questions ouvertes sur l'anonymat : [Anonymat](0001/anonymitaet.fr.md).
+
 La mise en œuvre technique de la blockchain et de la sécurité incombe exclusivement au Chaos Computer Club, sous réserve de son accord. D'ici là, cette partie reste ouverte.
 
 ## 8. Prochaines étapes
