@@ -19,11 +19,28 @@
   #name { position: fixed; left: 50%; bottom: 34px; transform: translateX(-50%); padding: 8px 16px; border-radius: 10px;
     font: 16px -apple-system, system-ui, sans-serif; color: #ffd9a8; background: rgba(0,0,0,.6); pointer-events: none; white-space: nowrap; }
   #meldung { color: #ffaf5f; }
+  /* Pflege (pflege.js): oben in der Mitte, ruhig, nimmt nie den Fokus */
+  #pflege { position: fixed; left: 0; right: 0; top: 14px; margin: 0 auto; width: fit-content; max-width: min(34em, calc(100vw - 24px));
+    padding: 10px 16px; border-radius: 12px; text-align: center; font: 15px/1.45 -apple-system, system-ui, sans-serif;
+    color: #ffd9a8; background: rgba(0,0,0,.72); }
+  #pflege[hidden], #pflege [hidden] { display: none; }
+  #pflege p { margin: 0 0 6px; }
+  #pflege button { font: 600 15px -apple-system, system-ui, sans-serif; color: #000; background: #ff8700; border: 0;
+    border-radius: 10px; padding: 8px 14px; margin: 2px 4px; cursor: pointer; min-height: 44px; }
+  #pflege button:focus-visible, #pflege a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  #pflege a { color: #ffaf5f; }
+  #sehnsucht { font-weight: 600; }
 </style>
 </head>
 <body>
 <canvas id="bild"></canvas>
 <div id="name"></div>
+<div id="pflege" hidden>
+  <p id="pflege-meldung" role="status" aria-live="polite"></p>
+  <p id="sehnsucht" aria-live="polite"></p>
+  <p><button id="futter" type="button"></button><button id="wasser" type="button"></button></p>
+  <p><a id="tanzen" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" hidden></a></p>
+</div>
 <div id="start"><div class="kasten">
   <p><button id="los"></button></p>
   <p id="t-mikrofon"></p>
@@ -54,6 +71,7 @@
 <script src="szene3d.js"></script>
 <script src="maler.js"></script>
 <script src="zuhause.js"></script>
+<script src="pflege.js"></script>
 <script>
 "use strict";
 const { Szene3D, Maler, Dynamik, Qualitaet, baender, demoSpektrum, Pegelregler } = window.Riff3D;
@@ -63,6 +81,42 @@ document.getElementById("los").textContent = T.start;
 document.getElementById("t-mikrofon").textContent = T.mikrofon;
 document.getElementById("demo").textContent = T.demo;
 const meldung = document.getElementById("meldung"), nameDiv = document.getElementById("name");
+
+// Pflege: Zustand nur auf diesem Gerät (localStorage), nur ganze Tage, nichts geht auf den Stick oder an den Server.
+const P = Riff3D.Pflege, PT = P.TEXTE[sprache], SPEICHER = "riff-pflege";
+const pflegeDiv = document.getElementById("pflege"), pflegeMeldung = document.getElementById("pflege-meldung");
+const sehnsuchtP = document.getElementById("sehnsucht"), tanzenA = document.getElementById("tanzen");
+const futterKnopf = document.getElementById("futter"), wasserKnopf = document.getElementById("wasser");
+futterKnopf.textContent = PT.futter; wasserKnopf.textContent = PT.wasser;
+tanzenA.textContent = PT.tanzen; tanzenA.href = P.TANZEN; tanzenA.title = PT.tanzenZiel;
+let speicher = {}, lust = 1;
+function heute() { return P.tag(new Date()); }
+function ladeSpeicher() { try { return P.lade(localStorage.getItem(SPEICHER)); } catch (e) { return {}; } }
+function sichere() { try { localStorage.setItem(SPEICHER, JSON.stringify(speicher)); } catch (e) { /* dann nur für diese Sitzung */ } }
+function zeigePflege(hinweis) {
+  if (!wahl || !szene) return;
+  const gefuehl = P.zeitgefuehl(wahl.fisch && wahl.fisch.erbgut);   // jeder Fisch empfindet Zeit anders (Erbgut, geklemmt)
+  const z = P.zustand(speicher[wahl.datei], heute(), gefuehl), name = szene.zuhause.name;   // Name vom Stick: nur als Text
+  lust = z.lust;
+  pflegeMeldung.textContent = hinweis || P.meldung(name, z, sprache);
+  sehnsuchtP.textContent = P.sehnsuchtText(name, z, sprache);
+  sehnsuchtP.hidden = !z.sehnsucht;
+  const tot = z.stufe === "tot";
+  futterKnopf.hidden = tot; wasserKnopf.hidden = tot;
+  tanzenA.hidden = !(tot || z.sehnsucht);
+  leinwand.style.filter = tot ? "grayscale(1) brightness(.55)" : z.stufe === "schwach" ? "saturate(.55)" : "";
+  pflegeDiv.hidden = false;
+}
+function pflegen(was) {
+  const vorher = speicher[wahl.datei][was];
+  speicher = P.pflege(speicher, wahl.datei, was, heute());
+  sichere();
+  const schon = vorher === heute() ? (was === "futter" ? PT.schonFutter : PT.schonWasser) : "";
+  zeigePflege(schon && schon.split("{name}").join(szene.zuhause.name));
+}
+futterKnopf.addEventListener("click", () => pflegen("futter"));
+wasserKnopf.addEventListener("click", () => pflegen("wasser"));
+setInterval(() => zeigePflege(), 60000);   // um Mitternacht beginnt ein neuer Tag
 
 const leinwand = document.getElementById("bild"), maler = new Maler(leinwand);
 const ZELLE_H = 14, SCHRIFT = 12, FFT = 2048;
@@ -130,7 +184,7 @@ function bild(jetzt) {
   if (demo || !analyse) { demoSpektrum((jetzt - start) / 1000, demoRoh, 48000, FFT); roh = baender(demoRoh, 48000, FFT); }
   else { analyse.getByteFrequencyData(spektrum); roh = baender(spektrum, abtastrate, FFT); regler.schritt(dt, roh, dynamik.z); }
   szene.quelle = "";
-  const k = dynamik.schritt(dt, roh, demo || !analyse ? 1 : regler.auto);
+  const k = P.daempfe(dynamik.schritt(dt, roh, demo || !analyse ? 1 : regler.auto), lust);
   szene.schritt(dt, k);
   maler.male(szene.bild(), szene.glut, szene.licht);
   mAnzahl++; mZeit += performance.now() - t0;
@@ -143,6 +197,11 @@ fetch("/zuhause/fisch", { cache: "no-store" }).then(async (r) => {
   if (!r.ok) throw new Error(T.fehlt);
   wahl = await r.json();
   groesse();
+  speicher = ladeSpeicher();   // neu vom Stick = frisch aus dem Club; der Begleiter zählt ab dann mit
+  if (typeof wahl.begleiter_datei === "string") speicher = P.ankunft(speicher, wahl.begleiter_datei, heute());
+  speicher = P.ankunft(speicher, wahl.datei, heute());
+  sichere();
+  zeigePflege();
   requestAnimationFrame(bild);
 }).catch((e) => {
   meldung.textContent = e.message && (e.message === T.leer || e.message === T.fehlt) ? e.message : T.fehlt;

@@ -17,11 +17,11 @@ Gastes (in der Demo boerse-demo/ im Projektordner): höchstens zwei Fische hinau
   Ordner fehlt oder nicht beschreibbar: 503 {"art": "ordner_fehlt"}.
 ZUHAUSE (nur mit --zuhause ORDNER, sonst ist /zuhause/fisch 404). Der Ordner ist der Stick zu Hause; gelesen wird nur,
 geschrieben wird allein ORDNER/zuhause.json (welcher Fisch gerade schwimmt und welche Dateien schon bekannt sind).
-  GET  /zuhause/fisch  200 {"datei", "grund", "fisch", "begleiter"} | 404 {"art": "leer"} | 503 {"art": "ordner_fehlt"}
+  GET  /zuhause/fisch  200 {"datei", "grund", "fisch", "begleiter", "begleiter_datei"} | 404 {"art": "leer"} | 503 {"art": "ordner_fehlt"}
   grund: "zufall"  erster Start (oder der bisherige Fisch ist fort und nichts Neues kam): zufällig einer der Fische
          "frisch"  ein Fisch ist neu aus dem Club auf dem Stick: der jüngste der neuen
          "bleibt"  nichts Neues: derselbe Fisch wie beim letzten Mal
-  begleiter = der andere Fisch auf dem Stick oder null. Zu Hause vermehren sich die Fische nicht (RFC 0001).
+  begleiter = der andere Fisch auf dem Stick oder null, begleiter_datei sein Dateiname (für die Pflege zu Hause). Zu Hause vermehren sich die Fische nicht (RFC 0001).
 
 Gezählt wird je Ordner: hinaus = Fische im Ordner + zurückgebrachte, also nie mehr als zwei; zurück höchstens einer.
 Geschrieben wird nur in diesen Ordner, unter selbst erzeugten Namen (fisch-<8 Hexzeichen>.json), nie unter einem Namen
@@ -99,7 +99,8 @@ def waehle_zuhause(ordner, zufall=random.choice):
         json.dump({"aktuell": datei, "gesehen": namen}, f, ensure_ascii=False)
     os.replace(vorlaeufig, os.path.join(ordner, ZUSTAND))
     andere = [n for n in namen if n != datei]
-    return {"datei": datei, "grund": grund, "fisch": fische[datei][1], "begleiter": fische[andere[0]][1] if andere else None}
+    return {"datei": datei, "grund": grund, "fisch": fische[datei][1], "begleiter": fische[andere[0]][1] if andere else None,
+            "begleiter_datei": andere[0] if andere else None}
 
 
 class Frisch(http.server.SimpleHTTPRequestHandler):
@@ -242,10 +243,16 @@ class Frisch(http.server.SimpleHTTPRequestHandler):
         self.antworte(200, fisch)
 
 
+class Server(http.server.ThreadingHTTPServer):
+    # Vorgabe von socketserver sind 5 wartende Verbindungen. macOS weist jede weitere sofort ab (Connection reset),
+    # etwa wenn mehrere Riff-Fenster gleichzeitig laden oder der Test 20 Fänge auf einmal wirft.
+    request_queue_size = 64
+
+
 def baue_server(port, bind="127.0.0.1", directory=".", boerse=None, zuhause=None):
     klasse = type("FrischMitBoerse", (Frisch,), {"boerse": os.path.abspath(boerse) if boerse else None,
                                                  "zuhause": os.path.abspath(zuhause) if zuhause else None})
-    return http.server.ThreadingHTTPServer((bind, port), functools.partial(klasse, directory=directory))
+    return Server((bind, port), functools.partial(klasse, directory=directory))
 
 
 def main():

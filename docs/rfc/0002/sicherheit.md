@@ -43,12 +43,13 @@ Folgerungen:
 - Kescher-Rechner speichern keine Uhrzeiten einzelner Übergaben, nur Zählerstände pro Abend.
 - Der Chip ist ohne Akku und nur auf wenige Zentimeter lesbar. Ein Lesen "im Vorbeigehen" aus größerer Entfernung ist mit Spezialtechnik nicht ausgeschlossen; die Reichweite soll Henry Dankert einschätzen.
 
-## 5. Vorschlag für das spätere Verzeichnis (Blockchain)
+## 5. Vorschlag für das spätere Verzeichnis
 
 Nur als Diskussionsgrundlage für Clubcommission und CCC. Verwalter des Verzeichnisses ist der CCC, den Hauptschlüssel für die Chips hält die Clubcommission (vorbehaltlich ihrer Zustimmung); die Umsetzung obliegt dem CCC (RFC 0001, 7).
 
 - Eintrag "geboren": Hash des Fischs (SHA-256 über Kurzform und Signatur), Hashes der Eltern, Club, Tag. Keine Personen.
 - Eintrag "an Land" / "im Riff": nur Hash und Zustand, ohne Uhrzeit feiner als der Tag.
 - Kontingent: wie viele Fische pro Land höchstens leben dürfen, öffentlich nachprüfbar.
-- Ob eine Blockchain dafür nötig ist oder ein gemeinsam signiertes Verzeichnis der Clubkommission reicht, soll ausdrücklich mitgeprüft werden.
+- Eintrag "Vertrauen entzogen": nur Hash und Tag, gilt 1 Jahr, keine Personen (RFC 0001, 4.1). Die Sperre ist umgehbar; das wird zugunsten der Anonymität in Kauf genommen.
+- Die Form entscheidet der CCC (RFC 0001, 3.2). Vorschlag: statt einer Blockchain mit einem Knoten je Club ein signiertes, nur fortschreibbares Verzeichnis mit wenigen Dauerbetreibern, das Clubs als Zeugen gegenzeichnen. Ein Club muss dann nichts betreiben.
 - Risiko: Ein öffentliches Verzeichnis von Hashes kann trotzdem Bewegungsmuster verraten, wenn Kennungen stabil bleiben. Deshalb der Wechsel der Kennung bei jeder Ausgabe.

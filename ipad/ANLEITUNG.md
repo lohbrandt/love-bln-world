@@ -107,7 +107,7 @@ Der Kescher braucht den Mac, denn nur dessen Server kann Dateien schreiben. `pyt
 
 Im Panorama geht das in jedem Fenster. Die letzten zwei Fische lassen sich nicht fangen. Ist das Riff voll (acht), wartet der Rückkehrer auf dem Stick. Auf dem iPad allein gibt es keinen Kescher.
 
-Zu Hause zeigt `python3 src/riff.py zuhause --stick ORDNER` den Fisch vom Stick (Seite `zuhause.html`); Schritt für Schritt in sechs Sprachen unter `docs/installation/`. Noch nicht gebaut: Pflegen und Sterben zu Hause (Tamagotchi) und die Anleitung auf dem Stick.
+Zu Hause zeigt `python3 src/riff.py zuhause --stick ORDNER` den Fisch vom Stick (Seite `zuhause.html`); Schritt für Schritt in sechs Sprachen unter `docs/installation/`. Zu Hause wird der Fisch gepflegt und kann sterben (Tamagotchi, `pflege.js`); der Zustand liegt nur im Browser, in ganzen Tagen. Noch nicht gebaut: die Anleitung auf dem Stick.
 
 **Was der Club braucht**
 

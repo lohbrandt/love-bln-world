@@ -1,0 +1,45 @@
+{
+  "skill": "lbw-handout",
+  "version": "1",
+  "trigger_evals": [
+    {
+      "prompt": "Schreib ein Handout für Clubs und Bouncer, die sagen, sie hätten keine Kapazitäten.",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Die Leute haben das Prinzip Vertrauen nicht verstanden. Mach ein Infoblatt für Gäste.",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Ich brauche einen Flyer für den CCC, was wir von Entwicklern wollen.",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Übersetz das Handout club-technik ins Spanische.",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Mach mir das Handout für die Clubcommission als PDF zum Drucken.",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Das Panorama zeigt keine Fische, was ist los?",
+      "should_trigger": false,
+      "zustaendig": "riff-app"
+    },
+    {
+      "prompt": "Merge den Branch nach develop.",
+      "should_trigger": false,
+      "zustaendig": "lbw-ablauf"
+    },
+    {
+      "prompt": "Trag Henry Dankert als Supporter in die Partnerliste ein.",
+      "should_trigger": false,
+      "zustaendig": "love-bln-world"
+    },
+    {
+      "prompt": "Schreib zwei Sätze für den Flyer über unsere CF-Währung.",
+      "should_trigger": true
+    }
+  ]
+}

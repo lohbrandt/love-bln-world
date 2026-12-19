@@ -191,8 +191,13 @@ class Gleichzeitig(Basis):
             t.start()
         for t in faeden:
             t.join()
+        self.assertEqual(len(ergebnisse), 20, "jede Anfrage bekommt eine Antwort, keine wird abgewiesen")
         self.assertEqual(ergebnisse.count(201), 2)
         self.assertEqual(len(self.dateien()), 2)
+
+    def test_warteschlange_fasst_viele_gleichzeitige_anfragen(self):
+        # macOS weist Verbindungen ab (Connection reset), sobald die Warteschlange voll ist; Vorgabe sind nur 5.
+        self.assertGreaterEqual(self.server.request_queue_size, 64)
 
     def test_grosse_datei_im_ordner_wird_im_stand_nicht_gelesen(self):
         with open(os.path.join(self.ordner, "fisch-0000abcd.json"), "w") as f:
