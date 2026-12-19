@@ -4,6 +4,7 @@
 
 Neue Einträge oben, mit Datum.
 
+- 2026-12-19: Resident Advisor angefragt: Erlaubnis für einen schlichten Link zum Event-Guide Berlin in der Riff-App (ohne Tracking, ohne Logo) und Frage nach Unterstützung als Community-Projekt.
 - 2026-12-19: Pflege zu Hause gebaut (Tamagotchi, `src/web/pflege.js`): füttern, Wasser wechseln, schwach, Tod nach 30 Tagen ohne Pflege oder 1 Jahr ohne Club, Sehnsucht ab 7 Tagen mit Link zum RA-Guide Berlin. Zustand nur im Browser, ganze Tage. Annahmen in `docs/superpowers/specs/2026-12-19-tamagotchi-pflege-design.md`, Steffen entscheidet im PR.
 - 2026-12-12: Verzeichnis-Prototyp unter `verzeichnis/` gebaut (signiertes Log, drei Zeugen, Prüfer; nur lokal, Branch `feat/verzeichnis-prototyp`): ein Vorschlag an den CCC, nicht entschieden. Grenzen und offene Fragen an den CCC stehen in `verzeichnis/README.md`.
 - 2026-12-12: Brainstorming NFC, Wallet und Verzeichnis. Entschieden: Vertrauenskapital statt Währung; Club, Bouncer und Personal sprechen Vertrauen aus; verspielt heißt 1 Jahr „Vertrauen entzogen“ am Fisch, nicht an der Person. Vorschlag an den CCC: signiertes Verzeichnis statt Bank in jedem Club. Offen: Handy als Träger oder nur als Lesegerät. RFC und Handouts noch nicht nachgezogen.
