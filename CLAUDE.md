@@ -1,7 +1,8 @@
 # love-bln-world – Hinweise für Claude Code
 
 Kommunikation mit Steffen auf Deutsch. Projektwissen (Regelwerk, Partner, Dokumente): Skill `love-bln-world`.
-Riff starten und anbieten: Skill `riff-app`.
+Riff starten und anbieten: Skill `riff-app`. Ablauf je Paket bis zum PR: Skill `lbw-ablauf`. Handouts für Zielgruppen:
+Skill `lbw-handout`.
 
 ## Aufbau
 
@@ -10,7 +11,8 @@ Riff starten und anbieten: Skill `riff-app`.
   JS-Unit-Tests `*.test.js` direkt daneben), `panorama` (zsh-Start für den Mac)
 - `ipad/` – nur die iPad-Fassung: README (sechs Sprachen), `VERSION`, `ANLEITUNG.md`; nutzt `src/web/`
 - `tests/python/` – Unit-Tests des Servers, `tests/e2e/` – Browser-Tests (Playwright, Test-Stick in `tests/e2e/stick/`)
-- `docs/` – RFC (`docs/rfc/`), Installationsanleitung (`docs/installation/`), Entwürfe (`docs/superpowers/`)
+- `docs/` – RFC (`docs/rfc/`), Installationsanleitung (`docs/installation/`), Handouts je Zielgruppe (`docs/handouts/`,
+  Druck mit `python3 src/handout.py`), Entwürfe (`docs/superpowers/`)
 
 ## Befehle
 

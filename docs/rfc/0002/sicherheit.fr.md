@@ -43,12 +43,13 @@ Conclusions :
 - Les ordinateurs à l'épuisette ne stockent pas l'heure des remises individuelles, seulement des compteurs par soirée.
 - La puce n'a pas de batterie et n'est lisible qu'à quelques centimètres. Une lecture « au passage » à plus grande distance n'est pas exclue avec une technique spécialisée ; la portée doit être évaluée par Henry Dankert.
 
-## 5. Proposition pour le futur répertoire (blockchain)
+## 5. Proposition pour le futur répertoire
 
 Uniquement comme base de discussion pour la Clubcommission et le CCC. Le CCC administre le répertoire, la clé maîtresse des puces est détenue par la Clubcommission (sous réserve de son accord) ; la mise en œuvre relève du CCC (RFC 0001, 7).
 
 - Entrée « né » : hash du poisson (SHA-256 sur la forme abrégée et la signature), hashes des parents, club, jour. Aucune personne.
 - Entrée « à terre » / « dans le récif » : seulement le hash et l'état, sans heure plus fine que le jour.
 - Contingent : combien de poissons au plus peuvent vivre par pays, vérifiable publiquement.
-- La nécessité d'une blockchain pour cela, ou la suffisance d'un répertoire signé en commun par la commission des clubs, doit être expressément examinée.
+- Entrée « confiance retirée » : seulement le hash et le jour, valable 1 an, aucune personne (RFC 0001, 4.1). Le blocage peut être contourné ; on l'accepte au profit de l'anonymat.
+- Le CCC décide de la forme (RFC 0001, 3.2). Proposition : au lieu d'une blockchain avec un nœud par club, un répertoire signé, en ajout seul, tenu par quelques exploitants permanents, que les clubs contresignent comme témoins. Un club n'a alors rien à exploiter.
 - Risque : un répertoire public de hashes peut malgré tout trahir des schémas de déplacement si les identifiants restent stables. D'où le changement d'identifiant à chaque émission.

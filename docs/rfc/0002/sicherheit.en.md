@@ -43,12 +43,13 @@ Conclusions:
 - Kescher computers do not store the times of individual handovers, only counter readings per evening.
 - The chip has no battery and can be read only from a few centimeters. Reading "in passing" from a greater distance with specialized equipment is not ruled out; Henry Dankert is to assess the range.
 
-## 5. Proposal for the Later Registry (Blockchain)
+## 5. Proposal for the Later Registry
 
 Only as a basis for discussion for the Clubcommission and the CCC. The CCC administers the registry; the master key for the chips is held by the Clubcommission (subject to its approval); implementation is the responsibility of the CCC (RFC 0001, 7).
 
 - Entry "born": hash of the fish (SHA-256 over short form and signature), hashes of the parents, club, day. No persons.
 - Entry "ashore" / "in the reef": only hash and state, with no time more precise than the day.
 - Quota: how many fish per country may live at most, publicly verifiable.
-- Whether a blockchain is necessary for this, or a jointly signed registry of the club commission is sufficient, is to be explicitly examined as well.
+- Entry "trust withdrawn": only hash and day, valid for 1 year, no persons (RFC 0001, 4.1). The block can be circumvented; this is accepted in favour of anonymity.
+- The CCC decides the form (RFC 0001, 3.2). Proposal: instead of a blockchain with one node per club, a signed, append-only registry with a few permanent operators, which clubs countersign as witnesses. A club then does not have to run anything.
 - Risk: a public registry of hashes can still reveal movement patterns if identifiers remain stable. Hence the change of identifier with every issue.
