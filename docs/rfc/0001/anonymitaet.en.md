@@ -58,6 +58,7 @@ Assumption: clubs normally follow the rules but are curious (A2). Where a club c
 | Carrier (stick) | fish as JSON file; file time of the file system to the second | fish (RFC 0002, short form); file time rounded to the day or fixed | until the next issue |
 | Carrier (chip) | not yet built | short form and signature, without club and day in plain text (open, 8.3) | until the next issue |
 | Stick at home | `zuhause.json`: which fish is swimming, which files have already been seen | the same; contains no time | as long as the guest wants |
+| Device at home (browser) | Care of the fish (`localStorage` "riff-pflege"): per fish the day it arrived from the club, the day it was last fed and the day its water was last changed, as calendar days only, at most two fish | the same; goes neither onto the stick nor to the server | until a new fish arrives or the guest clears the browser data |
 | Kescher in the club (exchange) | every fish file unchanged with all fields sent along (up to 4096 bytes); returned fish in the subfolder `zurueck/` | only the known fields of the fish; counter readings per evening | fish in the aquarium: until they leave the reef; counter readings: evening |
 | Reef screen in the club | state of the aquarium in the browser (`localStorage`) | the same, without times of day of individual handovers | until the next evening |
 | Registry | not yet built (prototype in PR #20, not yet merged) | "born" (hash, parent hashes, club, country, day); "swimming", "ashore", "trust withdrawn" (hash, day) | open (8.5) |

@@ -58,6 +58,7 @@ Annahme: Clubs halten sich im Normalfall an die Regeln, sind aber neugierig (A2)
 | Träger (Stick) | Fisch als JSON-Datei; Dateizeit des Dateisystems auf die Sekunde | Fisch (RFC 0002, Kurzform); Dateizeit auf den Tag gerundet oder fest | bis zur nächsten Ausgabe |
 | Träger (Chip) | noch nicht gebaut | Kurzform und Signatur, ohne Club und Tag im Klartext (offen, 8.3) | bis zur nächsten Ausgabe |
 | Stick zuhause | `zuhause.json`: welcher Fisch schwimmt, welche Dateien schon gesehen wurden | dasselbe; enthält keine Zeit | solange der Gast will |
+| Gerät zuhause (Browser) | Pflege des Fischs (`localStorage` „riff-pflege“): je Fisch der Tag der Ankunft vom Club, des letzten Fütterns und des letzten Wasserwechsels, nur als Kalendertag, höchstens zwei Fische | dasselbe; geht nicht auf den Stick und nicht an den Server | bis ein neuer Fisch kommt oder der Gast die Browserdaten löscht |
 | Kescher im Club (Börse) | jede Fischdatei unverändert mit allen mitgeschickten Feldern (bis 4096 Byte); zurückgegebene Fische im Unterordner `zurueck/` | nur die bekannten Felder des Fischs; Zählerstände pro Abend | Fische im Aquarium: bis sie das Riff verlassen; Zählerstände: Abend |
 | Riff-Bildschirm im Club | Zustand des Aquariums im Browser (`localStorage`) | dasselbe, ohne Uhrzeiten einzelner Übergaben | bis zum nächsten Abend |
 | Verzeichnis | noch nicht gebaut (Prototyp in PR #20, noch nicht gemergt) | „geboren“ (Hash, Eltern-Hashes, Club, Land, Tag); „schwimmt“, „an Land“, „Vertrauen entzogen“ (Hash, Tag) | offen (8.5) |
