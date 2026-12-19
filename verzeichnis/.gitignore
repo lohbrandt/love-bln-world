@@ -1,0 +1,3 @@
+# Schlüssel, Club-Geheimnisse und die Nutzer-Kennung dieses Rechners bleiben lokal.
+secrets/
+.env

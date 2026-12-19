@@ -13,6 +13,8 @@ Skill `lbw-handout`.
 - `tests/python/` – Unit-Tests des Servers, `tests/e2e/` – Browser-Tests (Playwright, Test-Stick in `tests/e2e/stick/`)
 - `docs/` – RFC (`docs/rfc/`), Installationsanleitung (`docs/installation/`), Handouts je Zielgruppe (`docs/handouts/`,
   Druck mit `python3 src/handout.py`), Entwürfe (`docs/superpowers/`)
+- `verzeichnis/` – Prototyp des Verzeichnisses (signiertes Log, drei Zeugen, Schnittstelle, Prüfer; nur lokal mit
+  Docker Compose), ein Vorschlag an den CCC; Anleitung `verzeichnis/README.md` (sechs Sprachen)
 
 ## Befehle
 
@@ -20,6 +22,7 @@ Skill `lbw-handout`.
 npm ci                  # einmal: Playwright für die Browser-Tests
 npm run test:unit       # node --test "src/web/*.test.js" und python3 -m unittest discover -s tests/python -t .
 npm run test:e2e        # npx playwright test
+VERZEICHNIS_ABLAUF=1 python3 -m unittest tests.python.test_verzeichnis_ablauf   # Verzeichnis-Prototyp, braucht Docker, rund 3 Minuten
 python3 src/riff.py zuhause --stick ORDNER
 python3 src/riff.py panorama
 ```
