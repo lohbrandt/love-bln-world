@@ -12,6 +12,7 @@
 | Herold Vomeer | Kommunikationsberatung „Nightlife Berlin“ | Supporter; Statement in `docs/supporters/herold-vomeer.md` |
 | Henry Dankert | Hardware (Advanced Senior Hardware Developer, Dipl.-Ing. Elektrotechnik, TU Dresden), z. B. NFC-Chip | Supporter |
 | Rave The Planet | Tanz- und Friedenskultur | angefragt |
+| Resident Advisor | Event-Guide: schlichter Link „Wo kann ich tanzen gehen?“ in der Riff-App, ohne Tracking | angefragt |
 
 Hinweise zum Ton:
 
