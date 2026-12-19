@@ -242,10 +242,16 @@ class Frisch(http.server.SimpleHTTPRequestHandler):
         self.antworte(200, fisch)
 
 
+class Server(http.server.ThreadingHTTPServer):
+    # Vorgabe von socketserver sind 5 wartende Verbindungen. macOS weist jede weitere sofort ab (Connection reset),
+    # etwa wenn mehrere Riff-Fenster gleichzeitig laden oder der Test 20 Fänge auf einmal wirft.
+    request_queue_size = 64
+
+
 def baue_server(port, bind="127.0.0.1", directory=".", boerse=None, zuhause=None):
     klasse = type("FrischMitBoerse", (Frisch,), {"boerse": os.path.abspath(boerse) if boerse else None,
                                                  "zuhause": os.path.abspath(zuhause) if zuhause else None})
-    return http.server.ThreadingHTTPServer((bind, port), functools.partial(klasse, directory=directory))
+    return Server((bind, port), functools.partial(klasse, directory=directory))
 
 
 def main():
