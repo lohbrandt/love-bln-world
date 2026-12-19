@@ -83,7 +83,7 @@ Branches: gearbeitet wird auf `develop` (per Pull Request), `main` bekommt nur g
 - [`docs/bilder/`](docs/bilder/) – vier Bilder: Register, Kescher, Raubfisch, Panorama
 - [`.claude/skills/love-bln-world/`](.claude/skills/love-bln-world/) – Projekt-Skill für Claude Code: Regelwerk, Arbeitsweise, Partner, Stand (Kurzbeschreibung in sechs Sprachen)
 
-Stand: erster Entwurf. Die Ansicht für zu Hause zeigt den Fisch vom Stick. Dort wird er gepflegt (füttern, Wasser wechseln), sehnt sich nach dem Club und stirbt nach einem Jahr ohne Club oder nach 30 Tagen ohne Pflege (Tamagotchi).
+Stand: erster Entwurf. Die Ansicht für zu Hause zeigt den Fisch vom Stick. Dort wird er gepflegt (füttern, Wasser wechseln), sehnt sich nach dem Club wird ohne Pflege schwach und stirbt nach einem Jahr ohne Club (Tamagotchi).
 
 ## Mitwirken
 

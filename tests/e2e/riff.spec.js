@@ -100,7 +100,9 @@ test.describe("Pflege und Sehnsucht (deutsch)", () => {
     await expect(meldung).toContainText(/für heute schon satt/);
     await expect(page.locator("#tanzen")).toBeHidden();
     const gespeichert = await page.evaluate(() => JSON.parse(localStorage.getItem("riff-pflege")));
-    expect(gespeichert).toEqual({ [datei]: { seit: "2026-12-16", futter: "2026-12-16", wasser: "2026-12-16" } });
+    const { begleiter_datei: begleiter } = await (await page.request.get(ZUHAUSE + "/zuhause/fisch")).json();
+    const frisch = { seit: "2026-12-16", futter: "2026-12-16", wasser: "2026-12-16" };
+    expect(gespeichert).toEqual({ [datei]: frisch, [begleiter]: frisch });   // der Begleiter zählt ab heute mit
     expect(fehler).toEqual([]);
   });
 

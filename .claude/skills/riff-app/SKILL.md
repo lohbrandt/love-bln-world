@@ -31,7 +31,8 @@ Der andere Fisch auf dem Stick schwimmt als Begleiter mit; gibt es keinen, ein n
 Geschrieben wird allein `zuhause.json` auf dem Stick.
 
 Pflege (Tamagotchi, `src/web/pflege.js`): Füttern und Wasser wechseln einmal am Tag; ab 3 Tagen ohne Pflege schwach,
-ab 30 tot; 365 Tage nach dem letzten Club tot (jung nur im Club: neue Datei = Tag 0). Ab 7 Tagen ohne Club Sehnsucht
+nie tot davon; 365 Tage nach dem letzten Club tot (jung nur im Club: neue Datei = Tag 0). Ab 7 Tagen ohne Club Sehnsucht.
+Zeitgefühl je Fisch (Erbgut `rhythmus`, Faktor 0,5–1,5) verschiebt Schwäche und Sehnsucht, nicht das Jahr
 mit Link zum RA-Event-Guide Berlin. Zustand nur im Browser (`localStorage` `riff-pflege`), nur ganze Tage, nie auf dem Stick.
 
 ## So bietest du das Riff an
