@@ -8,6 +8,7 @@ Im Zweifel gilt die deutsche Fassung. / In case of doubt, the German version app
 
 ### Unveröffentlicht
 
+- **Pflege zu Hause (Tamagotchi):** Füttern und Wasser wechseln einmal am Tag; ab 3 Tagen ohne Pflege wird der Fisch schwach, nach 30 Tagen stirbt er. Ein Fisch lebt 1 Jahr und wird nur im Club wieder jung. Ab 7 Tagen ohne Club sehnt er sich nach dem Tanzen, mit Link zum RA-Event-Guide Berlin. Gezählt wird nur in ganzen Tagen, gespeichert nur im Browser des eigenen Geräts.
 - **Verzeichnis-Prototyp** (`verzeichnis/`): signiertes Log mit drei Zeugen, Schnittstelle und Prüfer, nur lokal mit Docker Compose. Ein Vorschlag an den CCC, sofern er zustimmt; Anleitung in sechs Sprachen.
 
 ### v0.1.0 – 2026-12-08 (erste Veröffentlichung)
@@ -23,6 +24,7 @@ Im Zweifel gilt die deutsche Fassung. / In case of doubt, the German version app
 
 ### Unreleased
 
+- **Care at home (Tamagotchi):** feed it and change the water once a day; after 3 days without care the fish grows weak, after 30 days it dies. A fish lives for 1 year and only gets young again at the club. After 7 days without the club it longs to dance, with a link to the RA event guide Berlin. Only whole days are counted, stored only in the browser of your own device.
 - **Directory prototype** (`verzeichnis/`): signed log with three witnesses, interface and checker, local only with Docker Compose. A proposal to the CCC, subject to its consent; guide in six languages.
 
 ### v0.1.0 – 2026-12-08 (first release)
@@ -38,6 +40,7 @@ Im Zweifel gilt die deutsche Fassung. / In case of doubt, the German version app
 
 ### Non publié
 
+- **Soins à la maison (Tamagotchi) :** nourrir et changer l'eau une fois par jour ; après 3 jours sans soins le poisson s'affaiblit, après 30 jours il meurt. Un poisson vit 1 an et ne rajeunit qu'au club. Après 7 jours sans club, il a envie de danser, avec un lien vers le guide des soirées RA Berlin. Seuls des jours entiers sont comptés, enregistrés uniquement dans le navigateur de ton propre appareil.
 - **Prototype de répertoire** (`verzeichnis/`) : journal signé avec trois témoins, interface et vérificateur, uniquement en local avec Docker Compose. Une proposition au CCC, sous réserve de son accord ; mode d'emploi en six langues.
 
 ### v0.1.0 – 2026-12-08 (première version)
@@ -53,6 +56,7 @@ Im Zweifel gilt die deutsche Fassung. / In case of doubt, the German version app
 
 ### Sin publicar
 
+- **Cuidado en casa (Tamagotchi):** dar de comer y cambiar el agua una vez al día; tras 3 días sin cuidados el pez se debilita, tras 30 días muere. Un pez vive 1 año y solo rejuvenece en el club. Tras 7 días sin club echa de menos bailar, con un enlace a la guía de eventos de RA Berlín. Solo se cuentan días enteros, guardados solo en el navegador de tu propio dispositivo.
 - **Prototipo del registro** (`verzeichnis/`): bitácora firmada con tres testigos, interfaz y verificador, solo en local con Docker Compose. Una propuesta al CCC, sujeta a su aprobación; guía en seis idiomas.
 
 ### v0.1.0 – 2026-12-08 (primera versión)
@@ -68,6 +72,7 @@ Im Zweifel gilt die deutsche Fassung. / In case of doubt, the German version app
 
 ### 未发布
 
+- **在家照料（电子宠物）：** 每天喂食和换水一次；3 天没人照顾鱼会变虚弱，30 天后死去。一条鱼活 1 年，只有在俱乐部才能重新变年轻。7 天没去俱乐部，它就渴望跳舞，并附有 RA 柏林活动指南的链接。只按整天计算，只保存在你自己设备的浏览器里。
 - **目录原型**（`verzeichnis/`）：带三个见证方的签名日志、接口和检查程序，仅在本机用 Docker Compose 运行。这是向 CCC 提出的建议，以其同意为前提；说明有六种语言。
 
 ### v0.1.0 – 2026-12-08（首次发布）
@@ -83,6 +88,7 @@ Im Zweifel gilt die deutsche Fassung. / In case of doubt, the German version app
 
 ### Не выпущено
 
+- **Уход дома (тамагочи):** кормить и менять воду раз в день; через 3 дня без ухода рыбка слабеет, через 30 дней умирает. Рыбка живёт 1 год и молодеет только в клубе. Через 7 дней без клуба она скучает по танцам, есть ссылка на гид по вечеринкам RA Берлин. Считаются только целые дни, хранятся только в браузере твоего устройства.
 - **Прототип реестра** (`verzeichnis/`): подписанный журнал с тремя свидетелями, интерфейс и проверяющий, только локально с Docker Compose. Предложение для CCC при условии его согласия; руководство на шести языках.
 
 ### v0.1.0 – 2026-12-08 (первый выпуск)

@@ -75,3 +75,67 @@ test("Einzelbild (iPad-Seite index.html): lädt, Demo startet, das Riff wird gem
   await expect.poll(() => gemalt(page), { timeout: 10000 }).toBeGreaterThan(50);
   expect(fehler).toEqual([]);
 });
+
+// Pflege (Tamagotchi, pflege.js): Zustand nur im Browser (localStorage "riff-pflege"), nur ganze Tage.
+// Die Uhr der Seite steht fest, damit die Tage stimmen; vorher wird der Speicher mit einem Zustand belegt.
+async function mitPflege(page, heute, eintrag) {
+  const { datei } = await (await page.request.get(ZUHAUSE + "/zuhause/fisch")).json();
+  await page.clock.setFixedTime(new Date(heute + "T12:00:00"));
+  if (eintrag) await page.addInitScript(([d, e]) => localStorage.setItem("riff-pflege", JSON.stringify({ [d]: e })), [datei, eintrag]);
+  await page.goto(ZUHAUSE + "/zuhause.html");
+  await page.locator("#demo").click();
+  return datei;
+}
+
+test.describe("Pflege und Sehnsucht (deutsch)", () => {
+  test.use({ locale: "de-DE" });
+
+  test("Pflege: ein neuer Fisch ist satt; Füttern sagt ruhig, dass er für heute schon satt ist", async ({ page }) => {
+    const fehler = fehlerSammler(page);
+    const datei = await mitPflege(page, "2026-12-16", null);
+    const meldung = page.locator("#pflege-meldung");
+    await expect(meldung).toHaveAttribute("role", "status");
+    await expect(meldung).toContainText(/ist satt und hat frisches Wasser/);
+    await page.locator("#futter").click();
+    await expect(meldung).toContainText(/für heute schon satt/);
+    await expect(page.locator("#tanzen")).toBeHidden();
+    const gespeichert = await page.evaluate(() => JSON.parse(localStorage.getItem("riff-pflege")));
+    expect(gespeichert).toEqual({ [datei]: { seit: "2026-12-16", futter: "2026-12-16", wasser: "2026-12-16" } });
+    expect(fehler).toEqual([]);
+  });
+
+  test("Pflege: hungrig und durstig, dann füttern und Wasser wechseln", async ({ page }) => {
+    await mitPflege(page, "2026-12-16", { seit: "2026-12-14", futter: "2026-12-15", wasser: "2026-12-15" });
+    const meldung = page.locator("#pflege-meldung");
+    await expect(meldung).toContainText(/Hunger und braucht frisches Wasser/);
+    await page.locator("#futter").click();
+    await expect(meldung).toContainText(/braucht frisches Wasser/);
+    await page.locator("#wasser").click();
+    await expect(meldung).toContainText(/ist satt und hat frisches Wasser/);
+  });
+
+  test("Sehnsucht: nach 10 Tagen ohne Club sehnt er sich; Link zum RA-Guide ohne Spur", async ({ page }) => {
+    await mitPflege(page, "2026-12-16", { seit: "2026-12-06", futter: "2026-12-16", wasser: "2026-12-16" });
+    await expect(page.locator("#sehnsucht")).toContainText(/sehnt sich nach dem Club: 10 Tage/);
+    const link = page.locator("#tanzen");
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", "https://ra.co/events/de/berlin");
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    await expect(link).toHaveAttribute("referrerpolicy", "no-referrer");
+  });
+
+  test("Sehnsucht am Wochenende: wie der Aufkleber", async ({ page }) => {
+    await mitPflege(page, "2026-12-19", { seit: "2026-12-06", futter: "2026-12-19", wasser: "2026-12-19" });
+    await expect(page.locator("#sehnsucht")).toContainText(/Endlich Wochenende, ich will tanzen!/);
+  });
+
+  test("Sterben: nach einem Jahr ohne Club ist der Fisch tot, die Knöpfe verschwinden, der Stick bleibt", async ({ page }) => {
+    const datei = await mitPflege(page, "2026-12-16", { seit: "2025-12-01", futter: "2026-12-16", wasser: "2026-12-16" });
+    await expect(page.locator("#pflege-meldung")).toContainText(/gestorben.*Jahr.*Club/);
+    await expect(page.locator("#futter")).toBeHidden();
+    await expect(page.locator("#wasser")).toBeHidden();
+    await expect(page.locator("#tanzen")).toBeVisible();
+    const wahl = await (await page.request.get(ZUHAUSE + "/zuhause/fisch")).json();
+    expect(wahl.datei).toBe(datei);
+  });
+});

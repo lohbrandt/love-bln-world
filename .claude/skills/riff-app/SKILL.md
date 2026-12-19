@@ -30,6 +30,10 @@ Ohne `--stick` gilt der Übungsordner `boerse-demo`. Weitere Schalter: `--port N
 Der andere Fisch auf dem Stick schwimmt als Begleiter mit; gibt es keinen, ein namenloser Riff-Fisch.
 Geschrieben wird allein `zuhause.json` auf dem Stick.
 
+Pflege (Tamagotchi, `src/web/pflege.js`): Füttern und Wasser wechseln einmal am Tag; ab 3 Tagen ohne Pflege schwach,
+ab 30 tot; 365 Tage nach dem letzten Club tot (jung nur im Club: neue Datei = Tag 0). Ab 7 Tagen ohne Club Sehnsucht
+mit Link zum RA-Event-Guide Berlin. Zustand nur im Browser (`localStorage` `riff-pflege`), nur ganze Tage, nie auf dem Stick.
+
 ## So bietest du das Riff an
 
 1. Prüfen, dass Python 3 da ist: `python3 --version` (Windows `py --version`).
