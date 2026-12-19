@@ -8,23 +8,26 @@
 // REGELN (alle Zahlen in Tagen)
 //   Ankunft: ein unbekannter Fisch ist frisch aus dem Club, satt und hat frisches Wasser (seit = futter = wasser = heute).
 //   Pflege:  Füttern und Wasser wechseln (Regel 1: Es gibt Wasser) braucht er einmal am Tag.
-//            1 Tag ohne → "bedarf", ab SCHWACH_AB → "schwach" (tanzt müde), ab TOD_PFLEGE → "tot" (todesgrund "pflege").
+//            1 Tag ohne → "bedarf", ab SCHWACH_AB → "schwach" (tanzt müde). An fehlender Pflege stirbt er nie (Steffen).
 //   Alter:   LEBEN Tage nach dem letzten Club → "tot" (todesgrund "alter"). Jung wird ein Fisch nur im Club: ein Fisch,
 //            der aus dem Club kommt, hat einen neuen Dateinamen und fängt bei Tag 0 an.
 //   Sehnsucht: ab SEHNSUCHT_AB Tagen ohne Club 1, ab SEHNSUCHT_SEHR 2. Wochenende = Freitag, Samstag, Sonntag.
+//   Zeitgefühl (Steffen: „Clownfische haben unterschiedliche Zeitgefühle“): Faktor 0,5…1,5 aus dem Erbgut rhythmus
+//            (Mitte 1). SCHWACH_AB und die Sehnsucht gelten mal diesem Faktor, gerundet; das Jahr gilt für alle gleich.
 //   Lust (0…1): wie stark der Fisch zur Musik tanzt (daempfe).
 //
 //   tag(datum) → "JJJJ-MM-TT"         tageZwischen(a, b) → ganze Tage von a bis b
 //   lade(text) → speicher             ankunft(speicher, datei, heute) → speicher
 //   pflege(speicher, datei, "futter" | "wasser", heute) → speicher   (Eingaben werden nicht verändert)
-//   zustand(eintrag, heute) → { stufe "gut" | "bedarf" | "schwach" | "tot", todesgrund, tageSeitClub, hunger, durst,
+//   zeitgefuehl(erbgut) → 0.5…1.5
+//   zustand(eintrag, heute, zeitgefuehl = 1) → { stufe "gut" | "bedarf" | "schwach" | "tot", todesgrund, tageSeitClub, hunger, durst,
 //                               sehnsucht 0 | 1 | 2, wochenende, lust }
 //   meldung(name, zustand, sprache), sehnsuchtText(name, zustand, sprache) → reiner Text (die Seite setzt textContent)
 //   daempfe(klang, lust) → Klang mit leiserem Tanz
 (function (wurzel) {
   "use strict";
 
-  const LEBEN = 365, SCHWACH_AB = 3, TOD_PFLEGE = 30, SEHNSUCHT_AB = 7, SEHNSUCHT_SEHR = 28, MAX_FISCHE = 2;
+  const LEBEN = 365, SCHWACH_AB = 3, SEHNSUCHT_AB = 7, SEHNSUCHT_SEHR = 28, MAX_FISCHE = 2;
   const TANZEN = "https://ra.co/events/de/berlin";
   const DATEI = /^fisch-[0-9a-z]{8}\.json$/;
   const TAG = /^(\d{4})-(\d{2})-(\d{2})$/;
@@ -35,7 +38,6 @@
       satt: "{name} ist satt und hat frisches Wasser.", beides: "{name} hat Hunger und braucht frisches Wasser. Füttere ihn und wechsle das Wasser.",
       hunger: "{name} hat Hunger. Füttere ihn.", durst: "{name} braucht frisches Wasser. Wechsle das Wasser.",
       schwach: "{name} ist schwach: {n} Tage ohne Pflege. Füttern und frisches Wasser machen ihn wieder munter.",
-      totPflege: "{name} ist gestorben, weil er zu lange ohne Pflege war. Auf dem Stick bleibt er erhalten. Im Club bekommst du einen neuen Fisch.",
       totAlter: "{name} ist gestorben: Ein Fisch lebt ein Jahr und wird nur im Club wieder jung. Auf dem Stick bleibt er erhalten. Im Club bekommst du einen neuen Fisch.",
       schonFutter: "{name} ist für heute schon satt.", schonWasser: "Das Wasser von {name} ist heute schon frisch.",
       sehnsucht: "{name} sehnt sich nach dem Club: {n} Tage nicht getanzt.", sehnsuchtSehr: "{name} sehnt sich sehr nach dem Club: {n} Tage nicht getanzt.",
@@ -44,7 +46,6 @@
       satt: "{name} is fed and has fresh water.", beides: "{name} is hungry and needs fresh water. Feed it and change the water.",
       hunger: "{name} is hungry. Feed it.", durst: "{name} needs fresh water. Change the water.",
       schwach: "{name} is weak: {n} days without care. Food and fresh water will perk it up again.",
-      totPflege: "{name} has died because it went too long without care. It stays on the stick. You can get a new fish at the club.",
       totAlter: "{name} has died: a fish lives for one year and only gets young again at the club. It stays on the stick. You can get a new fish at the club.",
       schonFutter: "{name} has already eaten today.", schonWasser: "{name}'s water is already fresh today.",
       sehnsucht: "{name} longs for the club: {n} days without dancing.", sehnsuchtSehr: "{name} longs badly for the club: {n} days without dancing.",
@@ -53,7 +54,6 @@
       satt: "{name} a mangé et a de l’eau fraîche.", beides: "{name} a faim et a besoin d’eau fraîche. Nourris-le et change l’eau.",
       hunger: "{name} a faim. Nourris-le.", durst: "{name} a besoin d’eau fraîche. Change l’eau.",
       schwach: "{name} est faible : {n} jours sans soins. À manger et de l’eau fraîche le remettront d’aplomb.",
-      totPflege: "{name} est mort, car il est resté trop longtemps sans soins. Il reste sur la clé. Au club, tu peux avoir un nouveau poisson.",
       totAlter: "{name} est mort : un poisson vit un an et ne rajeunit qu’au club. Il reste sur la clé. Au club, tu peux avoir un nouveau poisson.",
       schonFutter: "{name} a déjà mangé aujourd’hui.", schonWasser: "L’eau de {name} est déjà fraîche aujourd’hui.",
       sehnsucht: "{name} a envie du club : {n} jours sans danser.", sehnsuchtSehr: "{name} a très envie du club : {n} jours sans danser.",
@@ -62,7 +62,6 @@
       satt: "{name} ha comido y tiene agua fresca.", beides: "{name} tiene hambre y necesita agua fresca. Dale de comer y cambia el agua.",
       hunger: "{name} tiene hambre. Dale de comer.", durst: "{name} necesita agua fresca. Cambia el agua.",
       schwach: "{name} está débil: {n} días sin cuidados. Comida y agua fresca lo animarán de nuevo.",
-      totPflege: "{name} ha muerto porque pasó demasiado tiempo sin cuidados. Se queda en la memoria USB. En el club puedes conseguir un pez nuevo.",
       totAlter: "{name} ha muerto: un pez vive un año y solo rejuvenece en el club. Se queda en la memoria USB. En el club puedes conseguir un pez nuevo.",
       schonFutter: "{name} ya ha comido hoy.", schonWasser: "El agua de {name} ya está fresca hoy.",
       sehnsucht: "{name} echa de menos el club: {n} días sin bailar.", sehnsuchtSehr: "{name} echa mucho de menos el club: {n} días sin bailar.",
@@ -71,7 +70,6 @@
       satt: "{name} 吃饱了，水也是新鲜的。", beides: "{name} 饿了，也需要新鲜的水。请喂它并换水。",
       hunger: "{name} 饿了。请喂它。", durst: "{name} 需要新鲜的水。请换水。",
       schwach: "{name} 很虚弱：已经 {n} 天没人照顾。喂食和换水会让它重新精神起来。",
-      totPflege: "{name} 死了，因为它太久没人照顾。它仍保存在 U 盘里。在俱乐部可以领一条新鱼。",
       totAlter: "{name} 死了：一条鱼能活一年，只有在俱乐部才能重新变年轻。它仍保存在 U 盘里。在俱乐部可以领一条新鱼。",
       schonFutter: "{name} 今天已经吃过了。", schonWasser: "{name} 的水今天已经是新鲜的。",
       sehnsucht: "{name} 想念俱乐部：已经 {n} 天没跳舞了。", sehnsuchtSehr: "{name} 非常想念俱乐部：已经 {n} 天没跳舞了。",
@@ -80,7 +78,6 @@
       satt: "{name} сыта, и вода свежая.", beides: "{name} голодна, и ей нужна свежая вода. Покорми её и смени воду.",
       hunger: "{name} голодна. Покорми её.", durst: "{name} нужна свежая вода. Смени воду.",
       schwach: "{name} ослабла: {n} дн. без ухода. Корм и свежая вода снова её взбодрят.",
-      totPflege: "{name} умерла, потому что слишком долго оставалась без ухода. Она остаётся на флешке. В клубе можно получить новую рыбку.",
       totAlter: "{name} умерла: рыбка живёт один год и молодеет только в клубе. Она остаётся на флешке. В клубе можно получить новую рыбку.",
       schonFutter: "{name} сегодня уже поела.", schonWasser: "Вода у {name} сегодня уже свежая.",
       sehnsucht: "{name} скучает по клубу: {n} дн. без танцев.", sehnsuchtSehr: "{name} очень скучает по клубу: {n} дн. без танцев.",
@@ -129,20 +126,26 @@
   }
 
   function ankunft(speicher, datei, heute) {
-    if (speicher[datei]) return speicher;
+    if (speicher[datei] || !DATEI.test(datei)) return speicher;
     return kuerze(Object.assign({}, speicher, { [datei]: { seit: heute, futter: heute, wasser: heute } }));
   }
 
-  function zustand(e, heute) {
+  function zeitgefuehl(erbgut) {
+    const r = erbgut && typeof erbgut.rhythmus === "number" && Number.isFinite(erbgut.rhythmus) ? erbgut.rhythmus : 0.5;
+    return 0.5 + Math.min(1, Math.max(0, r));
+  }
+
+  function zustand(e, heute, gefuehl = 1) {
+    const schwachAb = Math.max(2, Math.round(SCHWACH_AB * gefuehl));
+    const sehnsuchtAb = Math.round(SEHNSUCHT_AB * gefuehl), sehnsuchtSehr = Math.round(SEHNSUCHT_SEHR * gefuehl);
     const tageSeitClub = tageZwischen(e.seit, heute);
     const hunger = Math.max(0, tageZwischen(e.futter, heute)), durst = Math.max(0, tageZwischen(e.wasser, heute));
     const ohnePflege = Math.max(hunger, durst);
     let stufe = "gut", todesgrund = null;
     if (tageSeitClub >= LEBEN) { stufe = "tot"; todesgrund = "alter"; }
-    else if (ohnePflege >= TOD_PFLEGE) { stufe = "tot"; todesgrund = "pflege"; }
-    else if (ohnePflege >= SCHWACH_AB) stufe = "schwach";
+    else if (ohnePflege >= schwachAb) stufe = "schwach";
     else if (ohnePflege >= 1) stufe = "bedarf";
-    const sehnsucht = stufe === "tot" ? 0 : tageSeitClub >= SEHNSUCHT_SEHR ? 2 : tageSeitClub >= SEHNSUCHT_AB ? 1 : 0;
+    const sehnsucht = stufe === "tot" ? 0 : tageSeitClub >= sehnsuchtSehr ? 2 : tageSeitClub >= sehnsuchtAb ? 1 : 0;
     const wochentag = new Date(tagnummer(heute) * 86400000).getUTCDay();
     let lust = stufe === "tot" ? 0 : stufe === "schwach" ? 0.5 : 1;
     lust *= [1, 0.8, 0.6][sehnsucht];
@@ -162,7 +165,7 @@
   function meldung(name, z, sprache) {
     const t = texte(sprache);
     let v;
-    if (z.stufe === "tot") v = z.todesgrund === "alter" ? t.totAlter : t.totPflege;
+    if (z.stufe === "tot") v = t.totAlter;
     else if (z.stufe === "schwach") v = t.schwach;
     else if (z.hunger && z.durst) v = t.beides;
     else if (z.hunger) v = t.hunger;
@@ -183,8 +186,8 @@
       schlag: k.schlag * lust, knall: k.knall && lust >= 0.75 });
   }
 
-  const API = { LEBEN, SCHWACH_AB, TOD_PFLEGE, SEHNSUCHT_AB, SEHNSUCHT_SEHR, TANZEN, TEXTE,
-    tag, tageZwischen, lade, ankunft, zustand, pflege, meldung, sehnsuchtText, daempfe };
+  const API = { LEBEN, SCHWACH_AB, SEHNSUCHT_AB, SEHNSUCHT_SEHR, TANZEN, TEXTE,
+    tag, tageZwischen, lade, ankunft, zeitgefuehl, zustand, pflege, meldung, sehnsuchtText, daempfe };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   else wurzel.Riff3D = Object.assign(wurzel.Riff3D || {}, { Pflege: API });
 })(typeof window !== "undefined" ? window : globalThis);

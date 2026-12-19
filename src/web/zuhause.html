@@ -95,7 +95,8 @@ function ladeSpeicher() { try { return P.lade(localStorage.getItem(SPEICHER)); }
 function sichere() { try { localStorage.setItem(SPEICHER, JSON.stringify(speicher)); } catch (e) { /* dann nur für diese Sitzung */ } }
 function zeigePflege(hinweis) {
   if (!wahl || !szene) return;
-  const z = P.zustand(speicher[wahl.datei], heute()), name = szene.zuhause.name;   // Name vom Stick: nur als Text
+  const gefuehl = P.zeitgefuehl(wahl.fisch && wahl.fisch.erbgut);   // jeder Fisch empfindet Zeit anders (Erbgut, geklemmt)
+  const z = P.zustand(speicher[wahl.datei], heute(), gefuehl), name = szene.zuhause.name;   // Name vom Stick: nur als Text
   lust = z.lust;
   pflegeMeldung.textContent = hinweis || P.meldung(name, z, sprache);
   sehnsuchtP.textContent = P.sehnsuchtText(name, z, sprache);
@@ -196,7 +197,9 @@ fetch("/zuhause/fisch", { cache: "no-store" }).then(async (r) => {
   if (!r.ok) throw new Error(T.fehlt);
   wahl = await r.json();
   groesse();
-  speicher = P.ankunft(ladeSpeicher(), wahl.datei, heute());   // neu vom Stick = frisch aus dem Club
+  speicher = ladeSpeicher();   // neu vom Stick = frisch aus dem Club; der Begleiter zählt ab dann mit
+  if (typeof wahl.begleiter_datei === "string") speicher = P.ankunft(speicher, wahl.begleiter_datei, heute());
+  speicher = P.ankunft(speicher, wahl.datei, heute());
   sichere();
   zeigePflege();
   requestAnimationFrame(bild);

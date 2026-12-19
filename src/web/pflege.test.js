@@ -50,14 +50,13 @@ test("nach einem Tag ohne Füttern oder Wasser braucht der Fisch Pflege; Fütter
   assert.equal(P.zustand(s[A], "2026-12-20").stufe, "gut");
 });
 
-test("ab 3 Tagen ohne Pflege ist er schwach, ab 30 Tagen stirbt er an fehlender Pflege", () => {
+test("ab 3 Tagen ohne Pflege ist er schwach und bleibt es; an fehlender Pflege stirbt er nie (Steffen)", () => {
   const e = { seit: "2026-12-01", futter: "2026-12-01", wasser: "2026-12-20" };
   assert.equal(P.zustand(e, "2026-12-03").stufe, "bedarf");
   assert.equal(P.zustand(e, "2026-12-04").stufe, "schwach");
-  assert.equal(P.zustand(e, "2026-12-30").stufe, "schwach");
-  const tot = P.zustand(e, "2026-12-31");
-  assert.equal(tot.stufe, "tot");
-  assert.equal(tot.todesgrund, "pflege");
+  const lange = P.zustand(e, "2027-03-01");
+  assert.equal(lange.stufe, "schwach");
+  assert.equal(lange.todesgrund, null);
 });
 
 test("nach 1 Jahr (365 Tagen) ohne Club stirbt er an Altersschwäche, auch bei bester Pflege", () => {
@@ -142,7 +141,6 @@ test("meldung: was los ist, warum und was jetzt hilft – als reiner Text mit de
   assert.match(P.meldung("Ayo", P.zustand(e("2026-12-19", "2026-12-19", "2026-12-19"), "2026-12-20"), "de"), /Ayo hat Hunger und braucht frisches Wasser/);
   assert.match(P.meldung("Ayo", P.zustand(e("2026-12-19", "2026-12-20", "2026-12-19"), "2026-12-20"), "de"), /braucht frisches Wasser/);
   assert.match(P.meldung("Ayo", P.zustand(e("2026-12-01", "2026-12-01", "2026-12-01"), "2026-12-05"), "de"), /Ayo ist schwach/);
-  assert.match(P.meldung("Ayo", P.zustand(e("2026-12-01", "2026-12-01", "2026-12-01"), "2027-01-15"), "de"), /Ayo ist gestorben.*Pflege.*Club/);
   assert.match(P.meldung("Ayo", P.zustand(e("2025-12-01", "2026-12-19", "2026-12-19"), "2026-12-19"), "de"), /Ayo ist gestorben.*Jahr.*Club/);
 });
 
@@ -156,4 +154,32 @@ test("sehnsucht: am Wochenende wie der Aufkleber, sonst ruhig; ohne Sehnsucht le
 
 test("der Link zum Tanzen ist ein fester https-Link zum RA-Event-Guide Berlin, ohne Kennung des Fischs", () => {
   assert.equal(P.TANZEN, "https://ra.co/events/de/berlin");
+});
+
+test("Zeitgefühl: Clownfische empfinden Zeit verschieden (Erbgut rhythmus); Mitte 0,5 = die festen Werte", () => {
+  assert.equal(P.zeitgefuehl({ rhythmus: 0.5 }), 1);
+  assert.equal(P.zeitgefuehl({ rhythmus: 0 }), 0.5);
+  assert.equal(P.zeitgefuehl({ rhythmus: 1 }), 1.5);
+  assert.equal(P.zeitgefuehl({ rhythmus: 9 }), 1.5, "Eingabe vom Stick wird geklemmt");
+  assert.equal(P.zeitgefuehl(null), 1);
+  assert.equal(P.zeitgefuehl({ rhythmus: "x" }), 1);
+});
+
+test("mit kurzem Zeitgefühl sehnt sich ein Fisch früher und wird früher schwach, mit langem später", () => {
+  const e = { seit: "2026-12-14", futter: "2026-12-17", wasser: "2026-12-19" };
+  assert.equal(P.zustand(e, "2026-12-19").sehnsucht, 0);
+  assert.equal(P.zustand(e, "2026-12-19", 0.5).sehnsucht, 1, "kurz: ab 4 Tagen");
+  assert.equal(P.zustand(e, "2026-12-19", 0.5).stufe, "schwach", "kurz: ab 2 Tagen");
+  assert.equal(P.zustand({ seit: "2026-12-09", futter: "2026-12-15", wasser: "2026-12-19" }, "2026-12-19", 1.5).sehnsucht, 0, "lang: erst ab 11 Tagen");
+  assert.equal(P.zustand({ seit: "2026-12-09", futter: "2026-12-15", wasser: "2026-12-19" }, "2026-12-19", 1.5).stufe, "bedarf", "lang: schwach erst ab 5 Tagen");
+});
+
+test("das Jahr ist für alle gleich: Zeitgefühl ändert die Lebensdauer nicht", () => {
+  const e = { seit: "2026-01-01", futter: "2027-01-01", wasser: "2027-01-01" };
+  assert.equal(P.zustand(e, "2027-01-01", 0.5).todesgrund, "alter");
+  assert.equal(P.zustand(e, "2026-12-31", 1.5).stufe, "gut");
+});
+
+test("ankunft nimmt nur Dateinamen wie auf dem Stick an", () => {
+  assert.deepEqual(P.ankunft({}, "../boese.json", "2026-12-19"), {});
 });

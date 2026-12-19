@@ -59,6 +59,7 @@ class Auswahl(unittest.TestCase):
         self.assertEqual(angeboten, [["fisch-aaaaaaaa.json", "fisch-bbbbbbbb.json"]])
         self.assertEqual((w["datei"], w["grund"], w["fisch"]["name"]), ("fisch-bbbbbbbb.json", "zufall", "Mika"))
         self.assertEqual(w["begleiter"]["name"], "Ayo")
+        self.assertEqual(w["begleiter_datei"], "fisch-aaaaaaaa.json", "für die Pflege zu Hause (pflege.js)")
         self.assertEqual(self.zustand(), {"aktuell": "fisch-bbbbbbbb.json", "gesehen": ["fisch-aaaaaaaa.json", "fisch-bbbbbbbb.json"]})
 
     def test_ohne_neuen_fisch_bleibt_der_bisherige(self):
@@ -96,6 +97,7 @@ class Auswahl(unittest.TestCase):
         os.remove(os.path.join(self.ordner, "fisch-aaaaaaaa.json"))
         w = riff_server.waehle_zuhause(self.ordner, lambda xs: xs[0])
         self.assertEqual((w["datei"], w["grund"], w["begleiter"]), ("fisch-bbbbbbbb.json", "zufall", None))
+        self.assertIsNone(w["begleiter_datei"])
 
     def test_kaputte_dateien_und_fremde_namen_zaehlen_nicht(self):
         with open(os.path.join(self.ordner, "fisch-kaputt00.json"), "w") as f:

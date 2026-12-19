@@ -31,9 +31,11 @@ machen. Das Konzept (handschriftlich, 2026-12-08): Fische sterben nach 1 Jahr un
 |---|---|
 | Ankunft | unbekannte Fischdatei = frisch aus dem Club: satt, frisches Wasser, Tag 0 |
 | Pflege | Füttern und Wasser wechseln (Regel 1: Es gibt Wasser), je einmal am Tag |
-| Bedarf / schwach / tot | 1 / 3 / 30 Tage ohne eins von beiden |
+| Bedarf / schwach | 1 / 3 Tage ohne eins von beiden; an fehlender Pflege stirbt er nie (Steffen) |
 | Alter | 365 Tage nach dem letzten Club tot; jung nur im Club (neue Datei vom Kescher) |
 | Sehnsucht | ab 7 Tagen ohne Club, ab 28 sehr; Fr–So „Endlich Wochenende, ich will tanzen!“ |
+| Zeitgefühl | je Fisch Faktor 0,5–1,5 aus dem Erbgut `rhythmus` (Mitte 1); verschiebt Schwäche (mindestens 2 Tage) und Sehnsucht, nicht das Jahr (Steffen: „Clownfische haben unterschiedliche Zeitgefühle“) |
+| Begleiter | `/zuhause/fisch` schickt `begleiter_datei`; der Begleiter zählt ab seiner Ankunft mit |
 | Tanz | Lust 1, schwach 0,5, Sehnsucht ×0,8 / ×0,6, tot 0: der Fisch tanzt sichtbar müder |
 | Tod | Bild grau, Knöpfe weg, Text: was passiert ist, dass er auf dem Stick bleibt, Club gibt neuen Fisch |
 | Tanzen gehen | schlichter Link `https://ra.co/events/de/berlin`, neuer Tab, `noopener noreferrer`, kein Referrer |
@@ -44,8 +46,13 @@ Hinweise oben am Bild, Statuszeile als `role="status"` (polite), nimmt nie den F
 warum und was hilft. Knöpfe mindestens 44 px hoch, Kontrast wie der Startknopf. Zweimal füttern am Tag ist kein
 Fehler, sondern ein ruhiger Hinweis. Um Mitternacht rechnet die Seite den Tag neu.
 
-## Offen (für Steffen)
+## Entschieden (Steffen, PR #26)
 
-- Ob 30 Tage ohne Pflege wirklich töten sollen (Urlaub!) oder nur schwächen.
-- Ob der Tod auch im Club sichtbar werden soll (bräuchte eine Angabe auf dem Stick, also eine neue Spur).
+- Fehlende Pflege schwächt nur, sie tötet nicht.
+- Der Server schickt den Dateinamen des Begleiters mit.
+- Ob der Tod auch im Club sichtbar wird, stellt der Club ein; Vorgabe nein. Noch nicht gebaut (bräuchte eine Angabe
+  auf dem Stick, also eine neue Spur, und eine Einstellung des Clubs).
+- Clownfische haben unterschiedliche Zeitgefühle (Zeile Zeitgefühl oben).
+
+## Offen
 - RA-Link fest auf Berlin; für andere Städte später je Region.
