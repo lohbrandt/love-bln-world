@@ -1,0 +1,85 @@
+{
+  "name": "Standard rund 70 mm",
+  "form": "rund",
+  "breite_mm": 70,
+  "beschnitt_mm": 2,
+  "bildrand_mm": 6,
+  "wasser": [
+    "#0d2a3d",
+    "#03090f"
+  ],
+  "kontrast": {
+    "zeichen": 4.5,
+    "text": 4.5
+  },
+  "textfarbe": "#ffffff",
+  "schrift": {
+    "familie": "Jost",
+    "gewicht": 500,
+    "versalien": true,
+    "sperrung": 0.25
+  },
+  "leserichtung": "ltr",
+  "schriftgroesse_mm": 4.4,
+  "texte": {
+    "oben": "LOVE BLN WORLD",
+    "unten": {
+      "de": "Clownfische helfen sich",
+      "en": "Clownfish help each other",
+      "fr": "Les poissons-clowns s'entraident",
+      "es": "Los peces payaso se ayudan",
+      "zh": "小丑鱼互相帮助",
+      "ru": "Рыбы-клоуны помогают друг другу"
+    }
+  },
+  "ebenen": [
+    "hintergrund",
+    "riff",
+    "nebenfische",
+    "hauptfisch",
+    "text",
+    "qr",
+    "schneidekontur"
+  ],
+  "qr_svg": null,
+  "schneidekontur": {
+    "name": "CutContour",
+    "farbe": "#ff00ff"
+  },
+  "fischbild": {
+    "spalten": 90,
+    "zeilen": 40,
+    "hauptfisch": {
+      "groesse": 2.3,
+      "seed": 7,
+      "x": 0.0,
+      "y": 0.62,
+      "yaw": 0.15,
+      "pitch": 0.05
+    },
+    "nebenfische": [
+      {
+        "groesse": 0.55,
+        "seed": 11,
+        "x": -1.35,
+        "y": 0.05,
+        "yaw": 0.25
+      },
+      {
+        "groesse": 0.5,
+        "seed": 12,
+        "x": 1.4,
+        "y": 0.15,
+        "yaw": 2.9
+      }
+    ],
+    "anemonen": [
+      {
+        "seed": 3,
+        "skala": 1.05,
+        "x": 0,
+        "z": 1.6
+      }
+    ]
+  }
+}
