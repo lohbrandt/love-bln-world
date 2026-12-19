@@ -107,6 +107,8 @@ Logos or trademarks of participants are used only with their written consent.
 - Source code SHOULD be open and SHOULD be reviewed by an independent party before deployment, preferably together with the Chaos Computer Club.
 - AI functions SHOULD NOT build profiles of guests and MAY process personal data only with explicit consent.
 
+Threat model, data inventory, identifiers, checklist and open questions on anonymity: [Anonymity](0001/anonymitaet.en.md).
+
 The technical implementation of blockchain and security rests exclusively with the Chaos Computer Club, provided it agrees. Until then, this part remains open.
 
 ## 8. Next Steps

@@ -105,6 +105,8 @@ Logos oder Markenzeichen von Beteiligten werden nur mit deren schriftlicher Zust
 - Quellcode SOLL offen sein und vor dem Einsatz von unabhängiger Seite geprüft werden, bevorzugt mit dem Chaos Computer Club.
 - KI-Funktionen SOLLEN keine Profile von Gästen bilden und DÜRFEN nur mit ausdrücklicher Zustimmung personenbezogene Daten verarbeiten.
 
+Bedrohungsmodell, Datenkatalog, Kennungen, Prüfliste und offene Fragen zur Anonymität: [Anonymität](0001/anonymitaet.md).
+
 Die technische Umsetzung von Blockchain und Sicherheit obliegt ausschließlich dem Chaos Computer Club, sofern er zustimmt. Bis dahin ist dieser Teil offen.
 
 ## 8. Nächste Schritte
